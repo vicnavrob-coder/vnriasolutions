@@ -1,29 +1,41 @@
 {
-  "updated_at": "2026-11-30T21:57:53.492756",
+  "updated_at": "2026-11-30T22:30:54.591752",
   "site_status": [
     {
       "url": "https://vnriasolutions.com",
       "status": 200,
       "ok": true,
-      "time_ms": 700
+      "time_ms": 112
     },
     {
       "url": "https://vnriasolutions.com/bundle-premium.html",
       "status": 200,
       "ok": true,
-      "time_ms": 335
+      "time_ms": 96
+    },
+    {
+      "url": "https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html",
+      "status": 200,
+      "ok": true,
+      "time_ms": 276
     },
     {
       "url": "https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html",
       "status": 200,
       "ok": true,
-      "time_ms": 331
+      "time_ms": 124
     },
     {
       "url": "https://vnriasolutions.com/servicios.html",
       "status": 200,
       "ok": true,
-      "time_ms": 258
+      "time_ms": 77
+    },
+    {
+      "url": "https://vnriasolutions.com/herramientas-ia.html",
+      "status": 200,
+      "ok": true,
+      "time_ms": 90
     }
   ],
   "stripe": {
@@ -96,9 +108,17 @@
     "pages": {
       "landing": "/",
       "bundle": "/bundle-premium.html",
+      "prompts_viral": "/blog/mejores-prompts-chatgpt-2026.html",
       "servicios": "/servicios.html",
+      "herramientas": "/herramientas-ia.html",
       "hosting": "/comparadores/mejor-hosting-2026.html",
       "vpn": "/comparadores/mejor-vpn-2026.html"
+    },
+    "content": {
+      "articulos_seo": 5,
+      "comparadores": 2,
+      "recursos_gratis": 2,
+      "productos": 2
     },
     "affiliate_status": {
       "stripe": "ACTIVO",
@@ -109,6 +129,6 @@
   },
   "health": {
     "site_ok": true,
-    "avg_response_ms": 406
+    "avg_response_ms": 129
   }
 }

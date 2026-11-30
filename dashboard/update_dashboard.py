@@ -19,8 +19,10 @@ ENV_FILE = Path.home() / "agente-personal" / ".env"
 SITE_URLS = [
     "https://vnriasolutions.com",
     "https://vnriasolutions.com/bundle-premium.html",
+    "https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html",
     "https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html",
     "https://vnriasolutions.com/servicios.html",
+    "https://vnriasolutions.com/herramientas-ia.html",
 ]
 
 # Cargar variables de entorno
@@ -158,9 +160,17 @@ def get_site_summary():
         "pages": {
             "landing": "/",
             "bundle": "/bundle-premium.html",
+            "prompts_viral": "/blog/mejores-prompts-chatgpt-2026.html",
             "servicios": "/servicios.html",
+            "herramientas": "/herramientas-ia.html",
             "hosting": "/comparadores/mejor-hosting-2026.html",
             "vpn": "/comparadores/mejor-vpn-2026.html",
+        },
+        "content": {
+            "articulos_seo": 5,
+            "comparadores": 2,
+            "recursos_gratis": 2,
+            "productos": 2,
         },
         "affiliate_status": {
             "stripe": "ACTIVO",
