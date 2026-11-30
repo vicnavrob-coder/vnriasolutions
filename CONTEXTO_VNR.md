@@ -124,3 +124,15 @@
 - **Página de gracias creada:** gracias-compra.html
 - **Producto entregable:** productos/50-Prompts-ChatGPT-Profesionales-VNR.html
 - Landing page actualizada con link de compra real
+- **Recursos gratuitos creados:**
+  - recursos/guia-prompts-basicos.html (10 prompts esenciales)
+  - recursos/comparativa-ias-2026.html (tabla 20 IAs)
+- Todos los recursos con botón "Guardar PDF"
+
+**Estado final 30 Nov 2026:**
+- Sitio 100% funcional en https://vnriasolutions.com
+- Producto listo para venta (€19)
+- Payment link Stripe activo
+- 4 artículos SEO publicados
+- 2 recursos gratuitos (lead magnets)
+- Solo falta: GA4 tracking (requiere Víctor)
