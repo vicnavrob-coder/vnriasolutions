@@ -172,9 +172,14 @@
 
 **Fuentes de ingresos activas:**
 1. ✅ Producto digital (50 prompts): €19/venta - STRIPE ACTIVO
-2. ✅ Servicios B2B (€97-697) - Formulario activo con Formspree
-3. ⏳ Awin (Publisher ID 3121738) - Cuenta activa, falta unirse a programas
-4. ❌ Afiliados Hosting/VPN - Links placeholder, falta registro
+   - Payment link: https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02
+2. ✅ Bundle Premium (150 prompts): €47/venta - STRIPE ACTIVO (NUEVO)
+   - Payment link: https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03
+   - Producto ID: prod_VizxopoJIy8QeX
+   - Upsell automático en página de gracias del producto básico
+3. ✅ Servicios B2B (€97-697) - Formulario activo con Formspree
+4. ⏳ Awin (Publisher ID 3121738) - Cuenta activa, falta unirse a programas
+5. ❌ Afiliados Hosting/VPN - Links placeholder, falta registro
 
 **ESTADO REAL AFILIADOS (30 Nov 2026):**
 - Awin: Cuenta activa, 0 programas aprobados útiles

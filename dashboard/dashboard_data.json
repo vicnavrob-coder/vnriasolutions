@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-11-30T21:57:53.492756",
+  "site_status": [
+    {
+      "url": "https://vnriasolutions.com",
+      "status": 200,
+      "ok": true,
+      "time_ms": 700
+    },
+    {
+      "url": "https://vnriasolutions.com/bundle-premium.html",
+      "status": 200,
+      "ok": true,
+      "time_ms": 335
+    },
+    {
+      "url": "https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html",
+      "status": 200,
+      "ok": true,
+      "time_ms": 331
+    },
+    {
+      "url": "https://vnriasolutions.com/servicios.html",
+      "status": 200,
+      "ok": true,
+      "time_ms": 258
+    }
+  ],
+  "stripe": {
+    "balance": 0,
+    "total_revenue": 0,
+    "payments_today": 0,
+    "payments_week": 0,
+    "payments_month": 0,
+    "recent_payments": [],
+    "products": [
+      {
+        "id": "prod_VizxopoJIy8QeX",
+        "name": "Bundle Premium: 150 Prompts ChatGPT Profesionales",
+        "price": null,
+        "active": true
+      },
+      {
+        "id": "prod_VimKrW2cz7L3N3",
+        "name": "50 Prompts ChatGPT Profesionales",
+        "price": null,
+        "active": true
+      },
+      {
+        "id": "prod_Vc2Qmw5epQUHqM",
+        "name": "Pago 50 CHF",
+        "price": null,
+        "active": true
+      },
+      {
+        "id": "prod_Vb49P9WN4crRvC",
+        "name": "Swiss Starter Pack - De 0 a Empleado en Suiza",
+        "price": null,
+        "active": true
+      },
+      {
+        "id": "prod_VZYt6JQ1lZqvfm",
+        "name": "Plan Premium HispanosEnSuiza",
+        "price": null,
+        "active": true
+      },
+      {
+        "id": "prod_VZXrjJK7FDz492",
+        "name": "CV Suizo - Generador Profesional",
+        "price": null,
+        "active": true
+      },
+      {
+        "id": "prod_VZG4DkixJICfco",
+        "name": "Premium",
+        "price": null,
+        "active": true
+      }
+    ]
+  },
+  "summary": {
+    "domain": "vnriasolutions.com",
+    "hosting": "Vercel",
+    "products": [
+      {
+        "name": "50 Prompts Basico",
+        "price": 19,
+        "url": "/productos/50-Prompts-ChatGPT-Profesionales-VNR.html"
+      },
+      {
+        "name": "150 Prompts Premium",
+        "price": 47,
+        "url": "/productos/150-Prompts-Bundle-Premium-VNR.html"
+      }
+    ],
+    "pages": {
+      "landing": "/",
+      "bundle": "/bundle-premium.html",
+      "servicios": "/servicios.html",
+      "hosting": "/comparadores/mejor-hosting-2026.html",
+      "vpn": "/comparadores/mejor-vpn-2026.html"
+    },
+    "affiliate_status": {
+      "stripe": "ACTIVO",
+      "awin": "Cuenta activa, sin programas",
+      "hostinger": "No registrado",
+      "nordvpn": "No registrado"
+    }
+  },
+  "health": {
+    "site_ok": true,
+    "avg_response_ms": 406
+  }
+}
