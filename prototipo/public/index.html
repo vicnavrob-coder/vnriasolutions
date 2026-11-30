@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tutoriales, comparativas y herramientas de Inteligencia Artificial en espa&#241;ol. Aprende a usar ChatGPT, Claude, y las mejores IAs del mercado.">
+    <meta name="keywords" content="inteligencia artificial, chatgpt, claude, tutorial ia, herramientas ia gratis, prompts chatgpt">
+    <meta name="author" content="VNR IA Solutions">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="VNR IA Solutions - Tutoriales y Herramientas de IA">
+    <meta property="og:description" content="Aprende a dominar la Inteligencia Artificial. Tutoriales, comparativas y recursos gratuitos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vnriasolutions.com">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VNR IA Solutions - Tutoriales y Herramientas de IA">
+    <meta name="twitter:description" content="Aprende a dominar la Inteligencia Artificial. Tutoriales, comparativas y recursos gratuitos.">
+
+    <link rel="canonical" href="https://vnriasolutions.com">
+
+    <title>VNR IA Solutions - Tutoriales, Comparativas y Herramientas de IA en Espa&#241;ol</title>
+
+    <!-- Google Analytics placeholder -->
+    <!-- TODO: Replace G-XXXXXXXXXX with actual GA4 ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Featured Product */
+        .featured-product {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: -3rem auto 3rem;
+            max-width: 800px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 10px 40px rgba(245, 158, 11, 0.2);
+        }
+
+        .featured-badge {
+            background: #f59e0b;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .featured-product h2 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-product p {
+            color: #78350f;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #92400e;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            opacity: 0.6;
+            font-size: 1.25rem;
+            margin-right: 0.5rem;
+        }
+
+        .btn-buy {
+            background: #f59e0b;
+            color: white;
+            margin-top: 1rem;
+        }
+
+        .btn-buy:hover {
+            background: #d97706;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+
+        /* Articles Grid */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .article-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .article-card h3 {
+            margin: 0.5rem 0;
+            font-size: 1.25rem;
+            line-height: 1.4;
+        }
+
+        .article-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Tools Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-link {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--light);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .tool-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .newsletter p {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--white);
+            border-top: 1px solid #e2e8f0;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Affiliate Disclosure */
+        .affiliate-notice {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #166534;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .featured-product {
+                margin: -2rem 1rem 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">VNR IA</a>
+            <ul class="nav-links">
+                <li><a href="#articulos">Art&#237;culos</a></li>
+                <li><a href="#herramientas">Herramientas</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="mailto:VNR.IAsolutions@gmail.com">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Domina la Inteligencia Artificial</h1>
+            <p>Tutoriales pr&#225;cticos, comparativas honestas y recursos gratuitos para aprovechar al m&#225;ximo ChatGPT, Claude y las mejores herramientas de IA.</p>
+            <div class="cta-buttons">
+                <a href="#articulos" class="btn btn-primary">Ver Tutoriales</a>
+                <a href="#recursos" class="btn btn-secondary">Recursos Gratis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product -->
+    <div class="container">
+        <div class="featured-product">
+            <span class="featured-badge">Nuevo</span>
+            <h2>50 Prompts ChatGPT Profesionales</h2>
+            <p>Los mejores prompts para marketing, productividad, ventas y m&#225;s. Usados por profesionales para multiplicar su eficiencia con IA.</p>
+            <div>
+                <span class="price-original">&#8364;39</span>
+                <span class="price">&#8364;19</span>
+            </div>
+            <a href="/productos/50-prompts" class="btn btn-buy">Conseguir Ahora</a>
+        </div>
+    </div>
+
+    <!-- Articles Section -->
+    <section id="articulos">
+        <div class="container">
+            <h2 class="section-title">Art&#237;culos Destacados</h2>
+            <p class="section-subtitle">Gu&#237;as completas y tutoriales paso a paso</p>
+
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-image">&#129302;</div>
+                    <div class="article-content">
+                        <span class="article-category">Comparativa</span>
+                        <h3>ChatGPT vs Claude 2026: Comparativa Completa</h3>
+                        <p>An&#225;lisis detallado de las dos mejores IAs conversacionales. &#191;Cu&#225;l elegir seg&#250;n tu caso de uso?</p>
+                        <a href="/comparadores/chatgpt-vs-claude-2026.html" class="read-more">Leer art&#237;culo &#8594;</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image">&#128187;</div>
+                    <div class="article-content">
+                        <span class="article-category">Tutorial</span>
+                        <h3>Claude para Programaci&#243;n: Tutorial Paso a Paso</h3>
+                        <p>Aprende a usar Claude para escribir c&#243;digo, debuggear y mejorar tu productividad como desarrollador.</p>
+                        <a href="/tutoriales/claude-programacion-2026.html" class="read-more">Leer art&#237;culo &#8594;</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image">&#128640;</div>
+                    <div class="article-content">
+                        <span class="article-category">Gu&#237;a</span>
+                        <h3>50 Mejores Herramientas IA Gratis 2026</h3>
+                        <p>Las mejores herramientas de inteligencia artificial que puedes usar sin pagar. Actualizadas para 2026.</p>
+                        <a href="/herramientas/mejores-ia-gratis-2026.html" class="read-more">Leer art&#237;culo &#8594;</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image">&#128218;</div>
+                    <div class="article-content">
+                        <span class="article-category">Tutorial</span>
+                        <h3>Tutorial Claude en Espa&#241;ol: Gu&#237;a Completa</h3>
+                        <p>Todo lo que necesitas saber para empezar a usar Claude de Anthropic. Desde lo b&#225;sico hasta trucos avanzados.</p>
+                        <a href="/blog/tutorial-claude-espanol.html" class="read-more">Leer art&#237;culo &#8594;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="herramientas" style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title">Herramientas Recomendadas</h2>
+            <p class="section-subtitle">Las IAs que usamos y recomendamos</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">&#129302;</div>
+                    <h3>ChatGPT Plus</h3>
+                    <p>El chatbot m&#225;s vers&#225;til. Ideal para escritura, an&#225;lisis y conversaci&#243;n general.</p>
+                    <a href="https://chat.openai.com" target="_blank" rel="noopener" class="tool-link">Probar Gratis &#8594;</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">&#128172;</div>
+                    <h3>Claude Pro</h3>
+                    <p>El mejor para textos largos y programaci&#243;n. Respuestas m&#225;s naturales y seguras.</p>
+                    <a href="https://claude.ai" target="_blank" rel="noopener" class="tool-link">Probar Gratis &#8594;</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">&#128221;</div>
+                    <h3>Notion AI</h3>
+                    <p>IA integrada en tu workspace. Perfecto para documentaci&#243;n y gesti&#243;n de proyectos.</p>
+                    <a href="https://notion.so" target="_blank" rel="noopener" class="tool-link">Probar Gratis &#8594;</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">&#128396;</div>
+                    <h3>Copy.ai</h3>
+                    <p>Generador de copy para marketing. Emails, ads, posts en segundos.</p>
+                    <a href="https://copy.ai" target="_blank" rel="noopener" class="tool-link">Probar Gratis &#8594;</a>
+                </div>
+            </div>
+
+            <div class="affiliate-notice">
+                <strong>Nota:</strong> Algunos enlaces pueden ser de afiliados. Esto no afecta al precio y nos ayuda a mantener el sitio. <a href="/affiliate-disclosure.html">M&#225;s informaci&#243;n</a>.
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="recursos">
+        <div class="container">
+            <h2 class="section-title">Recursos Gratuitos</h2>
+            <p class="section-subtitle">Descarga gratis para empezar hoy</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">&#128196;</div>
+                    <h3>Gu&#237;a de Prompts B&#225;sicos</h3>
+                    <p>10 prompts esenciales para empezar con cualquier IA. PDF descargable.</p>
+                    <a href="/recursos/guia-prompts-basicos.pdf" class="tool-link">Descargar Gratis</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">&#128202;</div>
+                    <h3>Comparativa IAs 2026</h3>
+                    <p>Tabla comparativa de las 20 mejores IAs con precios y caracter&#237;sticas.</p>
+                    <a href="/recursos/comparativa-ias-2026.pdf" class="tool-link">Descargar Gratis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>&#191;Quieres estar al d&#237;a en IA?</h2>
+            <p>Recibe tutoriales, herramientas nuevas y trucos directamente en tu email. Sin spam.</p>
+            <form class="newsletter-form" action="#" method="POST">
+                <input type="email" placeholder="tu@email.com" required>
+                <button type="submit">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/privacy-policy.html">Privacidad</a>
+                    <a href="/affiliate-disclosure.html">Afiliados</a>
+                    <a href="mailto:VNR.IAsolutions@gmail.com">Contacto</a>
+                </div>
+                <p class="copyright">&copy; 2026 VNR IA Solutions. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tracking affiliate clicks -->
+    <script>
+        document.querySelectorAll('a[href^="https://"]').forEach(link => {
+            link.addEventListener('click', function() {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'affiliate_click', {
+                        'link_url': this.href,
+                        'link_text': this.textContent
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
