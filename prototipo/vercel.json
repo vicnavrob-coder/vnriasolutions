@@ -1,5 +1,5 @@
 {
-  "framework": "nextjs",
-  "installCommand": "npm install --include=dev",
-  "buildCommand": "npm run build"
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "framework": null
 }
