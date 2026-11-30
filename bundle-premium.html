@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bundle Premium 150 Prompts ChatGPT - VNR IA Solutions</title>
+    <meta name="description" content="150 prompts profesionales organizados en 10 categorias. La coleccion mas completa para dominar ChatGPT, Claude y cualquier IA.">
+    <link rel="canonical" href="https://vnriasolutions.com/bundle-premium.html">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border: #1e1e2e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .sticky-bar {
+            background: linear-gradient(90deg, #dc2626, #f59e0b);
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            font-weight: 600;
+        }
+
+        .sticky-bar a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--bg-secondary), #1a1a2e);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: var(--warning);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-light), #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .price-box {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.5em;
+        }
+
+        .current-price {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        .savings {
+            background: #dc2626;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2 {
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--accent-light);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .category-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            color: var(--accent-light);
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+
+        .category-count {
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .comparison {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 60px auto;
+            max-width: 800px;
+        }
+
+        .comparison-header {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .comparison table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison th, .comparison td {
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison th {
+            background: var(--bg-primary);
+        }
+
+        .comparison .check {
+            color: var(--success);
+            font-size: 1.5em;
+        }
+
+        .comparison .cross {
+            color: #dc2626;
+            font-size: 1.5em;
+        }
+
+        .testimonials {
+            background: linear-gradient(135deg, var(--bg-secondary), #1a1a2e);
+            padding: 60px 20px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: var(--bg-primary);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .guarantee {
+            background: linear-gradient(135deg, #065f46, #047857);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 60px auto;
+        }
+
+        .guarantee h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-question:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .final-cta {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--bg-secondary), #1a1a2e);
+        }
+
+        .final-cta h2 {
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 30px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--accent-light);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .current-price { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sticky-bar">
+        OFERTA LIMITADA: 150 Prompts Premium por solo 47 EUR (antes 97 EUR) - <a href="#comprar">Comprar Ahora</a>
+    </div>
+
+    <section class="hero">
+        <span class="hero-badge">NUEVO - EDICION COMPLETA</span>
+        <h1>Bundle Premium: 150 Prompts ChatGPT Profesionales</h1>
+        <p>La coleccion mas completa de prompts en espanol. 10 categorias, 150 prompts probados y optimizados para maximizar tu productividad con IA.</p>
+
+        <div class="price-box" id="comprar">
+            <div class="original-price">97 EUR</div>
+            <div class="current-price">47 EUR</div>
+            <span class="savings">AHORRAS 50 EUR</span>
+            <p style="color: var(--text-muted); margin: 10px 0;">Pago unico - Acceso de por vida</p>
+            <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="cta-btn">Comprar Bundle Premium</a>
+            <p style="color: var(--text-muted); font-size: 0.9em; margin-top: 15px;">Pago seguro con Stripe</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>10 Categorias - 150 Prompts Profesionales</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">&#128200;</div>
+                <h3>Productividad y Organizacion</h3>
+                <p>Planificacion semanal, priorizacion, gestion del tiempo, rutinas y sistemas de trabajo.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#9997;</div>
+                <h3>Escritura y Contenido</h3>
+                <p>Articulos SEO, emails, LinkedIn, newsletters, landing pages, scripts de video.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128188;</div>
+                <h3>Negocios y Estrategia</h3>
+                <p>Analisis DAFO, Business Canvas, pricing, marketing, OKRs, escalado.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128187;</div>
+                <h3>Programacion y Desarrollo</h3>
+                <p>Code review, arquitectura, debugging, refactoring, testing, documentacion.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128640;</div>
+                <h3>Marketing y Ventas</h3>
+                <p>Funnels, email marketing, ads, influencers, A/B testing, retención.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128218;</div>
+                <h3>Aprendizaje y Educacion</h3>
+                <p>Planes de estudio, flashcards, metodo socratico, preparacion de examenes.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128161;</div>
+                <h3>Creatividad e Ideacion</h3>
+                <p>Brainstorming, SCAMPER, analogias, naming, storytelling, innovacion.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128202;</div>
+                <h3>Analisis y Datos</h3>
+                <p>Patrones en datos, encuestas, root cause analysis, metricas, reportes.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#128172;</div>
+                <h3>Comunicacion y Relaciones</h3>
+                <p>Emails dificiles, negociacion, feedback, presentaciones, networking.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">&#127968;</div>
+                <h3>Vida Personal y Bienestar</h3>
+                <p>Life audit, finanzas, estres, sueno, fitness, habitos, vision de vida.</p>
+                <span class="category-count">15 prompts</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="comparison">
+        <div class="comparison-header">
+            <h3>Comparativa de Paquetes</h3>
+        </div>
+        <table>
+            <tr>
+                <th></th>
+                <th>Pack Basico (19 EUR)</th>
+                <th style="background: rgba(99, 102, 241, 0.2);">Bundle Premium (47 EUR)</th>
+            </tr>
+            <tr>
+                <td>Numero de prompts</td>
+                <td>50</td>
+                <td><strong>150</strong></td>
+            </tr>
+            <tr>
+                <td>Categorias cubiertas</td>
+                <td>5</td>
+                <td><strong>10</strong></td>
+            </tr>
+            <tr>
+                <td>Prompts de programacion</td>
+                <td class="cross">&#10060;</td>
+                <td class="check">&#10004;</td>
+            </tr>
+            <tr>
+                <td>Prompts de negocios/estrategia</td>
+                <td class="cross">&#10060;</td>
+                <td class="check">&#10004;</td>
+            </tr>
+            <tr>
+                <td>Prompts de analisis de datos</td>
+                <td class="cross">&#10060;</td>
+                <td class="check">&#10004;</td>
+            </tr>
+            <tr>
+                <td>Tips de uso avanzado</td>
+                <td class="cross">&#10060;</td>
+                <td class="check">&#10004;</td>
+            </tr>
+            <tr>
+                <td>Actualizaciones gratuitas</td>
+                <td class="check">&#10004;</td>
+                <td class="check">&#10004;</td>
+            </tr>
+            <tr>
+                <td><strong>Precio por prompt</strong></td>
+                <td>0.38 EUR</td>
+                <td><strong>0.31 EUR</strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <section class="testimonials">
+        <h2 style="color: var(--accent-light);">Lo que dicen nuestros clientes</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <p class="testimonial-text">"Los prompts de negocios me ayudaron a preparar un pitch deck en 2 horas que antes me habria tomado dias. Increible ROI."</p>
+                <p class="testimonial-author">Carlos M.</p>
+                <p class="testimonial-role">Fundador de startup</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Como desarrollador, los prompts de code review y arquitectura son oro. Me ahorran horas de trabajo cada semana."</p>
+                <p class="testimonial-author">Ana R.</p>
+                <p class="testimonial-role">Senior Developer</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Los prompts de comunicacion me salvaron. Tenia que dar feedback dificil a mi equipo y el prompt me guio perfectamente."</p>
+                <p class="testimonial-author">Miguel L.</p>
+                <p class="testimonial-role">Team Lead</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="guarantee">
+        <h3>Garantia de Satisfaccion 100%</h3>
+        <p>Si los prompts no te ayudan a ser mas productivo con IA en los proximos 30 dias, te devolvemos el dinero. Sin preguntas.</p>
+    </div>
+
+    <section class="container">
+        <h2>Preguntas Frecuentes</h2>
+        <div class="faq">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <span>Funcionan con ChatGPT o solo con Claude?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Funcionan con TODAS las IAs conversacionales: ChatGPT (GPT-4, GPT-3.5), Claude (Opus, Sonnet), Gemini, Llama, Mistral, y cualquier otra. Los prompts estan disenados para ser universales.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>En que formato recibo los prompts?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Recibes acceso a una pagina HTML interactiva que puedes guardar como PDF. Cada prompt tiene su titulo, el texto completo listo para copiar, y un tip de uso para mejores resultados.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Puedo compartir los prompts con mi equipo?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    La licencia es personal. Para equipos, contactanos para licencia empresarial con descuento por volumen.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Hay actualizaciones?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Si, actualizamos el bundle periodicamente con nuevos prompts y mejoras. Las actualizaciones son gratuitas de por vida.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Que diferencia hay con el pack basico?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    El pack basico tiene 50 prompts en 5 categorias. El bundle premium tiene 150 prompts en 10 categorias, incluyendo programacion, negocios, analisis de datos y mas. Es 3x el contenido por menos de 2.5x el precio.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2>Deja de perder tiempo con prompts mediocres</h2>
+        <p>150 prompts profesionales. 10 categorias. Un solo pago.</p>
+        <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="cta-btn">Comprar Bundle Premium - 47 EUR</a>
+        <p style="color: var(--text-muted); margin-top: 20px; font-size: 0.9em;">Pago seguro con Stripe. Acceso inmediato despues del pago.</p>
+    </section>
+
+    <footer>
+        <p><a href="/">VNR IA Solutions</a> | <a href="/privacy-policy.html">Privacidad</a> | <a href="/affiliate-disclosure.html">Afiliados</a></p>
+        <p style="margin-top: 10px;">&copy; 2026 VNR IA Solutions</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
