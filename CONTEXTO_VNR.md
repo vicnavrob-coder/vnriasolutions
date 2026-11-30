@@ -36,7 +36,7 @@
 ### Bloqueadores
 - [ ] API Anthropic sin créditos ($10 necesarios)
 - [ ] GA4 no configurado
-- [ ] Artículos sin HTML publicados
+- [x] Artículos HTML publicados (4/4 completados)
 - [ ] Producto digital incompleto
 
 ---
@@ -85,10 +85,11 @@
 
 1. [COMPLETADO] Crear landing page profesional
 2. [COMPLETADO] Crear sitemap.xml y robots.txt
-3. [EN PROGRESO] Generar HTML de 4 artículos SEO
-4. [ ] Hacer commit y push a GitHub (auto-deploy Vercel)
+3. [COMPLETADO] Generar HTML de 4 artículos SEO
+4. [COMPLETADO] Push a GitHub (desplegado en Vercel)
 5. [ ] Completar producto digital (50 Prompts)
 6. [ ] Configurar GA4 real (requiere Víctor)
+7. [ ] Configurar Lemon Squeezy para pagos
 
 ---
 
@@ -108,5 +109,10 @@
 - Newsletter signup
 - sitemap.xml creado
 - robots.txt creado
-- HTML artículo ChatGPT vs Claude 2026 creado
-- 3 agentes creando HTMLs de artículos restantes
+- 4 artículos HTML profesionales creados:
+  - comparadores/chatgpt-vs-claude-2026.html
+  - tutoriales/claude-programacion-2026.html
+  - herramientas/mejores-ia-gratis-2026.html
+  - blog/tutorial-claude-espanol.html
+- Push a GitHub completado (historial limpio)
+- Sitio desplegado en Vercel: https://vnriasolutions.com
