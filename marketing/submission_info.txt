@@ -1,0 +1,87 @@
+
+=== SUBMISSION INFO ===
+
+Tool Name: VNR IA Solutions - Professional ChatGPT Prompts
+URL: https://vnriasolutions.com
+Category: Productivity / AI Tools / Prompts
+Pricing: Paid (€19-€47)
+
+Description:
+Professional prompt collections for ChatGPT and Claude. 150 optimized prompts across 10 categories: productivity, marketing, programming, business strategy, and more. Ready to copy and use.
+
+Key Features:
+- 150 professional prompts
+- 10 categories (productivity, marketing, programming, etc.)
+- Copy-paste ready
+- Works with ChatGPT, Claude, and all AI assistants
+- Spanish language focus
+
+Contact: VNR.IAsolutions@gmail.com
+
+=== DIRECTORIES TO SUBMIT ===
+
+1. There's An AI For That
+   URL: https://theresanaiforthat.com/submit/
+   Status: [ ] Submitted
+
+2. Future Tools
+   URL: https://www.futuretools.io/submit-a-tool
+   Status: [ ] Submitted
+
+3. AI Scout
+   URL: https://aiscout.net/submit
+   Status: [ ] Submitted
+
+4. TopAI.tools
+   URL: https://topai.tools/submit
+   Status: [ ] Submitted
+
+5. AI Tool Hunt
+   URL: https://www.aitoolhunt.com/submit
+   Status: [ ] Submitted
+
+6. Easy With AI
+   URL: https://easywithai.com/submit/
+   Status: [ ] Submitted
+
+7. Futurepedia
+   URL: https://www.futurepedia.io/submit-tool
+   Status: [ ] Submitted
+
+8. SaaS Hub
+   URL: https://www.saashub.com/submit
+   Status: [ ] Submitted
+
+=== REDDIT POSTS ===
+
+Subreddits to post (when account available):
+- r/ChatGPT
+- r/artificial
+- r/PromptEngineering
+- r/AItools
+- r/spain (in Spanish)
+- r/productivity
+
+Post template:
+---
+Title: I created a collection of 100+ professional ChatGPT prompts [Free article + Premium pack]
+
+Hey everyone!
+
+I've been using ChatGPT daily for work and compiled my best prompts into a collection.
+
+Free: 100 prompts article - https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html
+
+Categories include:
+- Marketing & Copywriting
+- Productivity
+- Programming
+- Business Strategy
+- Email writing
+- Social media
+
+All prompts are copy-paste ready with placeholders.
+
+Would love feedback!
+---
+

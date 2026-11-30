@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Mejores Prompts ChatGPT 2026 [Copiables] | VNR IA Solutions</title>
+    <!-- Vercel Analytics -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Los 100 mejores prompts para ChatGPT en 2026. Listos para copiar y usar. Marketing, productividad, programacion, escritura y mas.">
+    <link rel="canonical" href="https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="100 Mejores Prompts ChatGPT 2026 [Copiables]">
+    <meta property="og:description" content="Los mejores prompts para ChatGPT. Listos para copiar y usar.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --bg-subtle: #27272a;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(9,9,11,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-cta {
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .hero {
+            padding: 7rem 0 3rem;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(34,197,94,0.15);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 2rem 0 4rem;
+        }
+
+        .toc {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .toc h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        .toc ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        .toc a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .toc a:hover { text-decoration: underline; }
+
+        h2 {
+            font-size: 1.5rem;
+            margin: 3rem 0 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        h2:first-of-type { border-top: none; margin-top: 2rem; }
+
+        .prompt-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .prompt-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .prompt-title::before {
+            content: "▸";
+            color: var(--accent);
+        }
+        .prompt-text {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: 'SF Mono', Consolas, monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            position: relative;
+            cursor: pointer;
+        }
+        .prompt-text:hover {
+            border-color: var(--accent);
+        }
+        .prompt-text::after {
+            content: "Clic para copiar";
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: 'Inter', sans-serif;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .prompt-text:hover::after {
+            opacity: 1;
+        }
+        .prompt-text.copied::after {
+            content: "¡Copiado!";
+            background: var(--success);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        .cta-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .cta-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .cta-btn:hover {
+            background: #2563eb;
+        }
+
+        .share-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .share-box p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        .share-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .share-links a {
+            background: var(--bg-subtle);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .share-links a:hover {
+            background: var(--accent);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .toc ul { grid-template-columns: 1fr; }
+            .share-links { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">VNR<span>.</span>IA</a>
+            <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="nav-cta" target="_blank">150 Prompts Pro</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">Actualizado Noviembre 2026</span>
+            <h1>100 Mejores Prompts ChatGPT 2026</h1>
+            <p class="subtitle">Prompts profesionales listos para copiar y usar. Probados y optimizados para obtener los mejores resultados.</p>
+        </div>
+    </section>
+
+    <article class="content">
+        <div class="container">
+            <div class="toc">
+                <h3>Contenido</h3>
+                <ul>
+                    <li><a href="#marketing">Marketing y Copywriting</a></li>
+                    <li><a href="#productividad">Productividad</a></li>
+                    <li><a href="#escritura">Escritura Creativa</a></li>
+                    <li><a href="#programacion">Programacion</a></li>
+                    <li><a href="#negocios">Negocios y Estrategia</a></li>
+                    <li><a href="#educacion">Aprendizaje</a></li>
+                    <li><a href="#emails">Emails Profesionales</a></li>
+                    <li><a href="#redes">Redes Sociales</a></li>
+                </ul>
+            </div>
+
+            <h2 id="marketing">Marketing y Copywriting</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Headline Irresistible</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Genera 10 headlines para [PRODUCTO/SERVICIO] que: 1) Capten atencion en 3 segundos, 2) Incluyan beneficio principal, 3) Creen urgencia. Target: [AUDIENCIA]. Tono: [PROFESIONAL/CASUAL].</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Copy de Anuncio</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Escribe un anuncio de Facebook/Instagram para [PRODUCTO]. Precio: [X]. Beneficio principal: [BENEFICIO]. Incluye: hook, cuerpo persuasivo, CTA urgente. Max 125 palabras. 3 variaciones.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Pagina de Ventas</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Crea el copy para una landing page de [PRODUCTO]. Estructura: Headline + Subheadline, Problema que resuelve, Solucion (tu producto), 5 beneficios con bullets, Testimonios placeholder, FAQ, CTA final. Usa framework PAS.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Secuencia Email de Lanzamiento</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Crea una secuencia de 5 emails para lanzar [PRODUCTO]. Email 1: Anticipacion. Email 2: Valor gratuito. Email 3: Historia. Email 4: Lanzamiento. Email 5: Ultima oportunidad. Incluye asuntos A/B para cada uno.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">USP (Propuesta Unica de Valor)</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Mi producto es [DESCRIPCION]. Competencia: [QUIENES SON]. Genera 5 propuestas de valor unicas que me diferencien. Formato: "[Beneficio] sin [Objecion comun] para [Audiencia especifica]".</div>
+            </div>
+
+            <h2 id="productividad">Productividad</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Planificador Semanal</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Soy [ROL]. Mis tareas esta semana: [LISTA]. Horas disponibles: [X]. Energia alta por las [MANANAS/TARDES]. Crea un plan semanal optimizado que agrupe tareas similares y deje bloques de trabajo profundo.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Desglose de Proyecto</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Proyecto: [DESCRIPCION]. Deadline: [FECHA]. Desglosalo en tareas de max 2 horas. Para cada tarea: descripcion, dependencias, criterio de completado. Ordena por prioridad.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Resumen de Reunion</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Transcripcion de la reunion: [PEGAR NOTAS]. Genera: 1) Resumen ejecutivo (3 bullets), 2) Decisiones tomadas, 3) Action items con responsables, 4) Proximos pasos. Formato profesional.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Automatizar Tarea Repetitiva</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Hago esta tarea frecuentemente: [DESCRIPCION]. Tiempo que me toma: [X]. Herramientas que uso: [LISTA]. Sugiere como automatizarla o hacerla mas eficiente. Se especifico con pasos y herramientas.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Rutina Matutina Optima</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Quiero una rutina matutina de [X] minutos. Objetivos: [LISTA - ej: energia, claridad mental, ejercicio]. Restricciones: [CUALQUIER LIMITACION]. Disena paso a paso con tiempos exactos.</div>
+            </div>
+
+            <div class="cta-box">
+                <h3>¿Quieres los 150 prompts completos?</h3>
+                <p>Accede a la coleccion profesional con 10 categorias y prompts avanzados</p>
+                <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="cta-btn" target="_blank">Conseguir 150 Prompts - 47€</a>
+            </div>
+
+            <h2 id="escritura">Escritura Creativa</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Articulo de Blog SEO</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Escribe un articulo de 1500 palabras sobre [TEMA]. Keyword principal: [KEYWORD]. Incluye: H2 y H3 optimizados, introduccion con hook, bullets, ejemplos practicos, CTA final. Tono: [DESCRIPCION].</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Mejorar Texto Existente</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Mejora este texto manteniendo el mensaje pero haciendolo: 1) Mas claro, 2) Mas persuasivo, 3) Mejor estructurado. Texto: [PEGAR TEXTO]. Explica los cambios principales.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Historia Engaging</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Escribe una historia corta que ilustre [LECCION/CONCEPTO]. Formato: situacion inicial, conflicto, resolucion. Protagonista: [DESCRIPCION]. Que sea memorable y facil de contar. Max 300 palabras.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Reformular para Audiencia</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Tengo este contenido tecnico: [PEGAR]. Reformulalo para [AUDIENCIA - ej: ejecutivos, principiantes, ninos]. Mantiene la precision pero hazlo accesible. Usa analogias si ayuda.</div>
+            </div>
+
+            <h2 id="programacion">Programacion</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Explicar Codigo</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Explica este codigo linea por linea: [CODIGO]. Nivel: [PRINCIPIANTE/INTERMEDIO/AVANZADO]. Incluye: que hace cada parte, por que esta escrito asi, posibles mejoras.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Debug Error</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Error: [MENSAJE DE ERROR]. Codigo: [CODIGO]. Lo que esperaba: [COMPORTAMIENTO]. Lo que pasa: [RESULTADO]. Identifica la causa y dame la solucion con codigo corregido.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Refactorizar Codigo</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Refactoriza este codigo para: mejor legibilidad, menos complejidad, principios SOLID. Codigo: [CODIGO]. Lenguaje: [LENGUAJE]. Explica cada mejora que hagas.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Generar Tests</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Genera tests unitarios para esta funcion: [CODIGO]. Framework: [JEST/PYTEST/etc]. Incluye: happy path, edge cases, error handling. Cobertura objetivo: 90%.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Arquitectura de Sistema</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Necesito disenar la arquitectura para: [APP]. Requisitos: [LISTA]. Usuarios esperados: [CANTIDAD]. Presupuesto: [RANGO]. Proporciona: diagrama conceptual, stack recomendado, consideraciones de escalabilidad.</div>
+            </div>
+
+            <h2 id="negocios">Negocios y Estrategia</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Analisis DAFO</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Realiza un DAFO para [NEGOCIO/PROYECTO]. Industria: [SECTOR]. Competidores: [LISTA]. Dame 5 puntos por cuadrante. Al final, 3 estrategias cruzando Fortalezas con Oportunidades.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Pitch de 30 Segundos</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Crea un elevator pitch de 30 segundos para [NEGOCIO/IDEA]. Incluye: problema, solucion, diferenciador, llamada a la accion. Dame 3 versiones: formal, casual, provocadora.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Estrategia de Precios</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Producto: [DESCRIPCION]. Costes: [DESGLOSE]. Competencia cobra: [RANGO]. Mi diferenciador: [VALOR]. Sugiere 3 estrategias de pricing con pros/contras: penetracion, premium, freemium.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Plan de Accion 90 Dias</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Objetivo: [META]. Situacion actual: [DONDE ESTOY]. Recursos: [QUE TENGO]. Crea un plan de 90 dias con: hitos mensuales, acciones semanales, metricas de progreso, riesgos y contingencias.</div>
+            </div>
+
+            <h2 id="educacion">Aprendizaje</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Plan de Estudio</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Quiero aprender [SKILL]. Nivel actual: [PRINCIPIANTE/INTERMEDIO]. Tiempo: [HORAS/SEMANA]. Objetivo: [PARA QUE]. Crea plan de 3 meses con: recursos, hitos semanales, proyectos practicos, como medir progreso.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Explicacion Feynman</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Explicame [CONCEPTO COMPLEJO] como si tuviera 10 anios. Usa analogias cotidianas, ejemplos concretos, nada de jerga. Al final, 3 preguntas para verificar que entendi.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Resumen de Libro</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Dame un resumen ejecutivo de [LIBRO]. Incluye: tesis principal, 5 ideas clave con ejemplos, como aplicar cada idea, criticas comunes, para quien es util.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Flashcards</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Genera 20 flashcards para estudiar [TEMA]. Formato: Pregunta | Respuesta. Mix de: definiciones, aplicaciones, comparaciones. De basicas a avanzadas.</div>
+            </div>
+
+            <h2 id="emails">Emails Profesionales</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Email de Seguimiento</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Escribe un email de seguimiento para [SITUACION - ej: propuesta enviada, entrevista]. Han pasado [X] dias. Objetivo: [QUE QUIERO]. Tono: profesional pero no desesperado. Max 100 palabras.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Email Frio de Ventas</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Email frio para [TIPO DE EMPRESA]. Ofrezco: [SERVICIO]. Beneficio principal: [RESULTADO]. Escribe email de 75 palabras max con: personalizacion, valor inmediato, CTA claro. Incluye 3 asuntos A/B.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Respuesta Diplomatica</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Necesito responder a este email: [PEGAR EMAIL]. El tono original es [DESCRIPCION]. Mi posicion: [QUE QUIERO COMUNICAR]. Escribe respuesta profesional que mantenga la relacion pero sea firme.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Email de Disculpa</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Situacion: [QUE PASO]. Mi responsabilidad: [QUE HICE MAL]. Escribe email de disculpa genuino: reconoce el error sin excusas, ofrece solucion, previene repeticion. Max 150 palabras.</div>
+            </div>
+
+            <h2 id="redes">Redes Sociales</h2>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Post de LinkedIn</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Crea un post de LinkedIn sobre [TEMA/EXPERIENCIA]. Formato: hook inicial, historia/insight, leccion aprendida, pregunta engagement. Max 1300 caracteres. Dame 3 variaciones del hook.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Hilo de Twitter/X</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Hilo de 10 tweets sobre [TEMA]. Tweet 1: hook irresistible. Cada tweet debe funcionar solo pero crear tension. Tweet 10: CTA + resumen. Numera (1/10, 2/10...).</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Carrusel Instagram</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Carrusel de 10 slides sobre [TEMA]. Slide 1: hook visual. Slides 2-9: contenido educativo. Slide 10: CTA. Para cada slide: texto (max 50 palabras) y sugerencia visual.</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">Bio Profesional</div>
+                <div class="prompt-text" onclick="copyPrompt(this)">Crea mi bio en 4 versiones: Twitter (160 chars), LinkedIn (300 palabras), Instagram (150 chars), formal (200 palabras). Datos: [NOMBRE, ROL, LOGROS]. Incluye algo memorable.</div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Coleccion Completa: 150 Prompts Profesionales</h3>
+                <p>10 categorias incluyendo Programacion, Analisis de Datos, Creatividad, Negociacion y mas. Todos optimizados y listos para usar.</p>
+                <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="cta-btn" target="_blank">Acceder Ahora - 47€</a>
+            </div>
+
+            <div class="share-box">
+                <p>¿Te ha sido util? Compartelo:</p>
+                <div class="share-links">
+                    <a href="https://twitter.com/intent/tweet?text=100%20Mejores%20Prompts%20ChatGPT%202026%20%5BCopiables%5D&url=https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html" target="_blank">Twitter</a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html" target="_blank">LinkedIn</a>
+                    <a href="https://wa.me/?text=100%20Mejores%20Prompts%20ChatGPT%202026:%20https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+    </article>
+
+    <footer>
+        <div class="container">
+            <p><a href="/">VNR IA Solutions</a> | <a href="/bundle-premium.html">150 Prompts Pro</a> | <a href="/privacy-policy.html">Privacidad</a></p>
+            <p style="margin-top: 0.5rem;">© 2026 VNR IA Solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyPrompt(element) {
+            navigator.clipboard.writeText(element.textContent);
+            element.classList.add('copied');
+            setTimeout(() => element.classList.remove('copied'), 2000);
+        }
+    </script>
+</body>
+</html>
