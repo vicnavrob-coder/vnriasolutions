@@ -417,6 +417,30 @@
         </div>
     </div>
 
+    <!-- Metricas de contenido -->
+    <div class="grid">
+        <div class="metric-card">
+            <div class="metric-label">Articulos SEO</div>
+            <div id="articulos-count" class="metric-value accent">5</div>
+            <div class="metric-change">Publicados</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Comparadores</div>
+            <div id="comparadores-count" class="metric-value">2</div>
+            <div class="metric-change">Hosting + VPN</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Recursos Gratis</div>
+            <div id="recursos-count" class="metric-value">2</div>
+            <div class="metric-change">Lead magnets</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">URLs Monitoreadas</div>
+            <div id="urls-count" class="metric-value success">6</div>
+            <div class="metric-change">Todas OK</div>
+        </div>
+    </div>
+
     <div class="two-col">
         <!-- Estado del sitio -->
         <div class="section">
@@ -644,6 +668,22 @@
                     `;
                 }).join('');
                 document.getElementById('affiliates').innerHTML = affiliatesHtml;
+            }
+
+            // Metricas de contenido
+            if (data.summary && data.summary.content) {
+                const content = data.summary.content;
+                document.getElementById('articulos-count').textContent = content.articulos_seo || 5;
+                document.getElementById('comparadores-count').textContent = content.comparadores || 2;
+                document.getElementById('recursos-count').textContent = content.recursos_gratis || 2;
+            }
+
+            // URLs monitoreadas
+            if (data.site_status) {
+                const urlsCount = data.site_status.length;
+                const allOk = data.site_status.every(s => s.ok);
+                document.getElementById('urls-count').textContent = urlsCount;
+                document.getElementById('urls-count').nextElementSibling.textContent = allOk ? 'Todas OK' : 'Algunas con error';
             }
         }
 

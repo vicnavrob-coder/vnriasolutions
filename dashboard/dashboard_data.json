@@ -1,41 +1,41 @@
 {
-  "updated_at": "2026-11-30T22:30:54.591752",
+  "updated_at": "2026-11-30T22:42:56.891865",
   "site_status": [
     {
       "url": "https://vnriasolutions.com",
       "status": 200,
       "ok": true,
-      "time_ms": 112
+      "time_ms": 448
     },
     {
       "url": "https://vnriasolutions.com/bundle-premium.html",
       "status": 200,
       "ok": true,
-      "time_ms": 96
+      "time_ms": 349
     },
     {
       "url": "https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html",
       "status": 200,
       "ok": true,
-      "time_ms": 276
+      "time_ms": 209
     },
     {
       "url": "https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html",
       "status": 200,
       "ok": true,
-      "time_ms": 124
+      "time_ms": 356
     },
     {
       "url": "https://vnriasolutions.com/servicios.html",
       "status": 200,
       "ok": true,
-      "time_ms": 77
+      "time_ms": 208
     },
     {
       "url": "https://vnriasolutions.com/herramientas-ia.html",
       "status": 200,
       "ok": true,
-      "time_ms": 90
+      "time_ms": 189
     }
   ],
   "stripe": {
@@ -129,6 +129,6 @@
   },
   "health": {
     "site_ok": true,
-    "avg_response_ms": 129
+    "avg_response_ms": 293
   }
 }
