@@ -38,7 +38,8 @@
 - [ ] GA4 no configurado
 - [x] Artículos HTML publicados (4/4 completados)
 - [x] Producto digital completo (50 Prompts)
-- [ ] **Vercel:** Cambiar Framework a "Other" en dashboard (Settings → General)
+- [x] Vercel configurado y funcionando
+- [x] Stripe producto y payment link creado
 
 ---
 
@@ -88,9 +89,10 @@
 2. [COMPLETADO] Crear sitemap.xml y robots.txt
 3. [COMPLETADO] Generar HTML de 4 artículos SEO
 4. [COMPLETADO] Push a GitHub (desplegado en Vercel)
-5. [ ] Completar producto digital (50 Prompts)
-6. [ ] Configurar GA4 real (requiere Víctor)
-7. [ ] Configurar Lemon Squeezy para pagos
+5. [COMPLETADO] Completar producto digital (50 Prompts)
+6. [COMPLETADO] Configurar Stripe para pagos
+7. [COMPLETADO] Crear producto entregable HTML
+8. [ ] Configurar GA4 real (requiere Víctor)
 
 ---
 
@@ -117,3 +119,8 @@
   - blog/tutorial-claude-espanol.html
 - Push a GitHub completado (historial limpio)
 - Sitio desplegado en Vercel: https://vnriasolutions.com
+- **Producto en Stripe creado:** prod_VimKrW2cz7L3N3
+- **Payment link activo:** https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02
+- **Página de gracias creada:** gracias-compra.html
+- **Producto entregable:** productos/50-Prompts-ChatGPT-Profesionales-VNR.html
+- Landing page actualizada con link de compra real

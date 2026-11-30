@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gracias por tu compra - VNR IA Solutions</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .download-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .download-box h2 {
+            color: #92400e;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .download-box p {
+            color: #78350f;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-download:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .next-steps {
+            text-align: left;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .next-steps h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .next-steps li::before {
+            content: "1";
+            position: absolute;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .next-steps li:nth-child(1)::before { content: "1"; }
+        .next-steps li:nth-child(2)::before { content: "2"; }
+        .next-steps li:nth-child(3)::before { content: "3"; }
+
+        .support {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .support a {
+            color: var(--primary);
+        }
+
+        .back-link {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-card">
+            <div class="checkmark">&#10003;</div>
+            <h1>Gracias por tu compra</h1>
+            <p class="subtitle">Tu pago se ha procesado correctamente. Ya puedes descargar tu producto.</p>
+
+            <div class="download-box">
+                <h2>50 Prompts ChatGPT Profesionales</h2>
+                <p>Haz clic en el boton para acceder a tus 50 prompts. Puedes guardarlos como PDF usando el boton en la pagina.</p>
+                <a href="/productos/50-Prompts-ChatGPT-Profesionales-VNR.html" class="btn-download" target="_blank">Acceder a los Prompts</a>
+            </div>
+
+            <div class="next-steps">
+                <h3>Proximos pasos:</h3>
+                <ul>
+                    <li>Descarga el PDF y guardalo en un lugar seguro</li>
+                    <li>Abre el PDF y elige el prompt que necesitas para tu tarea</li>
+                    <li>Copia el prompt en ChatGPT y personaliza las variables marcadas</li>
+                </ul>
+            </div>
+
+            <div class="support">
+                Si tienes alguna pregunta sobre los prompts o necesitas ayuda, escribenos a <a href="mailto:VNR.IAsolutions@gmail.com">VNR.IAsolutions@gmail.com</a>
+            </div>
+
+            <div class="back-link">
+                <a href="/">&larr; Volver a VNR IA Solutions</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 VNR IA Solutions. Todos los derechos reservados.
+    </footer>
+</body>
+</html>
