@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist: Implementar IA en tu Negocio [PDF Gratis] | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Checklist gratuito para implementar inteligencia artificial en tu negocio. 25 pasos prácticos. Descarga PDF gratis.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { max-width: 700px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .hero {
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(34,197,94,0.15);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .checklist {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .checklist h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        .checklist-section {
+            margin-bottom: 2rem;
+        }
+        .checklist-section h3 {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            color: var(--text-muted);
+        }
+        .check-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--success);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .check-item.checked label {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .download-box {
+            background: linear-gradient(135deg, #1e3a5f, #0f172a);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .download-box h3 {
+            margin-bottom: 1rem;
+        }
+        .download-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .download-btn {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .download-btn:hover { opacity: 0.9; }
+
+        .upsell {
+            background: var(--bg-elevated);
+            border: 2px solid var(--success);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .upsell h3 { margin-bottom: 0.5rem; }
+        .upsell p { color: var(--text-muted); margin-bottom: 1rem; }
+        .upsell .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+        .upsell .price-old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        .upsell a {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        @media print {
+            body { background: white; color: black; }
+            .download-box, .upsell, nav { display: none; }
+            .checklist { border: 2px solid #000; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <span class="badge">RECURSO GRATUITO</span>
+            <h1>Checklist: Implementar IA en tu Negocio</h1>
+            <p class="subtitle">25 pasos prácticos para integrar inteligencia artificial en tu empresa</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="checklist">
+            <h2>Tu Checklist de Implementación IA</h2>
+
+            <div class="checklist-section">
+                <h3>Fase 1: Evaluación (Semana 1)</h3>
+                <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Identificar 3 tareas repetitivas que consumen más tiempo</label></div>
+                <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Listar procesos que requieren creación de contenido</label></div>
+                <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Evaluar tareas de atención al cliente automatizables</label></div>
+                <div class="check-item"><input type="checkbox" id="c4"><label for="c4">Calcular horas semanales en cada tarea identificada</label></div>
+                <div class="check-item"><input type="checkbox" id="c5"><label for="c5">Priorizar por impacto potencial (horas × frecuencia)</label></div>
+            </div>
+
+            <div class="checklist-section">
+                <h3>Fase 2: Herramientas (Semana 2)</h3>
+                <div class="check-item"><input type="checkbox" id="c6"><label for="c6">Crear cuenta en ChatGPT Plus o Claude Pro</label></div>
+                <div class="check-item"><input type="checkbox" id="c7"><label for="c7">Configurar workspace de equipo (si aplica)</label></div>
+                <div class="check-item"><input type="checkbox" id="c8"><label for="c8">Instalar extensiones de navegador para IA</label></div>
+                <div class="check-item"><input type="checkbox" id="c9"><label for="c9">Crear biblioteca de prompts base para tu negocio</label></div>
+                <div class="check-item"><input type="checkbox" id="c10"><label for="c10">Documentar flujos de trabajo actuales</label></div>
+            </div>
+
+            <div class="checklist-section">
+                <h3>Fase 3: Piloto (Semana 3-4)</h3>
+                <div class="check-item"><input type="checkbox" id="c11"><label for="c11">Seleccionar 1 proceso para piloto inicial</label></div>
+                <div class="check-item"><input type="checkbox" id="c12"><label for="c12">Crear prompts específicos para ese proceso</label></div>
+                <div class="check-item"><input type="checkbox" id="c13"><label for="c13">Ejecutar piloto durante 1 semana</label></div>
+                <div class="check-item"><input type="checkbox" id="c14"><label for="c14">Medir tiempo antes vs después</label></div>
+                <div class="check-item"><input type="checkbox" id="c15"><label for="c15">Documentar problemas y soluciones</label></div>
+            </div>
+
+            <div class="checklist-section">
+                <h3>Fase 4: Expansión (Mes 2)</h3>
+                <div class="check-item"><input type="checkbox" id="c16"><label for="c16">Aplicar aprendizajes del piloto</label></div>
+                <div class="check-item"><input type="checkbox" id="c17"><label for="c17">Expandir a 2-3 procesos adicionales</label></div>
+                <div class="check-item"><input type="checkbox" id="c18"><label for="c18">Entrenar a equipo en uso de prompts</label></div>
+                <div class="check-item"><input type="checkbox" id="c19"><label for="c19">Crear guía interna de mejores prácticas</label></div>
+                <div class="check-item"><input type="checkbox" id="c20"><label for="c20">Establecer métricas de seguimiento</label></div>
+            </div>
+
+            <div class="checklist-section">
+                <h3>Fase 5: Optimización (Mes 3+)</h3>
+                <div class="check-item"><input type="checkbox" id="c21"><label for="c21">Revisar ROI de implementación</label></div>
+                <div class="check-item"><input type="checkbox" id="c22"><label for="c22">Identificar nuevas oportunidades de automatización</label></div>
+                <div class="check-item"><input type="checkbox" id="c23"><label for="c23">Evaluar herramientas avanzadas (APIs, integraciones)</label></div>
+                <div class="check-item"><input type="checkbox" id="c24"><label for="c24">Crear dashboard de métricas IA</label></div>
+                <div class="check-item"><input type="checkbox" id="c25"><label for="c25">Planificar siguiente fase de expansión</label></div>
+            </div>
+        </div>
+
+        <div class="download-box">
+            <h3>Descarga este Checklist en PDF</h3>
+            <p>Guárdalo e imprímelo para seguir tu progreso</p>
+            <button class="download-btn" onclick="window.print()">Descargar PDF</button>
+        </div>
+
+        <div class="upsell">
+            <h3>¿Quieres los prompts listos para cada paso?</h3>
+            <p>150 prompts profesionales que cubren todos los casos de uso de este checklist</p>
+            <span class="price-old">€99</span> <span class="price">€47</span>
+            <br>
+            <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03">Obtener 150 Prompts Profesionales</a>
+        </div>
+    </div>
+
+    <script>
+        // Save checkbox state
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            const saved = localStorage.getItem(cb.id);
+            if (saved === 'true') {
+                cb.checked = true;
+                cb.parentElement.classList.add('checked');
+            }
+            cb.addEventListener('change', () => {
+                localStorage.setItem(cb.id, cb.checked);
+                cb.parentElement.classList.toggle('checked', cb.checked);
+            });
+        });
+    </script>
+</body>
+</html>

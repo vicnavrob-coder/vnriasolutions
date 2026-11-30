@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Referidos - Gana €10 por cada amigo | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Gana €10 por cada amigo que compre usando tu enlace. Programa de referidos VNR IA Solutions.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .hero {
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(245,158,11,0.15);
+            color: var(--warning);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .earnings-highlight {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--success);
+            margin: 1rem 0;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .how-it-works {
+            margin: 3rem 0;
+        }
+        .how-it-works h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .step {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+        .step h3 {
+            margin-bottom: 0.5rem;
+        }
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .signup-box {
+            background: linear-gradient(135deg, #1e3a5f, #0f172a);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+        .signup-box h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .submit-btn {
+            width: 100%;
+            background: var(--success);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 3rem 0;
+        }
+        .benefit {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .benefit h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+        .benefit p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .faq {
+            margin: 3rem 0;
+        }
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .faq-item {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .faq-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .steps { grid-template-columns: 1fr; }
+            .benefits { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <span class="badge">PROGRAMA DE REFERIDOS</span>
+            <h1>Gana Dinero Recomendando</h1>
+            <div class="earnings-highlight">€10</div>
+            <p class="subtitle">Por cada persona que compre usando tu enlace de referido</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="how-it-works">
+            <h2>Cómo Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Regístrate</h3>
+                    <p>Obtén tu enlace único de referido en segundos</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Comparte</h3>
+                    <p>Envía tu enlace a amigos, colegas o en redes sociales</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Gana €10</h3>
+                    <p>Recibe €10 por cada venta completada</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="signup-box">
+            <h2>Obtén tu Enlace de Referido</h2>
+            <form action="https://formspree.io/f/xdoqpvbo" method="POST">
+                <input type="hidden" name="_subject" value="Nuevo registro programa referidos VNR">
+                <div class="form-group">
+                    <label>Tu nombre</label>
+                    <input type="text" name="name" required placeholder="María García">
+                </div>
+                <div class="form-group">
+                    <label>Tu email</label>
+                    <input type="email" name="email" required placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>¿Cómo planeas compartirlo?</label>
+                    <input type="text" name="channel" placeholder="Redes sociales, blog, newsletter...">
+                </div>
+                <button type="submit" class="submit-btn">Obtener Mi Enlace de Referido</button>
+            </form>
+        </div>
+
+        <div class="benefits">
+            <div class="benefit">
+                <h3>💰 Comisiones Altas</h3>
+                <p>€10 por cada venta del Bundle Premium (€47). Eso es más del 20% de comisión.</p>
+            </div>
+            <div class="benefit">
+                <h3>⚡ Pago Rápido</h3>
+                <p>Pagos semanales vía PayPal o transferencia cuando acumules €50+.</p>
+            </div>
+            <div class="benefit">
+                <h3>📊 Dashboard</h3>
+                <p>Accede a tu panel para ver clics, conversiones y ganancias en tiempo real.</p>
+            </div>
+            <div class="benefit">
+                <h3>🎁 Bonus</h3>
+                <p>Consigue 10 ventas en un mes y gana un bonus extra de €50.</p>
+            </div>
+        </div>
+
+        <div class="faq">
+            <h2>Preguntas Frecuentes</h2>
+            <div class="faq-item">
+                <h3>¿Necesito haber comprado el producto para ser referido?</h3>
+                <p>No es obligatorio, pero recomendamos que conozcas el producto para poder hablar de él con propiedad.</p>
+            </div>
+            <div class="faq-item">
+                <h3>¿Cuánto tiempo dura la cookie de tracking?</h3>
+                <p>30 días. Si alguien hace clic en tu enlace y compra en los siguientes 30 días, recibes la comisión.</p>
+            </div>
+            <div class="faq-item">
+                <h3>¿Puedo compartir en redes sociales?</h3>
+                <p>¡Sí! Puedes compartir en cualquier plataforma: Twitter, LinkedIn, Facebook, TikTok, tu blog, newsletter...</p>
+            </div>
+            <div class="faq-item">
+                <h3>¿Hay límite de ganancias?</h3>
+                <p>No hay límite. Cuantas más ventas generes, más ganas. Algunos de nuestros referidos ganan +€500/mes.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

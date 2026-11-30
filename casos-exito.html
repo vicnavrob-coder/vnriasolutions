@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casos de Éxito | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Descubre cómo profesionales y empresas están usando nuestros prompts para multiplicar su productividad y resultados.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(9,9,11,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+
+        .hero {
+            padding: 7rem 0 3rem;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 3rem 0;
+        }
+        .stat {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .cases-grid {
+            display: grid;
+            gap: 24px;
+            margin: 3rem 0;
+        }
+
+        .case-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 24px;
+        }
+
+        .case-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .case-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+        .case-role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .case-quote {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+        .case-results {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .case-result {
+            background: var(--bg);
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+        .case-result strong {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+        .case-result span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e3a5f, #0f172a);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .stats { grid-template-columns: 1fr; }
+            .case-card { grid-template-columns: 1fr; text-align: center; }
+            .case-avatar { margin: 0 auto; }
+            .case-quote { border-left: none; border-top: 3px solid var(--accent); padding: 1rem 0 0; }
+            .case-results { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">VNR<span>.</span>IA Solutions</a>
+            <a href="/bundle-premium.html" style="background: var(--success); color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600;">Ver Prompts</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Casos de Éxito</h1>
+            <p class="subtitle">Profesionales reales usando nuestros prompts para transformar su trabajo con IA</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Profesionales usando nuestros prompts</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Reportan ahorro de tiempo significativo</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4.8/5</div>
+                <div class="stat-label">Valoración media de clientes</div>
+            </div>
+        </div>
+
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-avatar">MR</div>
+                <div class="case-content">
+                    <h3>María Rodríguez</h3>
+                    <div class="case-role">Copywriter Freelance, Barcelona</div>
+                    <p class="case-quote">"Antes tardaba 4 horas en escribir un artículo de blog. Ahora con los prompts de VNR, tengo el primer borrador en 30 minutos. Mi productividad se ha multiplicado por 5."</p>
+                    <div class="case-results">
+                        <div class="case-result">
+                            <strong>5x</strong>
+                            <span>Más productividad</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>+€2.000/mes</strong>
+                            <span>Ingresos adicionales</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>12</strong>
+                            <span>Clientes nuevos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-avatar">JL</div>
+                <div class="case-content">
+                    <h3>Jorge López</h3>
+                    <div class="case-role">CEO de Agencia de Marketing, Madrid</div>
+                    <p class="case-quote">"Implementamos los prompts en todo el equipo. El ROI fue brutal: redujimos costes de producción de contenido un 60% manteniendo la misma calidad."</p>
+                    <div class="case-results">
+                        <div class="case-result">
+                            <strong>-60%</strong>
+                            <span>Costes producción</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>3x</strong>
+                            <span>Más proyectos/mes</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>8</strong>
+                            <span>Empleados formados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-avatar">AS</div>
+                <div class="case-content">
+                    <h3>Ana Sánchez</h3>
+                    <div class="case-role">Programadora Full-Stack, Valencia</div>
+                    <p class="case-quote">"Los prompts de programación me ayudan a debuggear código en minutos en lugar de horas. También uso los de documentación para generar docs técnicas automáticamente."</p>
+                    <div class="case-results">
+                        <div class="case-result">
+                            <strong>-70%</strong>
+                            <span>Tiempo debugging</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>2h/día</strong>
+                            <span>Tiempo ahorrado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-avatar">CP</div>
+                <div class="case-content">
+                    <h3>Carlos Pérez</h3>
+                    <div class="case-role">Emprendedor E-commerce, Sevilla</div>
+                    <p class="case-quote">"Usé los prompts de SEO y copywriting para mi tienda online. En 3 meses, el tráfico orgánico subió un 150% y las conversiones un 40%."</p>
+                    <div class="case-results">
+                        <div class="case-result">
+                            <strong>+150%</strong>
+                            <span>Tráfico orgánico</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>+40%</strong>
+                            <span>Conversiones</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>+€5.000</strong>
+                            <span>Ventas mensuales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-avatar">LG</div>
+                <div class="case-content">
+                    <h3>Laura García</h3>
+                    <div class="case-role">Consultora de Negocios, Bilbao</div>
+                    <p class="case-quote">"Los prompts de estrategia de negocio me ayudan a preparar presentaciones y análisis para clientes en la mitad del tiempo. Mis clientes notan la diferencia en la calidad."</p>
+                    <div class="case-results">
+                        <div class="case-result">
+                            <strong>50%</strong>
+                            <span>Menos tiempo prep</span>
+                        </div>
+                        <div class="case-result">
+                            <strong>+30%</strong>
+                            <span>Retención clientes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Únete a los profesionales que ya usan IA de forma efectiva</h2>
+            <p>Obtén acceso a los mismos prompts que están usando estos profesionales para transformar su trabajo.</p>
+            <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="cta-btn">Obtener 150 Prompts - €47</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 VNR IA Solutions</p>
+        </div>
+    </footer>
+</body>
+</html>

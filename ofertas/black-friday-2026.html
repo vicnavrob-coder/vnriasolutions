@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK FRIDAY 2026 - 70% OFF | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Oferta Black Friday: 70% de descuento en todos los productos VNR IA Solutions. Solo hasta el 30 de noviembre.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --accent: #ff3e3e;
+            --gold: #ffd700;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Countdown Banner */
+        .countdown-banner {
+            background: var(--accent);
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        .countdown-banner span {
+            background: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 0 2px;
+            font-family: monospace;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: radial-gradient(circle at 50% 50%, #1a0a0a 0%, #000 70%);
+        }
+
+        .bf-badge {
+            background: var(--accent);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .discount {
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            margin: 1rem 0;
+            text-shadow: 0 0 60px rgba(255,62,62,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 3rem;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .offer-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        .offer-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, #1a1a0a 0%, #0a0a00 100%);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+        .offer-card.featured .offer-badge {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .offer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-desc {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .price-old {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 1.25rem;
+        }
+        .price-new {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        .price-save {
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .offer-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .offer-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        .offer-features li:before {
+            content: "✓ ";
+            color: var(--gold);
+        }
+
+        .offer-btn {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .offer-btn:hover {
+            background: #ff5555;
+            transform: scale(1.02);
+        }
+        .offer-card.featured .offer-btn {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .guarantee {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            color: #666;
+        }
+        .guarantee strong {
+            color: var(--gold);
+        }
+
+        .urgency {
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-weight: 700;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .offers-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-banner">
+        OFERTA TERMINA EN: <span id="hours">23</span>:<span id="minutes">59</span>:<span id="seconds">59</span>
+    </div>
+
+    <section class="hero">
+        <div class="bf-badge">BLACK FRIDAY 2026</div>
+        <h1>LA OFERTA DEL AÑO</h1>
+        <div class="discount">-70%</div>
+        <p class="subtitle">En todos los productos VNR IA Solutions</p>
+
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-badge">-70%</div>
+                <h3 class="offer-title">Pack Básico</h3>
+                <p class="offer-desc">50 Prompts profesionales para empezar</p>
+                <div class="price-row">
+                    <span class="price-old">€39</span>
+                    <span class="price-new">€12</span>
+                    <span class="price-save">AHORRAS €27</span>
+                </div>
+                <ul class="offer-features">
+                    <li>50 prompts optimizados</li>
+                    <li>5 categorías principales</li>
+                    <li>Formato copiable</li>
+                    <li>Actualizaciones incluidas</li>
+                </ul>
+                <a href="https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02" class="offer-btn">COMPRAR AHORA - €12</a>
+            </div>
+
+            <div class="offer-card featured">
+                <div class="offer-badge">MÁS VENDIDO</div>
+                <h3 class="offer-title">Bundle Premium</h3>
+                <p class="offer-desc">150 Prompts + 10 categorías completas</p>
+                <div class="price-row">
+                    <span class="price-old">€99</span>
+                    <span class="price-new">€27</span>
+                    <span class="price-save">AHORRAS €72</span>
+                </div>
+                <ul class="offer-features">
+                    <li>150 prompts profesionales</li>
+                    <li>10 categorías completas</li>
+                    <li>Bonus: Guía de uso</li>
+                    <li>Soporte prioritario</li>
+                    <li>Actualizaciones de por vida</li>
+                </ul>
+                <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" class="offer-btn">COMPRAR AHORA - €27</a>
+            </div>
+        </div>
+
+        <div class="guarantee">
+            <p><strong>Garantía 30 días</strong> - Si no te sirve, te devolvemos el dinero. Sin preguntas.</p>
+        </div>
+    </section>
+
+    <div class="urgency">
+        ⚡ 127 personas viendo esta oferta ahora mismo ⚡
+    </div>
+
+    <script>
+        // Countdown timer (24 hours from now)
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+
+            const diff = endOfDay - now;
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>

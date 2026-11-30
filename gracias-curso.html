@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu compra! - Mini-Curso ChatGPT | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 600px;
+            text-align: center;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.5rem;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .access-box {
+            background: var(--bg-elevated);
+            border: 2px solid var(--success);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .access-box h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .lesson-list {
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+        .lesson {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .lesson-number {
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .lesson span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+        .note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">✓</div>
+        <h1>¡Compra Completada!</h1>
+        <p>Gracias por adquirir el Mini-Curso "Domina ChatGPT en 7 Días". Recibirás un email con todos los accesos en los próximos minutos.</p>
+
+        <div class="access-box">
+            <h2>Tu contenido incluye:</h2>
+            <div class="lesson-list">
+                <div class="lesson">
+                    <div class="lesson-number">1</div>
+                    <span>Fundamentos de Prompt Engineering</span>
+                </div>
+                <div class="lesson">
+                    <div class="lesson-number">2</div>
+                    <span>Prompts para Productividad Personal</span>
+                </div>
+                <div class="lesson">
+                    <div class="lesson-number">3</div>
+                    <span>Prompts para Marketing y Ventas</span>
+                </div>
+                <div class="lesson">
+                    <div class="lesson-number">4</div>
+                    <span>Prompts para Contenido y SEO</span>
+                </div>
+                <div class="lesson">
+                    <div class="lesson-number">5</div>
+                    <span>Prompts para Programación</span>
+                </div>
+                <div class="lesson">
+                    <div class="lesson-number">6</div>
+                    <span>Automatización de Workflows</span>
+                </div>
+                <div class="lesson">
+                    <div class="lesson-number">7</div>
+                    <span>Proyecto Final + Certificado</span>
+                </div>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">+ 50 prompts exclusivos del curso</p>
+            <a href="mailto:VNR.IAsolutions@gmail.com?subject=Acceso%20Mini-Curso%20ChatGPT" class="btn">Contactar si no recibo el email</a>
+        </div>
+
+        <p class="note">El acceso se envía automáticamente al email de compra. Revisa spam si no lo ves en 10 minutos.</p>
+    </div>
+</body>
+</html>

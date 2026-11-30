@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Curso: Domina ChatGPT en 7 Días | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Aprende a dominar ChatGPT en solo 7 días. 7 lecciones en video + 50 prompts exclusivos + certificado. Curso práctico 100%.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, #1e3a5f 0%, var(--bg) 70%);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(245,158,11,0.15);
+            color: var(--warning);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .price-box {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 12px;
+            background: var(--bg-elevated);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .price-old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.25rem;
+        }
+        .price-new {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            transition: transform 0.2s;
+        }
+        .cta-btn:hover { transform: scale(1.02); }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 4rem 0;
+        }
+        .feature {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .feature h3 {
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .curriculum {
+            margin: 4rem 0;
+        }
+        .curriculum h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .lesson-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: grid;
+            grid-template-columns: 60px 1fr auto;
+            align-items: center;
+            gap: 20px;
+        }
+        .lesson-day {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .lesson-day span:first-child {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        .lesson-day span:last-child {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        .lesson-info h3 {
+            margin-bottom: 0.25rem;
+        }
+        .lesson-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .lesson-duration {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .guarantee {
+            background: linear-gradient(135deg, #064e3b, #0f172a);
+            border: 2px solid var(--success);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        .guarantee h2 {
+            margin-bottom: 1rem;
+        }
+        .guarantee p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .final-cta {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .final-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .features { grid-template-columns: 1fr; }
+            .lesson-card { grid-template-columns: 1fr; text-align: center; }
+            .lesson-day { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <span class="badge">NUEVO CURSO 2026</span>
+            <h1>Domina ChatGPT en 7 Días</h1>
+            <p class="subtitle">El curso práctico para profesionales que quieren multiplicar su productividad con IA</p>
+
+            <div class="price-box">
+                <span class="price-old">€197</span>
+                <span class="price-new">€97</span>
+            </div>
+
+            <br>
+            <a href="https://buy.stripe.com/14A4gz7yu0cO8Ts8vw5wI04" class="cta-btn">Acceder al Curso - €97</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎥</div>
+                <h3>7 Lecciones en Video</h3>
+                <p>Videos cortos y prácticos. Sin relleno, solo lo esencial.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📝</div>
+                <h3>50 Prompts Exclusivos</h3>
+                <p>Prompts que no encontrarás en ningún otro lugar.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <h3>Certificado</h3>
+                <p>Certificado de finalización para tu LinkedIn.</p>
+            </div>
+        </div>
+
+        <div class="curriculum">
+            <h2>Programa del Curso</h2>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>1</span></div>
+                <div class="lesson-info">
+                    <h3>Fundamentos de Prompt Engineering</h3>
+                    <p>Anatomía de un prompt perfecto. Los 5 elementos que marcan la diferencia.</p>
+                </div>
+                <div class="lesson-duration">25 min</div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>2</span></div>
+                <div class="lesson-info">
+                    <h3>Productividad Personal x10</h3>
+                    <p>Automatiza tareas diarias: emails, resúmenes, planificación, decisiones.</p>
+                </div>
+                <div class="lesson-duration">30 min</div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>3</span></div>
+                <div class="lesson-info">
+                    <h3>Marketing y Ventas con IA</h3>
+                    <p>Copywriting, emails de venta, propuestas comerciales, social media.</p>
+                </div>
+                <div class="lesson-duration">35 min</div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>4</span></div>
+                <div class="lesson-info">
+                    <h3>Contenido y SEO</h3>
+                    <p>Artículos de blog, descripciones de producto, estrategia de contenido.</p>
+                </div>
+                <div class="lesson-duration">30 min</div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>5</span></div>
+                <div class="lesson-info">
+                    <h3>Programación y Código</h3>
+                    <p>Debugging, code review, documentación, tests automatizados.</p>
+                </div>
+                <div class="lesson-duration">35 min</div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>6</span></div>
+                <div class="lesson-info">
+                    <h3>Automatización de Workflows</h3>
+                    <p>Integrar ChatGPT en tu flujo de trabajo diario. Zapier, APIs, shortcuts.</p>
+                </div>
+                <div class="lesson-duration">40 min</div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="lesson-day"><span>DÍA</span><span>7</span></div>
+                <div class="lesson-info">
+                    <h3>Proyecto Final + Certificado</h3>
+                    <p>Aplica todo lo aprendido. Crea tu biblioteca personal de prompts.</p>
+                </div>
+                <div class="lesson-duration">45 min</div>
+            </div>
+        </div>
+
+        <div class="guarantee">
+            <h2>Garantía 30 Días</h2>
+            <p>Si el curso no te ayuda a ser más productivo, te devolvemos el 100% del dinero. Sin preguntas, sin complicaciones.</p>
+        </div>
+
+        <div class="final-cta">
+            <h2>Empieza Hoy, Domina ChatGPT en 7 Días</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Acceso inmediato. Aprende a tu ritmo.</p>
+            <a href="https://buy.stripe.com/14A4gz7yu0cO8Ts8vw5wI04" class="cta-btn">Acceder al Curso - €97</a>
+        </div>
+    </div>
+</body>
+</html>
