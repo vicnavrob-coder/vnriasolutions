@@ -30,14 +30,15 @@
 - **Hosting:** Vercel (auto-deploy desde GitHub)
 - **Contenido:** 4 artículos SEO (~65KB markdown)
 - **Prototipo:** Plataforma soluciones IA (funcional pero sin API credits)
-- **Producto digital:** 50 Prompts ChatGPT (30% completo)
+- **Producto digital:** 50 Prompts ChatGPT (100% COMPLETO - €19)
 - **Sistema auto-SEO:** Scripts Python listos
 
 ### Bloqueadores
 - [ ] API Anthropic sin créditos ($10 necesarios)
 - [ ] GA4 no configurado
 - [x] Artículos HTML publicados (4/4 completados)
-- [ ] Producto digital incompleto
+- [x] Producto digital completo (50 Prompts)
+- [ ] **Vercel:** Cambiar Framework a "Other" en dashboard (Settings → General)
 
 ---
 
