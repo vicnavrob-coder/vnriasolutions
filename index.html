@@ -447,6 +447,143 @@
             color: #166534;
         }
 
+        /* Sticky Promo Bar */
+        .promo-bar {
+            background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .promo-bar a {
+            background: white;
+            color: #d97706;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .promo-bar a:hover { background: #fef3c7; }
+        .promo-bar .countdown { font-family: monospace; background: rgba(0,0,0,0.2); padding: 0.25rem 0.5rem; border-radius: 4px; }
+        .promo-bar .close-promo { background: none; border: none; color: white; cursor: pointer; font-size: 1.25rem; padding: 0 0.5rem; }
+
+        /* Exit Popup */
+        .exit-popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .exit-popup.show { display: flex; }
+        .popup-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 500px;
+            margin: 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .popup-content h2 { color: var(--primary); margin-bottom: 0.5rem; }
+        .popup-content p { color: var(--gray); margin-bottom: 1.5rem; }
+        .popup-content .close-popup {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none; border: none;
+            font-size: 1.5rem; cursor: pointer; color: var(--gray);
+        }
+        .popup-form input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .popup-form button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .popup-form button:hover { background: var(--primary-dark); }
+        .popup-gift { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* Testimonials */
+        .testimonials { background: var(--white); }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        .testimonial-card p { font-style: italic; margin-bottom: 1rem; color: var(--dark); }
+        .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+        .testimonial-avatar {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700;
+        }
+        .testimonial-name { font-weight: 600; }
+        .testimonial-role { font-size: 0.85rem; color: var(--gray); }
+        .stars { color: #f59e0b; margin-bottom: 0.75rem; }
+
+        /* Mid-page CTA */
+        .mid-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+        .mid-cta h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .mid-cta p { opacity: 0.9; margin-bottom: 1.5rem; }
+        .mid-cta .btn { background: white; color: var(--primary); }
+
+        /* Urgency Badge */
+        .urgency-badge {
+            background: #dc2626;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 {
@@ -465,6 +602,9 @@
                 flex-direction: column;
                 text-align: center;
             }
+
+            .promo-bar { font-size: 0.85rem; padding: 0.5rem; }
+            body { padding-bottom: 80px; }
         }
     </style>
 </head>
@@ -495,6 +635,7 @@
     <!-- Featured Product -->
     <div class="container">
         <div class="featured-product">
+<span class="urgency-badge">Oferta Limitada - 52% OFF</span>
             <span class="featured-badge">Nuevo</span>
             <h2>50 Prompts ChatGPT Profesionales</h2>
             <p>Los mejores prompts para marketing, productividad, ventas y m&#225;s. Usados por profesionales para multiplicar su eficiencia con IA.</p>
@@ -552,6 +693,59 @@
                         <a href="/blog/tutorial-claude-espanol.html" class="read-more">Leer art&#237;culo &#8594;</a>
                     </div>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros usuarios</h2>
+            <p class="section-subtitle">Profesionales que ya usan nuestros prompts</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Los prompts de marketing me han ahorrado al menos 5 horas a la semana. El ROI fue inmediato, los recupere en la primera campana que hice."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MC</div>
+                        <div>
+                            <div class="testimonial-name">Maria C.</div>
+                            <div class="testimonial-role">Marketing Manager</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Como freelancer, estos prompts son oro. Escribo propuestas y emails en minutos. Mis clientes notan la diferencia en la calidad."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JL</div>
+                        <div>
+                            <div class="testimonial-name">Jorge L.</div>
+                            <div class="testimonial-role">Consultor Independiente</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p>"Pense que sabia usar ChatGPT, pero estos prompts estan a otro nivel. La seccion de analisis de competencia es increible."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AS</div>
+                        <div>
+                            <div class="testimonial-name">Ana S.</div>
+                            <div class="testimonial-role">CEO Startup</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mid-page CTA -->
+            <div class="mid-cta">
+                <h3>Multiplica tu productividad con IA</h3>
+                <p>50 prompts profesionales por menos de lo que cuesta un cafe al dia</p>
+                <a href="https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02" class="btn" target="_blank">Conseguir por solo 19 EUR</a>
             </div>
         </div>
     </section>
@@ -627,8 +821,9 @@
         <div class="container">
             <h2>&#191;Quieres estar al d&#237;a en IA?</h2>
             <p>Recibe tutoriales, herramientas nuevas y trucos directamente en tu email. Sin spam.</p>
-            <form class="newsletter-form" action="#" method="POST">
-                <input type="email" placeholder="tu@email.com" required>
+            <form class="newsletter-form" action="https://formspree.io/f/xwpevpvr" method="POST">
+                <input type="email" name="email" placeholder="tu@email.com" required>
+                <input type="hidden" name="_subject" value="Nueva suscripcion Newsletter - VNR IA">
                 <button type="submit">Suscribirme</button>
             </form>
         </div>
@@ -647,14 +842,99 @@
         </div>
     </footer>
 
-    <!-- Tracking affiliate clicks -->
+    <!-- Sticky Promo Bar -->
+    <div class="promo-bar" id="promoBar">
+        <span>50 Prompts ChatGPT - <strong>52% OFF</strong></span>
+        <span class="countdown" id="countdown">23:59:59</span>
+        <a href="https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02" target="_blank">Conseguir Ahora</a>
+        <button class="close-promo" onclick="closePromo()">&times;</button>
+    </div>
+
+    <!-- Exit Intent Popup -->
+    <div class="exit-popup" id="exitPopup">
+        <div class="popup-content">
+            <button class="close-popup" onclick="closePopup()">&times;</button>
+            <div class="popup-gift">&#127873;</div>
+            <h2>Espera! Llévate esto GRATIS</h2>
+            <p>10 Prompts de ChatGPT esenciales + nuestra guia de uso. Sin spam, solo valor.</p>
+            <form class="popup-form" action="https://formspree.io/f/xwpevpvr" method="POST">
+                <input type="email" name="email" placeholder="tu@email.com" required>
+                <input type="hidden" name="_subject" value="Nuevo lead - VNR IA Solutions">
+                <button type="submit">Enviar Prompts Gratis</button>
+            </form>
+            <p style="font-size: 0.8rem; margin-top: 1rem; color: #94a3b8;">Puedes darte de baja cuando quieras</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
     <script>
+        // Tracking affiliate clicks
         document.querySelectorAll('a[href^="https://"]').forEach(link => {
             link.addEventListener('click', function() {
                 if (typeof gtag !== 'undefined') {
                     gtag('event', 'affiliate_click', {
                         'link_url': this.href,
                         'link_text': this.textContent
+                    });
+                }
+            });
+        });
+
+        // Countdown Timer (resets daily)
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            const diff = endOfDay - now;
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').textContent =
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Exit Intent Popup
+        let popupShown = localStorage.getItem('popupShown');
+        document.addEventListener('mouseout', function(e) {
+            if (e.clientY < 10 && !popupShown) {
+                document.getElementById('exitPopup').classList.add('show');
+                popupShown = true;
+                localStorage.setItem('popupShown', 'true');
+            }
+        });
+
+        function closePopup() {
+            document.getElementById('exitPopup').classList.remove('show');
+        }
+
+        // Promo Bar
+        let promoClosed = sessionStorage.getItem('promoClosed');
+        if (promoClosed) {
+            document.getElementById('promoBar').style.display = 'none';
+        }
+
+        function closePromo() {
+            document.getElementById('promoBar').style.display = 'none';
+            sessionStorage.setItem('promoClosed', 'true');
+        }
+
+        // Track conversions
+        document.querySelectorAll('a[href*="stripe.com"]').forEach(link => {
+            link.addEventListener('click', function() {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'begin_checkout', {
+                        'currency': 'EUR',
+                        'value': 19.00,
+                        'items': [{
+                            'item_name': '50 Prompts ChatGPT Profesionales',
+                            'price': 19.00
+                        }]
                     });
                 }
             });
