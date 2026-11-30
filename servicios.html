@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios de Consultoría IA | VNR Solutions</title>
+    <meta name="description" content="Implementamos IA en tu empresa. Automatización, chatbots, análisis de datos. Consultoría personalizada para maximizar tu productividad.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --bg-subtle: #27272a;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(9,9,11,0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-left: 2rem; transition: color 0.2s; }
+        nav a:hover { color: var(--text); }
+
+        .hero {
+            padding: 10rem 0 5rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(59,130,246,0.1) 0%, transparent 100%);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.2);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-subtle);
+        }
+
+        /* Services */
+        .services {
+            padding: 5rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        .service-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .service-price .amount {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+        .service-price .period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .service-features li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 700;
+        }
+        .btn-service {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Process */
+        .process {
+            padding: 5rem 0;
+            background: var(--bg-elevated);
+        }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+        }
+        .step h3 {
+            margin-bottom: 0.5rem;
+        }
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        .testimonial-author {
+            font-weight: 600;
+        }
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 5rem 0;
+        }
+        .contact-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .btn-submit {
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+            padding: 1.125rem 2rem;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 5rem 0;
+            background: var(--bg-elevated);
+        }
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+        }
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .faq-answer {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 7rem 0 3rem; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .contact-box { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">VNR<span>.</span></a>
+            <div>
+                <a href="/">Inicio</a>
+                <a href="/herramientas-ia.html">Herramientas</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">🚀 Consultoría IA para Empresas</span>
+            <h1>Implementa <span class="gradient-text">IA en tu Negocio</span></h1>
+            <p class="subtitle">Automatiza procesos, reduce costes, aumenta productividad. Soluciones personalizadas de inteligencia artificial para tu empresa.</p>
+            <div class="hero-cta">
+                <a href="#contacto" class="btn btn-primary">Solicitar Consulta Gratis</a>
+                <a href="#servicios" class="btn btn-secondary">Ver Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <p class="section-subtitle">Soluciones de IA adaptadas a tu negocio</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Chatbot IA Personalizado</h3>
+                    <p>Atención al cliente 24/7 con IA. Responde preguntas, gestiona reservas, cualifica leads automáticamente.</p>
+                    <div class="service-price">
+                        <span class="amount">€497</span>
+                        <span class="period">único</span>
+                    </div>
+                    <ul class="service-features">
+                        <li>Chatbot entrenado con tus datos</li>
+                        <li>Integración web/WhatsApp</li>
+                        <li>Panel de estadísticas</li>
+                        <li>1 mes de soporte incluido</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary btn-service">Solicitar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Automatización de Procesos</h3>
+                    <p>Elimina tareas repetitivas. Automatizamos emails, reportes, entrada de datos, facturación y más.</p>
+                    <div class="service-price">
+                        <span class="amount">€297</span>
+                        <span class="period">por proceso</span>
+                    </div>
+                    <ul class="service-features">
+                        <li>Análisis de tu workflow</li>
+                        <li>Automatización con Zapier/Make</li>
+                        <li>Conexión entre herramientas</li>
+                        <li>Documentación completa</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary btn-service">Solicitar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Análisis de Datos con IA</h3>
+                    <p>Convierte tus datos en decisiones. Dashboards inteligentes, predicciones, insights automáticos.</p>
+                    <div class="service-price">
+                        <span class="amount">€697</span>
+                        <span class="period">proyecto</span>
+                    </div>
+                    <ul class="service-features">
+                        <li>Conexión a tus fuentes de datos</li>
+                        <li>Dashboard personalizado</li>
+                        <li>Alertas inteligentes</li>
+                        <li>Reportes automáticos</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary btn-service">Solicitar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Formación IA para Equipos</h3>
+                    <p>Capacita a tu equipo en ChatGPT, Claude, herramientas IA. Workshops prácticos y personalizados.</p>
+                    <div class="service-price">
+                        <span class="amount">€150</span>
+                        <span class="period">/hora</span>
+                    </div>
+                    <ul class="service-features">
+                        <li>Workshop online o presencial</li>
+                        <li>Adaptado a tu sector</li>
+                        <li>Ejercicios prácticos</li>
+                        <li>Material de referencia</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary btn-service">Solicitar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Generación de Contenido IA</h3>
+                    <p>Blog posts, emails, redes sociales, copywriting. Contenido profesional generado y optimizado con IA.</p>
+                    <div class="service-price">
+                        <span class="amount">€197</span>
+                        <span class="period">/mes</span>
+                    </div>
+                    <ul class="service-features">
+                        <li>8 posts de blog/mes</li>
+                        <li>20 posts redes sociales</li>
+                        <li>Newsletter semanal</li>
+                        <li>Optimización SEO incluida</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary btn-service">Solicitar</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Consultoría Estratégica IA</h3>
+                    <p>Auditoría de tu negocio + plan de implementación IA personalizado. Identifica oportunidades de mejora.</p>
+                    <div class="service-price">
+                        <span class="amount">€97</span>
+                        <span class="period">/sesión</span>
+                    </div>
+                    <ul class="service-features">
+                        <li>Sesión 1-on-1 de 90 min</li>
+                        <li>Análisis de tu negocio</li>
+                        <li>Roadmap de implementación</li>
+                        <li>Recomendaciones herramientas</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary btn-service">Solicitar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <h2>Cómo Trabajamos</h2>
+            <p class="section-subtitle">Proceso simple y efectivo</p>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Consulta Gratis</h3>
+                    <p>Hablamos 15 min sobre tu negocio y necesidades. Sin compromiso.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Propuesta</h3>
+                    <p>Te enviamos propuesta detallada con alcance, precio y tiempos.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Implementación</h3>
+                    <p>Desarrollamos la solución. Te mantenemos informado en cada paso.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Entrega + Soporte</h3>
+                    <p>Entregamos, formamos y damos soporte para asegurar el éxito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>Lo Que Dicen Nuestros Clientes</h2>
+            <p class="section-subtitle">Empresas que ya usan IA con nosotros</p>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"El chatbot que nos implementaron redujo un 60% las consultas repetitivas. El equipo de soporte ahora se enfoca en casos complejos."</p>
+                    <p class="testimonial-author">María García</p>
+                    <p class="testimonial-role">CEO, TechStartup BCN</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"La automatización de reportes nos ahorra 15 horas semanales. ROI recuperado en el primer mes."</p>
+                    <p class="testimonial-author">Carlos Ruiz</p>
+                    <p class="testimonial-role">Director Operaciones, LogiTrans</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"El workshop de IA para el equipo fue revelador. Ahora todos usan ChatGPT de forma productiva."</p>
+                    <p class="testimonial-author">Ana Martínez</p>
+                    <p class="testimonial-role">HR Manager, Consultoría XYZ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <div class="container">
+            <h2>Solicita tu Consulta Gratis</h2>
+            <p class="section-subtitle">15 minutos. Sin compromiso. Hablamos de tu negocio.</p>
+            <div class="contact-box">
+                <form action="https://formspree.io/f/xpwzgkqd" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nombre *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Empresa</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Servicio de Interés</label>
+                        <select id="service" name="service">
+                            <option value="">Selecciona...</option>
+                            <option value="chatbot">Chatbot IA</option>
+                            <option value="automatizacion">Automatización</option>
+                            <option value="datos">Análisis de Datos</option>
+                            <option value="formacion">Formación Equipos</option>
+                            <option value="contenido">Generación Contenido</option>
+                            <option value="consultoria">Consultoría Estratégica</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">¿En qué podemos ayudarte?</label>
+                        <textarea id="message" name="message" placeholder="Cuéntanos brevemente tu situación..."></textarea>
+                    </div>
+                    <input type="hidden" name="_subject" value="[VNR Servicios] Nueva consulta">
+                    <button type="submit" class="btn btn-primary btn-submit">Solicitar Consulta Gratis →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <h2>Preguntas Frecuentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <p class="faq-question">¿Cuánto tarda la implementación?</p>
+                    <p class="faq-answer">Depende del servicio. Un chatbot básico: 1 semana. Automatizaciones: 3-5 días. Proyectos de datos: 2-4 semanas.</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-question">¿Qué pasa si no funciona como esperaba?</p>
+                    <p class="faq-answer">Garantía de satisfacción. Si no estás contento con el resultado, ajustamos hasta que funcione o devolvemos el dinero.</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-question">¿Necesito conocimientos técnicos?</p>
+                    <p class="faq-answer">No. Nosotros nos encargamos de todo lo técnico. Tú solo nos dices qué necesitas.</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-question">¿Trabajáis con empresas pequeñas?</p>
+                    <p class="faq-answer">Sí. Desde freelancers hasta empresas de 500+ empleados. Adaptamos las soluciones al tamaño de cada negocio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 VNR Solutions. <a href="/">Inicio</a> | <a href="/herramientas-ia.html">Herramientas IA</a></p>
+            <p style="margin-top: 0.5rem;">Luzern, Suiza | info@vnriasolutions.com</p>
+        </div>
+    </footer>
+</body>
+</html>

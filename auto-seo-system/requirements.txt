@@ -1,0 +1,24 @@
+# Sistema SEO Automático - Dependencias (Todas Gratuitas)
+
+# Groq API - Generación de artículos (GRATIS)
+groq==0.4.1
+
+# Google Trends - Trending topics (GRATIS)
+pytrends==4.9.2
+
+# Web Scraping (opcional, complementario)
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Utilidades
+python-dotenv==1.0.0
+pyyaml==6.0.1
+
+# Markdown y HTML
+markdown==3.5.1
+
+# Fecha y tiempo
+python-dateutil==2.8.2
+
+# Git automation
+gitpython==3.1.40
