@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros | VNR IA Solutions - Victor Navarro</title>
+    <meta name="description" content="Conoce a Victor Navarro, fundador de VNR IA Solutions. Experto en IA y automatizacion, con la mision de democratizar el acceso a la inteligencia artificial para hispanohablantes.">
+    <link rel="canonical" href="https://vnriasolutions.com/sobre-nosotros.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sobre Nosotros | VNR IA Solutions">
+    <meta property="og:description" content="Conoce la historia de VNR IA Solutions y nuestra mision de democratizar la IA para hispanohablantes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vnriasolutions.com/sobre-nosotros.html">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sobre Nosotros | VNR IA Solutions">
+    <meta name="twitter:description" content="Conoce la historia de VNR IA Solutions y nuestra mision de democratizar la IA para hispanohablantes.">
+
+    <!-- Schema.org Person -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Victor Navarro",
+        "jobTitle": "Fundador y Experto en IA",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "VNR IA Solutions"
+        },
+        "nationality": {
+            "@type": "Country",
+            "name": "Spain"
+        },
+        "knowsAbout": ["Inteligencia Artificial", "ChatGPT", "Claude", "Automatizacion", "Machine Learning", "Prompts"],
+        "url": "https://vnriasolutions.com/sobre-nosotros.html"
+    }
+    </script>
+
+    <!-- Schema.org Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "VNR IA Solutions",
+        "url": "https://vnriasolutions.com",
+        "logo": "https://vnriasolutions.com/logo.png",
+        "description": "Democratizamos el acceso a la inteligencia artificial para hispanohablantes. Prompts profesionales, tutoriales y recursos de IA en espanol.",
+        "founder": {
+            "@type": "Person",
+            "name": "Victor Navarro"
+        },
+        "foundingDate": "2024",
+        "foundingLocation": {
+            "@type": "Place",
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "CH",
+                "addressLocality": "Luzern"
+            }
+        },
+        "slogan": "Democratizando la IA para hispanohablantes",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "VNR.IAsolutions@gmail.com",
+            "contactType": "customer service",
+            "availableLanguage": ["Spanish", "English"]
+        },
+        "sameAs": []
+    }
+    </script>
+
+    <!-- Schema.org AboutPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "Sobre VNR IA Solutions",
+        "description": "Conoce la historia, mision y valores de VNR IA Solutions",
+        "url": "https://vnriasolutions.com/sobre-nosotros.html",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "VNR IA Solutions"
+        }
+    }
+    </script>
+
+    <!-- Vercel Analytics -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --bg-subtle: #27272a;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #27272a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Story Section */
+        .story {
+            padding: 80px 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .story-content p {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .story-content p strong {
+            color: var(--text);
+        }
+
+        .founder-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6, #ec4899);
+        }
+
+        .founder-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .founder-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .founder-card .role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            margin-bottom: 16px;
+        }
+
+        .founder-card .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 20px;
+        }
+
+        .founder-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .founder-tags span {
+            background: var(--bg-subtle);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .stats-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .stats-header p {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 32px 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 100px 0;
+        }
+
+        .mission-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .mission-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .mission-header p {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .value-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .value-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            padding: 80px 0;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border);
+        }
+
+        .why-us-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .why-us-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .why-us-header p {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .reason-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+
+        .reason-card:hover {
+            border-color: var(--success);
+        }
+
+        .reason-number {
+            width: 44px;
+            height: 44px;
+            background: var(--success);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        .reason-content h3 {
+            font-size: 1.0625rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .reason-content p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, #2d1b00 0%, #1a0a0a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 20px;
+            padding: 60px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .cta-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .cta-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .cta-card p {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .cta-features {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .cta-feature svg {
+            color: var(--success);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .founder-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .stat-card {
+                padding: 24px 16px;
+            }
+
+            .stat-number {
+                font-size: 2.25rem;
+            }
+
+            .cta-card {
+                padding: 40px 24px;
+            }
+
+            .cta-features {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-inner">
+            <a href="/" class="logo">VNR<span>.</span>IA</a>
+            <ul class="nav-links">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/recursos.html">Recursos</a></li>
+                <li><a href="/servicios.html">Servicios</a></li>
+                <li><a href="/mega-bundle.html">Mega Bundle</a></li>
+            </ul>
+            <a href="/mega-bundle.html" class="nav-cta">MEGA BUNDLE</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">Nuestra Historia</div>
+            <h1>Democratizando la <span class="gradient">Inteligencia Artificial</span></h1>
+            <p>Somos VNR IA Solutions. Nuestra mision es hacer que la IA sea accesible, practica y transformadora para todos los hispanohablantes.</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2>Una vision nacida de la necesidad</h2>
+                    <p>
+                        Todo empezo cuando me di cuenta de que la mayor parte del contenido de calidad sobre inteligencia artificial estaba en ingles. <strong>Los hispanohablantes mereciamos recursos igual de buenos</strong>, explicados con claridad y aplicables desde el primer minuto.
+                    </p>
+                    <p>
+                        Tras anos trabajando con herramientas de IA, automatizando procesos y viendo como transformaban negocios, decidi crear VNR IA Solutions: <strong>un lugar donde cualquier persona de habla hispana pueda dominar la IA</strong>, sin importar su nivel tecnico.
+                    </p>
+                    <p>
+                        Desde Suiza, pero con el corazon en la comunidad hispana global, creamos prompts profesionales, tutoriales practicos y recursos que realmente funcionan. <strong>No teoria</strong>. Resultados.
+                    </p>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-avatar">VN</div>
+                    <h3>Victor Navarro</h3>
+                    <p class="role">Fundador y Experto en IA</p>
+                    <div class="location">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Luzern, Suiza
+                    </div>
+                    <div class="founder-tags">
+                        <span>ChatGPT</span>
+                        <span>Claude</span>
+                        <span>Automatizacion</span>
+                        <span>Prompts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-header">
+                <h2>Numeros que hablan por si solos</h2>
+                <p>El impacto de VNR IA Solutions en la comunidad hispana</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">+5,000</div>
+                    <div class="stat-label">Usuarios activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+150</div>
+                    <div class="stat-label">Prompts profesionales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+10</div>
+                    <div class="stat-label">Guias y tutoriales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">97%</div>
+                    <div class="stat-label">Satisfaccion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values Section -->
+    <section class="mission">
+        <div class="container">
+            <div class="mission-header">
+                <h2>Nuestros valores</h2>
+                <p>Los principios que guian todo lo que hacemos en VNR IA Solutions</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <h3>Calidad sin compromisos</h3>
+                    <p>Cada prompt, cada tutorial, cada recurso esta pensado para ofrecer resultados reales. No vendemos relleno. Vendemos herramientas que funcionan.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h3>Honestidad radical</h3>
+                    <p>No prometemos milagros. Te decimos exactamente que puedes esperar y como conseguirlo. Sin humo, sin falsas expectativas.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                    </div>
+                    <h3>Resultados medibles</h3>
+                    <p>El exito se mide en horas ahorradas, productividad aumentada y objetivos conseguidos. Nuestros usuarios ven resultados desde el primer dia.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </div>
+                    <h3>Comunidad primero</h3>
+                    <p>Creamos para hispanohablantes porque entendemos sus necesidades. Hablamos tu idioma, conocemos tu contexto, resolvemos tus problemas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <div class="why-us-header">
+                <h2>Por que elegir VNR IA Solutions</h2>
+                <p>Lo que nos diferencia de cualquier otro recurso de IA</p>
+            </div>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <div class="reason-number">1</div>
+                    <div class="reason-content">
+                        <h3>Contenido 100% en espanol</h3>
+                        <p>No traducciones automaticas. Contenido creado pensando en hispanohablantes, con ejemplos relevantes y contexto cultural.</p>
+                    </div>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-number">2</div>
+                    <div class="reason-content">
+                        <h3>Probado en el mundo real</h3>
+                        <p>Cada prompt y estrategia ha sido testeado en proyectos reales antes de publicarse. Solo compartimos lo que funciona.</p>
+                    </div>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-number">3</div>
+                    <div class="reason-content">
+                        <h3>Actualizaciones constantes</h3>
+                        <p>La IA evoluciona rapido. Nuestros recursos se actualizan regularmente para incluir las ultimas funciones y mejores practicas.</p>
+                    </div>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-number">4</div>
+                    <div class="reason-content">
+                        <h3>Soporte real</h3>
+                        <p>No eres un numero. Tienes acceso directo para resolver dudas y recibir ayuda cuando la necesitas.</p>
+                    </div>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-number">5</div>
+                    <div class="reason-content">
+                        <h3>Garantia de satisfaccion</h3>
+                        <p>Si no estas satisfecho con tu compra, te devolvemos el dinero. Sin preguntas, sin complicaciones.</p>
+                    </div>
+                </div>
+                <div class="reason-card">
+                    <div class="reason-number">6</div>
+                    <div class="reason-content">
+                        <h3>Resultados desde el dia 1</h3>
+                        <p>Nuestros prompts funcionan inmediatamente. Copia, pega, adapta y empieza a ver resultados en minutos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <span class="cta-badge">Oferta especial</span>
+                <h2>Empieza hoy con el Mega Bundle</h2>
+                <p>Mini-curso + 150 prompts + bonuses exclusivos. Todo lo que necesitas para dominar la IA en un solo pack.</p>
+                <a href="/mega-bundle.html" class="btn btn-primary">
+                    Ver Mega Bundle
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        Garantia 30 dias
+                    </div>
+                    <div class="cta-feature">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        Acceso inmediato
+                    </div>
+                    <div class="cta-feature">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        Soporte prioritario
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-links">
+                <a href="/">Inicio</a>
+                <a href="/mega-bundle.html">Mega Bundle</a>
+                <a href="/servicios.html">Servicios</a>
+                <a href="/recursos.html">Recursos</a>
+                <a href="/faq.html">FAQ</a>
+                <a href="/privacy-policy.html">Privacidad</a>
+            </div>
+            <p class="footer-copy">2026 VNR IA Solutions. Luzern, Suiza.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/41799456000?text=Hola!%20Tengo%20una%20pregunta%20sobre%20VNR%20IA%20Solutions" target="_blank" style="position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+</body>
+</html>

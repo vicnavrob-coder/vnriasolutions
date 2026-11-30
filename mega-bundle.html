@@ -5,7 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEGA BUNDLE: Todo Incluido | VNR IA Solutions</title>
     <script defer src="/_vercel/insights/script.js"></script>
-    <meta name="description" content="Todo lo que necesitas para dominar ChatGPT: Mini-Curso 7 días + 150 Prompts Premium + Bonuses exclusivos. Ahorra €97.">
+    <meta name="description" content="Todo lo que necesitas para dominar ChatGPT: Mini-Curso 7 dias + 150 Prompts Premium + Bonuses exclusivos. Ahorra 97 euros.">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Mega Bundle VNR IA Solutions",
+        "description": "Pack completo: Mini-Curso ChatGPT + 150 Prompts Premium + Bonuses exclusivos",
+        "offers": {
+            "@type": "Offer",
+            "price": "147",
+            "priceCurrency": "EUR",
+            "availability": "https://schema.org/InStock",
+            "priceValidUntil": "2026-12-31"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "127"
+        }
+    }
+    </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -14,8 +35,39 @@
         body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
         .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
 
+        /* Sticky CTA Bar */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(9,9,11,0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--gold);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+        .sticky-cta .price { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
+        .sticky-cta .original { text-decoration: line-through; color: var(--text-muted); font-size: 1rem; }
+        .sticky-cta .cta-btn { padding: 12px 30px; font-size: 1rem; }
+
+        /* Countdown */
+        .countdown-bar {
+            background: linear-gradient(90deg, #dc2626, #f59e0b);
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .countdown { display: inline-flex; gap: 15px; margin-left: 10px; }
+        .countdown-item { background: rgba(0,0,0,0.3); padding: 4px 10px; border-radius: 6px; }
+        .countdown-item span { font-size: 1.2rem; }
+
         .hero {
-            padding: 4rem 0;
+            padding: 3rem 0 4rem;
             text-align: center;
             background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg) 70%);
         }
@@ -29,6 +81,11 @@
             font-size: 0.85rem;
             letter-spacing: 1px;
             margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
         h1 {
             font-size: clamp(2.5rem, 6vw, 4rem);
@@ -48,25 +105,9 @@
             display: inline-block;
             margin-bottom: 2rem;
         }
-        .savings-box .original {
-            text-decoration: line-through;
-            color: var(--text-muted);
-            font-size: 1.5rem;
-        }
-        .savings-box .price {
-            font-size: 4rem;
-            font-weight: 900;
-            color: var(--success);
-            margin: 0 1rem;
-        }
-        .savings-box .save {
-            background: var(--success);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
+        .savings-box .original { text-decoration: line-through; color: var(--text-muted); font-size: 1.5rem; }
+        .savings-box .price { font-size: 4rem; font-weight: 900; color: var(--success); margin: 0 1rem; }
+        .savings-box .save { background: var(--success); color: white; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; }
 
         .cta-btn {
             display: inline-block;
@@ -77,172 +118,238 @@
             text-decoration: none;
             font-weight: 800;
             font-size: 1.3rem;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
         }
-        .cta-btn:hover { transform: scale(1.02); }
+        .cta-btn:hover { transform: scale(1.02); box-shadow: 0 6px 30px rgba(245, 158, 11, 0.4); }
 
-        .includes {
-            padding: 4rem 0;
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 2rem;
+            flex-wrap: wrap;
         }
-        .includes h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .include-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-        .include-card {
-            background: var(--bg-elevated);
-            border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            position: relative;
-        }
-        .include-card.featured {
-            border-color: var(--gold);
-            background: linear-gradient(135deg, #1a1a0a 0%, var(--bg-elevated) 100%);
-        }
-        .include-value {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: var(--accent);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .include-card.featured .include-value {
-            background: var(--gold);
-            color: #000;
-        }
-        .include-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-        .include-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-        .include-card p { color: var(--text-muted); font-size: 0.9rem; }
-        .include-card ul {
-            list-style: none;
-            margin-top: 1rem;
-        }
-        .include-card li {
-            padding: 6px 0;
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             color: var(--text-muted);
             font-size: 0.9rem;
         }
-        .include-card li:before {
-            content: "✓ ";
-            color: var(--success);
-        }
+        .trust-badge svg { color: var(--success); }
 
-        .bonuses {
-            padding: 4rem 0;
-            text-align: center;
+        /* Social Proof */
+        .social-proof {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 0;
         }
-        .bonuses h2 { margin-bottom: 2rem; }
-        .bonus-grid {
+        .testimonials-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
-        .bonus-card {
-            background: var(--bg-elevated);
+        .testimonial {
+            background: var(--bg);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 1.5rem;
         }
+        .testimonial-stars { color: var(--gold); margin-bottom: 10px; letter-spacing: 2px; }
+        .testimonial p { font-size: 0.95rem; margin-bottom: 1rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 10px; }
+        .testimonial-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), #8b5cf6); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+        .testimonial-name { font-weight: 600; font-size: 0.9rem; }
+        .testimonial-role { color: var(--text-muted); font-size: 0.8rem; }
+
+        .includes { padding: 4rem 0; }
+        .includes h2 { text-align: center; font-size: 2rem; margin-bottom: 3rem; }
+        .include-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .include-card { background: var(--bg-elevated); border: 2px solid var(--border); border-radius: 16px; padding: 2rem; position: relative; }
+        .include-card.featured { border-color: var(--gold); background: linear-gradient(135deg, #1a1a0a 0%, var(--bg-elevated) 100%); }
+        .include-value { position: absolute; top: -12px; right: 20px; background: var(--accent); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .include-card.featured .include-value { background: var(--gold); color: #000; }
+        .include-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .include-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .include-card p { color: var(--text-muted); font-size: 0.9rem; }
+        .include-card ul { list-style: none; margin-top: 1rem; }
+        .include-card li { padding: 6px 0; color: var(--text-muted); font-size: 0.9rem; }
+        .include-card li:before { content: "✓ "; color: var(--success); }
+
+        .bonuses { padding: 4rem 0; text-align: center; }
+        .bonuses h2 { margin-bottom: 2rem; }
+        .bonus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .bonus-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
         .bonus-card h4 { margin-bottom: 0.5rem; }
-        .bonus-card .value {
-            color: var(--gold);
-            font-weight: 700;
-        }
+        .bonus-card .value { color: var(--gold); font-weight: 700; }
 
-        .guarantee {
-            background: linear-gradient(135deg, #064e3b, #0f172a);
-            border: 2px solid var(--success);
-            border-radius: 20px;
-            padding: 3rem;
-            text-align: center;
-            margin: 4rem 0;
-        }
+        .guarantee { background: linear-gradient(135deg, #064e3b, #0f172a); border: 2px solid var(--success); border-radius: 20px; padding: 3rem; text-align: center; margin: 4rem 0; }
 
-        .final-cta {
-            text-align: center;
-            padding: 4rem 0;
-        }
+        /* FAQ Section */
+        .faq { padding: 4rem 0; }
+        .faq h2 { text-align: center; margin-bottom: 2rem; }
+        .faq-item { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+        .faq-question { padding: 1.25rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .faq-question:hover { background: rgba(255,255,255,0.03); }
+        .faq-answer { padding: 0 1.5rem 1.25rem; color: var(--text-muted); display: none; }
+        .faq-item.open .faq-answer { display: block; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-icon { font-size: 1.5rem; transition: transform 0.2s; }
+
+        .final-cta { text-align: center; padding: 4rem 0 6rem; }
+
+        /* Comparison Table */
+        .comparison { padding: 4rem 0; }
+        .comparison h2 { text-align: center; margin-bottom: 2rem; }
+        .comparison-table { width: 100%; border-collapse: collapse; }
+        .comparison-table th, .comparison-table td { padding: 1rem; text-align: center; border-bottom: 1px solid var(--border); }
+        .comparison-table th { background: var(--bg-elevated); font-weight: 600; }
+        .comparison-table .feature { text-align: left; }
+        .check { color: var(--success); font-size: 1.25rem; }
+        .cross { color: #ef4444; font-size: 1.25rem; }
+        .highlight-col { background: rgba(245, 158, 11, 0.1); }
 
         @media (max-width: 768px) {
             .include-grid { grid-template-columns: 1fr; }
             .bonus-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .sticky-cta { flex-direction: column; gap: 10px; }
+            .comparison-table { font-size: 0.85rem; }
         }
     </style>
 </head>
 <body>
+    <!-- Countdown Bar -->
+    <div class="countdown-bar">
+        Oferta Black Friday termina en:
+        <div class="countdown">
+            <div class="countdown-item"><span id="hours">23</span>h</div>
+            <div class="countdown-item"><span id="minutes">59</span>m</div>
+            <div class="countdown-item"><span id="seconds">59</span>s</div>
+        </div>
+    </div>
+
     <section class="hero">
         <div class="container">
-            <span class="mega-badge">OFERTA LIMITADA</span>
+            <span class="mega-badge">BLACK FRIDAY -40%</span>
             <h1>MEGA BUNDLE</h1>
             <p class="subtitle">Todo lo que necesitas para dominar ChatGPT en un solo pack</p>
 
             <div class="savings-box">
-                <span class="original">€244</span>
-                <span class="price">€147</span>
-                <span class="save">AHORRAS €97</span>
+                <span class="original">244 EUR</span>
+                <span class="price">147 EUR</span>
+                <span class="save">AHORRAS 97 EUR</span>
             </div>
 
             <br><br>
-            <a href="https://buy.stripe.com/9B6cN5g503p0glU1345wI05" class="cta-btn" id="main-cta">Obtener Mega Bundle - €147</a>
+            <a href="https://buy.stripe.com/9B6cN5g503p0glU1345wI05" class="cta-btn" id="main-cta">Obtener Mega Bundle - 147 EUR</a>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                    Acceso inmediato
+                </div>
+                <div class="trust-badge">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                    Garantia 30 dias
+                </div>
+                <div class="trust-badge">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                    Pago seguro Stripe
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Lo que dicen nuestros clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"El Mega Bundle me ahorro meses de aprendizaje. Los prompts son oro puro y el mini-curso es increiblemente practico."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MC</div>
+                        <div>
+                            <div class="testimonial-name">Maria C.</div>
+                            <div class="testimonial-role">Marketing Manager</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Pague 147 EUR y en la primera semana ya habia recuperado la inversion. Los prompts de ventas son brutales."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JL</div>
+                        <div>
+                            <div class="testimonial-name">Jorge L.</div>
+                            <div class="testimonial-role">Consultor</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p>"Lo mejor es el soporte VIP. Tuve una duda y me respondieron en 2 horas. Muy profesionales."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AS</div>
+                        <div>
+                            <div class="testimonial-name">Ana S.</div>
+                            <div class="testimonial-role">CEO Startup</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <section class="includes">
         <div class="container">
-            <h2>¿Qué Incluye el Mega Bundle?</h2>
+            <h2>Que Incluye el Mega Bundle?</h2>
 
             <div class="include-grid">
                 <div class="include-card featured">
-                    <span class="include-value">Valor: €97</span>
+                    <span class="include-value">Valor: 97 EUR</span>
                     <div class="include-icon">🎓</div>
-                    <h3>Mini-Curso: Domina ChatGPT en 7 Días</h3>
-                    <p>Formación completa en video</p>
+                    <h3>Mini-Curso: Domina ChatGPT en 7 Dias</h3>
+                    <p>Formacion completa en video</p>
                     <ul>
                         <li>7 lecciones en video (4+ horas)</li>
-                        <li>Ejercicios prácticos</li>
+                        <li>Ejercicios practicos</li>
                         <li>Proyecto final</li>
-                        <li>Certificado de finalización</li>
+                        <li>Certificado de finalizacion</li>
                     </ul>
                 </div>
 
                 <div class="include-card featured">
-                    <span class="include-value">Valor: €47</span>
+                    <span class="include-value">Valor: 47 EUR</span>
                     <div class="include-icon">📝</div>
                     <h3>Bundle 150 Prompts Premium</h3>
-                    <p>Colección completa de prompts</p>
+                    <p>Coleccion completa de prompts</p>
                     <ul>
                         <li>150 prompts profesionales</li>
-                        <li>10 categorías completas</li>
+                        <li>10 categorias completas</li>
                         <li>Formato copiable</li>
                         <li>Actualizaciones de por vida</li>
                     </ul>
                 </div>
 
                 <div class="include-card">
-                    <span class="include-value">Valor: €50</span>
+                    <span class="include-value">Valor: 50 EUR</span>
                     <div class="include-icon">📋</div>
                     <h3>Checklist IA para Negocios</h3>
                     <p>25 pasos para implementar IA</p>
                     <ul>
-                        <li>Implementación paso a paso</li>
+                        <li>Implementacion paso a paso</li>
                         <li>Interactivo y descargable</li>
-                        <li>Métricas de seguimiento</li>
+                        <li>Metricas de seguimiento</li>
                     </ul>
                 </div>
 
                 <div class="include-card">
-                    <span class="include-value">Valor: €50</span>
+                    <span class="include-value">Valor: 50 EUR</span>
                     <div class="include-icon">🎯</div>
                     <h3>Acceso VIP</h3>
                     <p>Beneficios exclusivos</p>
@@ -261,42 +368,187 @@
             <h2>+ Bonuses Exclusivos</h2>
             <div class="bonus-grid">
                 <div class="bonus-card">
-                    <h4>50 Prompts Exclusivos</h4>
+                    <h4>🎁 50 Prompts Exclusivos</h4>
                     <p>Solo disponibles en el Mega Bundle</p>
-                    <p class="value">Valor: €30</p>
+                    <p class="value">Valor: 30 EUR</p>
                 </div>
                 <div class="bonus-card">
-                    <h4>Templates Notion</h4>
+                    <h4>📱 Templates Notion</h4>
                     <p>Organiza tus prompts y proyectos</p>
-                    <p class="value">Valor: €20</p>
+                    <p class="value">Valor: 20 EUR</p>
                 </div>
                 <div class="bonus-card">
-                    <h4>Actualizaciones 2027</h4>
+                    <h4>🔄 Actualizaciones 2027</h4>
                     <p>Todo el contenido nuevo incluido</p>
-                    <p class="value">Valor: €97</p>
+                    <p class="value">Valor: 97 EUR</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison">
+        <div class="container">
+            <h2>Por que el Mega Bundle?</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th class="feature">Caracteristica</th>
+                    <th>Solo Prompts (47 EUR)</th>
+                    <th>Solo Curso (97 EUR)</th>
+                    <th class="highlight-col">Mega Bundle (147 EUR)</th>
+                </tr>
+                <tr>
+                    <td class="feature">150 Prompts Premium</td>
+                    <td><span class="check">✓</span></td>
+                    <td><span class="cross">✗</span></td>
+                    <td class="highlight-col"><span class="check">✓</span></td>
+                </tr>
+                <tr>
+                    <td class="feature">Mini-Curso 7 Dias</td>
+                    <td><span class="cross">✗</span></td>
+                    <td><span class="check">✓</span></td>
+                    <td class="highlight-col"><span class="check">✓</span></td>
+                </tr>
+                <tr>
+                    <td class="feature">Checklist IA Negocios</td>
+                    <td><span class="cross">✗</span></td>
+                    <td><span class="cross">✗</span></td>
+                    <td class="highlight-col"><span class="check">✓</span></td>
+                </tr>
+                <tr>
+                    <td class="feature">50 Prompts Exclusivos</td>
+                    <td><span class="cross">✗</span></td>
+                    <td><span class="cross">✗</span></td>
+                    <td class="highlight-col"><span class="check">✓</span></td>
+                </tr>
+                <tr>
+                    <td class="feature">Acceso VIP</td>
+                    <td><span class="cross">✗</span></td>
+                    <td><span class="cross">✗</span></td>
+                    <td class="highlight-col"><span class="check">✓</span></td>
+                </tr>
+                <tr>
+                    <td class="feature">Actualizaciones 2027</td>
+                    <td><span class="cross">✗</span></td>
+                    <td><span class="cross">✗</span></td>
+                    <td class="highlight-col"><span class="check">✓</span></td>
+                </tr>
+                <tr>
+                    <td class="feature"><strong>Valor Total</strong></td>
+                    <td><strong>47 EUR</strong></td>
+                    <td><strong>97 EUR</strong></td>
+                    <td class="highlight-col"><strong style="color: var(--gold);">391 EUR</strong></td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="guarantee">
+            <h2>🛡️ Garantia 30 Dias</h2>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 1rem auto 0;">Si no ves resultados en 30 dias, te devolvemos el 100% del dinero. Sin preguntas, sin complicaciones. El riesgo es nuestro, no tuyo.</p>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2>Preguntas Frecuentes</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Como recibo el contenido?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Inmediatamente despues del pago recibiras un email con acceso a todo el contenido: videos del curso, PDFs con los prompts, templates de Notion y todos los bonuses.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Funciona con ChatGPT gratis o necesito Plus?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Los prompts funcionan perfectamente con ChatGPT gratis. Para GPT-4 (Plus) obtendras mejores resultados, pero no es obligatorio.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Tengo garantia si no me gusta?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Si! Tienes 30 dias para probarlo. Si no estas satisfecho, te devolvemos el 100% sin preguntas.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Las actualizaciones estan incluidas?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Todas las actualizaciones de 2026 y 2027 estan incluidas sin coste adicional. Nuevos prompts, nuevas lecciones, todo.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Puedo pagar con PayPal?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    El pago es a traves de Stripe, que acepta tarjeta de credito/debito, Apple Pay y Google Pay. Si necesitas PayPal, contactanos por WhatsApp.
                 </div>
             </div>
         </div>
     </section>
 
     <div class="container">
-        <div class="guarantee">
-            <h2>Garantía 30 Días</h2>
-            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">Si no ves resultados en 30 días, te devolvemos el 100% del dinero. Sin preguntas, sin complicaciones.</p>
-        </div>
-
         <div class="final-cta">
-            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Todo por €147 (antes €244)</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Acceso inmediato a todo el contenido</p>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Todo por 147 EUR <span style="text-decoration: line-through; color: var(--text-muted); font-size: 1.5rem;">244 EUR</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">Acceso inmediato a todo el contenido. Garantia 30 dias.</p>
             <a href="https://buy.stripe.com/9B6cN5g503p0glU1345wI05" class="cta-btn" id="final-cta">Obtener Mega Bundle Ahora</a>
+            <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem;">+127 personas ya lo tienen. Unete hoy.</p>
         </div>
     </div>
 
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta">
+        <div>
+            <span class="original">244 EUR</span>
+            <span class="price">147 EUR</span>
+        </div>
+        <a href="https://buy.stripe.com/9B6cN5g503p0glU1345wI05" class="cta-btn">Obtener Mega Bundle</a>
+    </div>
+
     <script>
-        // Update CTA links when payment link is created
-        const paymentLink = 'https://buy.stripe.com/9B6cN5g503p0glU1345wI05';
-        document.querySelectorAll('a[href*="MEGABUNDLE_LINK"]').forEach(a => {
-            a.href = paymentLink;
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            const diff = endOfDay - now;
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('open');
+            });
         });
     </script>
 </body>

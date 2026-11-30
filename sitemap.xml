@@ -190,6 +190,22 @@
         <priority>0.7</priority>
     </url>
 
+    <!-- BLOG INDEX -->
+    <url>
+        <loc>https://vnriasolutions.com/blog/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- ABOUT -->
+    <url>
+        <loc>https://vnriasolutions.com/sobre-nosotros.html</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
     <!-- LEGAL -->
     <url>
         <loc>https://vnriasolutions.com/privacy-policy.html</loc>
