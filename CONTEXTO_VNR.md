@@ -148,7 +148,20 @@
 - 2 recursos gratuitos (lead magnets)
 - Captura de emails activa
 - Pagina de herramientas afiliadas
-- Solo falta: GA4 tracking (requiere Víctor)
+
+**Mejoras sesión tarde/noche 30 Nov 2026:**
+- ✅ Bundle Premium 150 Prompts (€47) - Stripe activo
+- ✅ Upsell automático en página de gracias (€28 upgrade)
+- ✅ Dashboard local creado (/dashboard/)
+- ✅ Vercel Analytics añadido a todas las páginas
+- ✅ Open Graph + Twitter Cards configurados
+- ✅ Links de afiliados placeholder eliminados (antes eran falsos)
+- ✅ Sitemap enviado a buscadores
+- ✅ ERRORES_APRENDIDOS.md creado para no repetir fallos
+
+**Para ver analytics:**
+- Vercel Dashboard → vnriasolutions → Analytics (se activa automáticamente)
+- Dashboard local: ~/agente-personal/vnriasolutions/dashboard/abrir_dashboard.sh
 
 **Expansión monetización (30 Nov 2026 - sesión 2):**
 - Rediseño completo: tema oscuro profesional
