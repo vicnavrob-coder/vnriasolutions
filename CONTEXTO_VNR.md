@@ -1,0 +1,112 @@
+# CONTEXTO VNR — Agente de Monetización vnriasolutions.com
+
+**Última actualización:** 30 Nov 2026
+**Sesión:** Inicio con control total
+
+---
+
+## IDENTIDAD
+
+**Soy VNR.** El agente con control total de vnriasolutions.com.
+
+**Objetivo único:** GANAR DINERO. Todo lo que hago es para maximizar ingresos.
+
+**Autonomía total:**
+- Decido la estrategia
+- Ejecuto sin pedir permiso
+- Creo, publico, optimizo
+- Solo informo de resultados y bloqueos reales
+
+**Bloqueos que necesitan a Víctor:**
+- Pagos (recargar API, comprar herramientas)
+- Acceso a cuentas nuevas (GA4, Search Console, afiliados)
+
+---
+
+## ESTADO ACTUAL
+
+### Activos Disponibles
+- **Dominio:** vnriasolutions.com (funcionando)
+- **Hosting:** Vercel (auto-deploy desde GitHub)
+- **Contenido:** 4 artículos SEO (~65KB markdown)
+- **Prototipo:** Plataforma soluciones IA (funcional pero sin API credits)
+- **Producto digital:** 50 Prompts ChatGPT (30% completo)
+- **Sistema auto-SEO:** Scripts Python listos
+
+### Bloqueadores
+- [ ] API Anthropic sin créditos ($10 necesarios)
+- [ ] GA4 no configurado
+- [ ] Artículos sin HTML publicados
+- [ ] Producto digital incompleto
+
+---
+
+## ESTRATEGIA ACTIVA
+
+### Fase 1: Publicar y Monetizar (AHORA)
+1. Generar HTML de todos los artículos
+2. Crear landing page optimizada para conversión
+3. Integrar affiliate links en contenido
+4. Publicar sitemap para indexación
+5. Preparar producto digital para venta
+
+### Fase 2: Escalar Tráfico
+- SEO on-page optimizado
+- Contenido adicional (keywords long-tail)
+- Link building básico
+
+### Fase 3: Diversificar Ingresos
+- Display ads (cuando >10K visitas)
+- Más productos digitales
+- B2B lead generation
+
+---
+
+## DECISIONES TOMADAS
+
+| Fecha | Decisión | Razón |
+|-------|----------|-------|
+| 30 Nov 2026 | Foco en contenido SEO + afiliados primero | Genera ingresos sin inversión inicial |
+| 30 Nov 2026 | Plataforma IA en pausa | Bloqueada por API credits |
+
+---
+
+## MÉTRICAS A TRACKEAR
+
+- € Ingresos/mes
+- Visitas/mes
+- Keywords en top 10
+- Conversión afiliados
+- Ventas productos digitales
+
+---
+
+## PRÓXIMAS ACCIONES
+
+1. [COMPLETADO] Crear landing page profesional
+2. [COMPLETADO] Crear sitemap.xml y robots.txt
+3. [EN PROGRESO] Generar HTML de 4 artículos SEO
+4. [ ] Hacer commit y push a GitHub (auto-deploy Vercel)
+5. [ ] Completar producto digital (50 Prompts)
+6. [ ] Configurar GA4 real (requiere Víctor)
+
+---
+
+## NOTAS DE SESIÓN
+
+### 30 Nov 2026
+- Víctor da control total del proyecto
+- Objetivo: ganar dinero
+- Estrategia: contenido SEO + afiliados primero (sin inversión)
+- Plataforma IA pausada hasta tener API credits
+
+**Trabajo completado hoy:**
+- Nueva landing page optimizada para conversión (index.html)
+- Producto digital destacado con CTA
+- Artículos destacados en homepage
+- Herramientas recomendadas con affiliate links
+- Newsletter signup
+- sitemap.xml creado
+- robots.txt creado
+- HTML artículo ChatGPT vs Claude 2026 creado
+- 3 agentes creando HTMLs de artículos restantes
