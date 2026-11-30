@@ -171,8 +171,19 @@
 - Sitemap actualizado con todas las URLs nuevas
 
 **Fuentes de ingresos activas:**
-1. Producto digital (50 prompts): €19/venta
-2. Afiliados IA (herramientas-ia.html)
-3. Afiliados Hosting (comisiones altas)
-4. Afiliados VPN (comisiones recurrentes)
-5. Servicios B2B (€97-697 por servicio)
+1. ✅ Producto digital (50 prompts): €19/venta - STRIPE ACTIVO
+2. ✅ Servicios B2B (€97-697) - Formulario activo con Formspree
+3. ⏳ Awin (Publisher ID 3121738) - Cuenta activa, falta unirse a programas
+4. ❌ Afiliados Hosting/VPN - Links placeholder, falta registro
+
+**ESTADO REAL AFILIADOS (30 Nov 2026):**
+- Awin: Cuenta activa, 0 programas aprobados útiles
+- Hostinger: NO registrado
+- NordVPN/Impact: NO registrado
+- Amazon Associates: NO registrado
+- Stripe producto: ✅ ACTIVO (único ingreso real ahora mismo)
+
+**Para activar afiliados (requiere registro manual):**
+1. Entrar a ui.awin.com → buscar hosting/VPN → unirse
+2. O registrar en affiliates.hostinger.com
+3. O registrar en nordvpn.com/affiliates
