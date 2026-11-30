@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!-- HOMEPAGE -->
     <url>
         <loc>https://vnriasolutions.com/</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
+    </url>
+
+    <!-- PRODUCTOS PRINCIPALES -->
+    <url>
+        <loc>https://vnriasolutions.com/mega-bundle.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.95</priority>
     </url>
     <url>
         <loc>https://vnriasolutions.com/bundle-premium.html</loc>
@@ -18,12 +27,16 @@
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
+
+    <!-- OFERTAS -->
     <url>
         <loc>https://vnriasolutions.com/ofertas/black-friday-2026.html</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
+
+    <!-- BLOG - ARTICULOS SEO -->
     <url>
         <loc>https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html</loc>
         <lastmod>2026-11-30</lastmod>
@@ -43,6 +56,44 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://vnriasolutions.com/blog/chatgpt-para-marketing-2026.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/blog/chatgpt-para-programadores-2026.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/blog/automatizar-emails-chatgpt-2026.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/blog/crear-contenido-ia-2026.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/blog/mejores-prompts-negocios-2026.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/blog/tutorial-claude-espanol.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- COMPARADORES -->
+    <url>
         <loc>https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>monthly</changefreq>
@@ -60,6 +111,8 @@
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
+
+    <!-- TUTORIALES Y HERRAMIENTAS -->
     <url>
         <loc>https://vnriasolutions.com/tutoriales/claude-programacion-2026.html</loc>
         <lastmod>2026-11-30</lastmod>
@@ -73,34 +126,30 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://vnriasolutions.com/blog/tutorial-claude-espanol.html</loc>
-        <lastmod>2026-11-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://vnriasolutions.com/servicios.html</loc>
-        <lastmod>2026-11-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://vnriasolutions.com/casos-exito.html</loc>
-        <lastmod>2026-11-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://vnriasolutions.com/referidos.html</loc>
-        <lastmod>2026-11-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://vnriasolutions.com/herramientas-ia.html</loc>
         <lastmod>2026-11-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+    </url>
+
+    <!-- RECURSOS Y UTILIDADES -->
+    <url>
+        <loc>https://vnriasolutions.com/recursos.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/calculadora-roi.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/faq.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://vnriasolutions.com/recursos/guia-prompts-basicos.html</loc>
@@ -120,6 +169,28 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+
+    <!-- SERVICIOS Y B2B -->
+    <url>
+        <loc>https://vnriasolutions.com/servicios.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/casos-exito.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://vnriasolutions.com/referidos.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- LEGAL -->
     <url>
         <loc>https://vnriasolutions.com/privacy-policy.html</loc>
         <lastmod>2026-11-30</lastmod>

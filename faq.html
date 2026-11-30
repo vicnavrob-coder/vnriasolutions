@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes | VNR IA Solutions</title>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="description" content="Respuestas a las preguntas más frecuentes sobre nuestros productos de IA, prompts y cursos.">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "¿Qué incluye el Bundle de 150 Prompts?", "acceptedAnswer": {"@type": "Answer", "text": "150 prompts profesionales en 10 categorías: productividad, marketing, programación, SEO, copywriting, estrategia, aprendizaje, creatividad, análisis y email."}},
+            {"@type": "Question", "name": "¿Los prompts funcionan con Claude además de ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, todos los prompts están optimizados para ChatGPT y Claude. También funcionan con Gemini, Copilot y otras IAs conversacionales."}},
+            {"@type": "Question", "name": "¿Hay garantía de devolución?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, ofrecemos garantía de 30 días. Si no estás satisfecho, te devolvemos el 100% sin preguntas."}},
+            {"@type": "Question", "name": "¿Cómo recibo los productos?", "acceptedAnswer": {"@type": "Answer", "text": "Inmediatamente después de la compra recibes acceso por email. Los prompts están en formato HTML interactivo con botón de copiar."}},
+            {"@type": "Question", "name": "¿Incluye actualizaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, todas las compras incluyen actualizaciones de por vida sin coste adicional."}}
+        ]
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #18181b;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --success: #22c55e;
+            --border: #27272a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: rgba(9,9,11,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+
+        .hero { padding: 7rem 0 2rem; text-align: center; }
+        h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+
+        .faq-section { margin: 3rem 0; }
+        .faq-section h2 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent); }
+
+        .faq-item {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .faq-question:hover { background: rgba(255,255,255,0.02); }
+        .faq-icon { font-size: 1.5rem; color: var(--accent); transition: transform 0.3s; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            color: var(--text-muted);
+        }
+        .faq-item.open .faq-answer { max-height: 500px; }
+        .faq-answer-content { padding: 0 1.5rem 1.5rem; }
+
+        .cta-box {
+            background: linear-gradient(135deg, #1e3a5f, #0f172a);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        .cta-box h2 { margin-bottom: 1rem; }
+        .cta-box p { color: var(--text-muted); margin-bottom: 1.5rem; }
+        .cta-btn {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .contact-box a { color: var(--accent); }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">VNR<span>.</span>IA Solutions</a>
+            <a href="/bundle-premium.html" style="background: var(--success); color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600;">Ver Productos</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Preguntas Frecuentes</h1>
+            <p class="subtitle">Todo lo que necesitas saber sobre nuestros productos</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="faq-section">
+            <h2>Sobre los Productos</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué incluye el Bundle de 150 Prompts?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        150 prompts profesionales organizados en 10 categorías: productividad, marketing, programación, SEO, copywriting, estrategia de negocio, aprendizaje, creatividad, análisis de datos y email marketing. Cada prompt incluye instrucciones de uso y tips para mejores resultados.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Los prompts funcionan con Claude además de ChatGPT?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Sí, todos los prompts están optimizados para ChatGPT y Claude. También funcionan perfectamente con Gemini, Copilot, Perplexity y cualquier otra IA conversacional.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué diferencia hay entre el pack de 50 y el de 150?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        El pack de 50 (€19) incluye los prompts más esenciales en 5 categorías básicas. El Bundle de 150 (€47) incluye todo lo del pack básico más 100 prompts adicionales en 5 categorías avanzadas, además de actualizaciones prioritarias y soporte.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué incluye el Mini-Curso?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        7 lecciones en video (4+ horas de contenido), 50 prompts exclusivos del curso, ejercicios prácticos, proyecto final y certificado de finalización. Aprenderás desde los fundamentos hasta automatización avanzada.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>Compra y Acceso</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Cómo recibo los productos después de comprar?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Inmediatamente después de completar el pago, recibes un email con el enlace de acceso. Los prompts están en formato HTML interactivo con botón de copiar para cada uno. El curso incluye acceso a la plataforma de aprendizaje.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué métodos de pago aceptan?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Aceptamos todas las tarjetas de crédito/débito (Visa, Mastercard, American Express), Apple Pay, Google Pay y transferencias SEPA. Los pagos se procesan de forma segura a través de Stripe.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Incluye actualizaciones futuras?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Sí, todas las compras incluyen actualizaciones de por vida sin coste adicional. Cuando añadamos nuevos prompts o mejoremos los existentes, tendrás acceso automático.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Puedo compartir los prompts con mi equipo?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        La licencia personal es para uso individual. Para equipos de más de 3 personas, ofrecemos licencias empresariales con descuento. Contacta en VNR.IAsolutions@gmail.com para más información.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>Garantía y Soporte</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Hay garantía de devolución?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Sí, ofrecemos garantía de 30 días. Si no estás satisfecho con el producto por cualquier razón, te devolvemos el 100% del dinero sin preguntas. Solo envía un email a VNR.IAsolutions@gmail.com.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Ofrecen soporte técnico?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Sí, respondemos emails en menos de 24 horas (días laborables). Los compradores del Bundle Premium y el Curso tienen acceso a soporte prioritario con respuesta en menos de 12 horas.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué pasa si no recibo el email de acceso?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Primero revisa tu carpeta de spam. Si no lo encuentras en 10 minutos, escríbenos a VNR.IAsolutions@gmail.com con tu email de compra y te lo reenviamos inmediatamente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            <h3>¿No encuentras tu respuesta?</h3>
+            <p style="color: var(--text-muted); margin: 1rem 0;">Escríbenos directamente y te respondemos en menos de 24h</p>
+            <a href="mailto:VNR.IAsolutions@gmail.com">VNR.IAsolutions@gmail.com</a>
+        </div>
+
+        <div class="cta-box">
+            <h2>¿Listo para empezar?</h2>
+            <p>Únete a +500 profesionales que ya usan nuestros prompts</p>
+            <a href="/bundle-premium.html" class="cta-btn">Ver Bundle Premium - €47</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 VNR IA Solutions</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>
