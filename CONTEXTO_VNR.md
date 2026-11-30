@@ -149,3 +149,30 @@
 - Captura de emails activa
 - Pagina de herramientas afiliadas
 - Solo falta: GA4 tracking (requiere Víctor)
+
+**Expansión monetización (30 Nov 2026 - sesión 2):**
+- Rediseño completo: tema oscuro profesional
+- Nueva página: /comparadores/mejor-hosting-2026.html
+  - 8 hostings comparados (Hostinger, SiteGround, etc.)
+  - Comisiones: €50-150 por venta
+- Nueva página: /comparadores/mejor-vpn-2026.html
+  - 5 VPNs comparadas (NordVPN, ExpressVPN, etc.)
+  - Comisiones: 30-40% recurrente
+- Nueva página: /servicios.html
+  - Consultoría IA para empresas
+  - Chatbot personalizado: €497
+  - Automatización: €297
+  - Formación: €150/hora
+  - Consultoría: €97/sesión
+- Index.html actualizado:
+  - Sección "Comparadores Útiles"
+  - CTA servicios B2B
+  - Links a hosting, VPN, servicios en nav
+- Sitemap actualizado con todas las URLs nuevas
+
+**Fuentes de ingresos activas:**
+1. Producto digital (50 prompts): €19/venta
+2. Afiliados IA (herramientas-ia.html)
+3. Afiliados Hosting (comisiones altas)
+4. Afiliados VPN (comisiones recurrentes)
+5. Servicios B2B (€97-697 por servicio)
