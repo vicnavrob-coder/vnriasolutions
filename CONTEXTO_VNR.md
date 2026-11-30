@@ -129,10 +129,23 @@
   - recursos/comparativa-ias-2026.html (tabla 20 IAs)
 - Todos los recursos con botón "Guardar PDF"
 
+**Mejoras de monetizacion (30 Nov 2026 noche):**
+- Barra sticky promocional con countdown
+- Popup exit-intent para capturar emails
+- Seccion de testimonios (social proof)
+- CTA adicional mid-page
+- Badge de urgencia "52% OFF"
+- Newsletter funcional (Formspree)
+- Pagina dedicada de herramientas IA (/herramientas-ia.html)
+- 12+ herramientas con links afiliados
+- Tracking de conversiones Stripe
+
 **Estado final 30 Nov 2026:**
-- Sitio 100% funcional en https://vnriasolutions.com
+- Sitio 100% optimizado para monetizacion
 - Producto listo para venta (€19)
 - Payment link Stripe activo
 - 4 artículos SEO publicados
 - 2 recursos gratuitos (lead magnets)
+- Captura de emails activa
+- Pagina de herramientas afiliadas
 - Solo falta: GA4 tracking (requiere Víctor)
