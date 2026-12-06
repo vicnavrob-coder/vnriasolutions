@@ -133,7 +133,11 @@ export default async function PhysicalProductPage({ params }: Props) {
               </div>
 
               {/* CTA Button - Client Component */}
-              <BuyButton productName={product.name} />
+              <BuyButton
+                productName={product.name}
+                productPrice={product.price}
+                productSlug={product.slug}
+              />
 
               <p className="text-center text-gray-500 text-sm mt-3">
                 &#128666; Envio en {product.shippingDays}
