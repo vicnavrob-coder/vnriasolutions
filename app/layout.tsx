@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="es">
       <body className="antialiased bg-zinc-950 text-white">
         <Navbar />
-        <main className="pt-24">
+        <main className="pt-20">
           {children}
         </main>
         <Footer />
