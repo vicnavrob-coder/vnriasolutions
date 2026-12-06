@@ -56,6 +56,7 @@ export async function POST(request: NextRequest) {
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
         locale: 'es',
+        payment_method_types: ['card'],
 
         // URLs de redirección
         success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&type=physical`,
@@ -184,6 +185,7 @@ export async function POST(request: NextRequest) {
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
         locale: 'es',
+        payment_method_types: ['card'],
 
         // URLs de redirección
         success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&type=digital&product=${digitalProduct.slug}`,
