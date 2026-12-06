@@ -23,70 +23,208 @@ export async function POST(request: NextRequest) {
     }
 
     // Configuración base del checkout
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const checkoutConfig: any = {
-      mode: 'payment',
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout/cancel`,
-    };
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://vnriasolutions.com';
 
     if (isPhysical && physicalProduct) {
-      // Producto físico (CJ Dropshipping)
-      checkoutConfig.line_items = [{
-        price_data: {
-          currency: 'eur',
-          product_data: {
-            name: physicalProduct.name,
-            images: physicalProduct.images.slice(0, 1),
-            description: physicalProduct.description?.slice(0, 200),
+      // ========== PRODUCTO FÍSICO ==========
+      // Requiere dirección de envío completa, teléfono, email, etc.
+
+      const session = await stripe.checkout.sessions.create({
+        mode: 'payment',
+        locale: 'es',
+
+        // URLs de redirección
+        success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&type=physical`,
+        cancel_url: `${baseUrl}/checkout/cancel`,
+
+        // Productos
+        line_items: [{
+          price_data: {
+            currency: 'eur',
+            product_data: {
+              name: physicalProduct.name,
+              images: physicalProduct.images.slice(0, 8), // Stripe permite hasta 8 imágenes
+              description: physicalProduct.shortDescription || physicalProduct.description?.slice(0, 500),
+            },
+            unit_amount: Math.round(physicalProduct.price * 100),
           },
-          unit_amount: Math.round(physicalProduct.price * 100),
+          quantity,
+        }],
+
+        // ===== DIRECCIÓN DE ENVÍO - OBLIGATORIA =====
+        shipping_address_collection: {
+          allowed_countries: [
+            // Europa Occidental
+            'ES', 'FR', 'DE', 'IT', 'PT', 'GB', 'NL', 'BE', 'CH', 'AT', 'IE', 'LU',
+            // Europa del Norte
+            'SE', 'NO', 'DK', 'FI',
+            // Europa del Sur
+            'GR', 'MT', 'CY',
+            // Europa del Este
+            'PL', 'CZ', 'HU', 'RO', 'BG', 'SK', 'SI', 'HR', 'EE', 'LV', 'LT',
+          ],
         },
-        quantity,
-      }];
-      checkoutConfig.shipping_address_collection = {
-        allowed_countries: ['ES', 'FR', 'DE', 'IT', 'PT', 'GB', 'NL', 'BE', 'CH', 'AT'],
-      };
-      checkoutConfig.phone_number_collection = { enabled: true };
-      checkoutConfig.metadata = {
-        product_type: 'physical',
-        product_slug: physicalProduct.slug,
-        cj_sku: physicalProduct.cjSku,
-      };
+
+        // ===== OPCIONES DE ENVÍO =====
+        shipping_options: [
+          {
+            shipping_rate_data: {
+              type: 'fixed_amount',
+              fixed_amount: {
+                amount: 0, // Envío gratis
+                currency: 'eur',
+              },
+              display_name: 'Envío estándar',
+              delivery_estimate: {
+                minimum: {
+                  unit: 'business_day',
+                  value: 7,
+                },
+                maximum: {
+                  unit: 'business_day',
+                  value: 15,
+                },
+              },
+            },
+          },
+          {
+            shipping_rate_data: {
+              type: 'fixed_amount',
+              fixed_amount: {
+                amount: 999, // 9.99€
+                currency: 'eur',
+              },
+              display_name: 'Envío prioritario',
+              delivery_estimate: {
+                minimum: {
+                  unit: 'business_day',
+                  value: 5,
+                },
+                maximum: {
+                  unit: 'business_day',
+                  value: 10,
+                },
+              },
+            },
+          },
+        ],
+
+        // ===== DIRECCIÓN DE FACTURACIÓN - OBLIGATORIA =====
+        billing_address_collection: 'required',
+
+        // ===== TELÉFONO - OBLIGATORIO =====
+        phone_number_collection: {
+          enabled: true,
+        },
+
+        // ===== CREAR CLIENTE EN STRIPE =====
+        customer_creation: 'always',
+
+        // ===== TEXTOS PERSONALIZADOS =====
+        custom_text: {
+          shipping_address: {
+            message: 'Por favor, introduce tu dirección completa para el envío. Asegúrate de incluir el código postal correcto.',
+          },
+          submit: {
+            message: 'Al completar tu compra, aceptas nuestros términos y condiciones. Los envíos se procesan en 24-48h.',
+          },
+          after_submit: {
+            message: 'Recibirás un email de confirmación con el seguimiento del envío.',
+          },
+        },
+
+        // ===== CONSENTIMIENTO PROMOCIONAL =====
+        consent_collection: {
+          promotions: 'auto',
+        },
+
+        // ===== METADATOS PARA WEBHOOK =====
+        metadata: {
+          product_type: 'physical',
+          product_slug: physicalProduct.slug,
+          product_name: physicalProduct.name,
+          cj_sku: physicalProduct.cjSku || '',
+          quantity: quantity.toString(),
+        },
+
+        // ===== EXPIRACIÓN =====
+        expires_at: Math.floor(Date.now() / 1000) + (60 * 30), // 30 minutos
+      });
+
+      return NextResponse.json({
+        url: session.url,
+        sessionId: session.id
+      });
 
     } else if (isDigital && digitalProduct) {
-      // Producto digital (prompts, cursos, ebooks)
-      checkoutConfig.line_items = [{
-        price_data: {
-          currency: 'eur',
-          product_data: {
-            name: digitalProduct.name,
-            description: digitalProduct.shortDescription || digitalProduct.description?.slice(0, 200),
+      // ========== PRODUCTO DIGITAL ==========
+      // No requiere envío, pero sí email y datos de facturación
+
+      const session = await stripe.checkout.sessions.create({
+        mode: 'payment',
+        locale: 'es',
+
+        // URLs de redirección
+        success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&type=digital&product=${digitalProduct.slug}`,
+        cancel_url: `${baseUrl}/checkout/cancel`,
+
+        // Productos
+        line_items: [{
+          price_data: {
+            currency: 'eur',
+            product_data: {
+              name: digitalProduct.name,
+              description: digitalProduct.shortDescription || digitalProduct.description?.slice(0, 500),
+            },
+            unit_amount: Math.round(digitalProduct.price * 100),
           },
-          unit_amount: Math.round(digitalProduct.price * 100),
+          quantity: 1, // Productos digitales siempre cantidad 1
+        }],
+
+        // ===== DIRECCIÓN DE FACTURACIÓN - OBLIGATORIA =====
+        // Necesaria para facturación y cumplimiento fiscal (IVA)
+        billing_address_collection: 'required',
+
+        // ===== CREAR CLIENTE EN STRIPE =====
+        customer_creation: 'always',
+
+        // ===== TEXTOS PERSONALIZADOS =====
+        custom_text: {
+          submit: {
+            message: 'Al completar tu compra, aceptas nuestros términos y condiciones.',
+          },
+          after_submit: {
+            message: 'Recibirás un email con el enlace de descarga inmediatamente después del pago.',
+          },
         },
-        quantity: 1, // Productos digitales siempre cantidad 1
-      }];
-      checkoutConfig.metadata = {
-        product_type: 'digital',
-        product_slug: digitalProduct.slug,
-        product_id: digitalProduct.id,
-        product_category: digitalProduct.category,
-        customer_email: body.email || '',
-      };
-      // Para productos digitales, pedir email
-      checkoutConfig.customer_email = body.email || undefined;
+
+        // ===== CONSENTIMIENTO PROMOCIONAL =====
+        consent_collection: {
+          promotions: 'auto',
+        },
+
+        // ===== METADATOS PARA WEBHOOK =====
+        metadata: {
+          product_type: 'digital',
+          product_slug: digitalProduct.slug,
+          product_name: digitalProduct.name,
+          product_id: digitalProduct.id,
+          product_category: digitalProduct.category || '',
+          delivery_method: 'email',
+        },
+
+        // ===== EXPIRACIÓN =====
+        expires_at: Math.floor(Date.now() / 1000) + (60 * 30), // 30 minutos
+      });
+
+      return NextResponse.json({
+        url: session.url,
+        sessionId: session.id
+      });
 
     } else {
       return NextResponse.json({ error: 'Tipo de producto no válido' }, { status: 400 });
     }
-
-    const session = await stripe.checkout.sessions.create(checkoutConfig);
-
-    return NextResponse.json({
-      url: session.url,
-      sessionId: session.id
-    });
 
   } catch (error) {
     console.error('Checkout error:', error);
