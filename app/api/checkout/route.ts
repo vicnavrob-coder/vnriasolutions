@@ -157,11 +157,6 @@ export async function POST(request: NextRequest) {
           },
         },
 
-        // ===== CONSENTIMIENTO PROMOCIONAL =====
-        consent_collection: {
-          promotions: 'auto',
-        },
-
         // ===== METADATOS PARA WEBHOOK =====
         metadata: {
           product_type: 'physical',
@@ -222,11 +217,6 @@ export async function POST(request: NextRequest) {
           after_submit: {
             message: 'Recibirás un email con el enlace de descarga inmediatamente después del pago.',
           },
-        },
-
-        // ===== CONSENTIMIENTO PROMOCIONAL =====
-        consent_collection: {
-          promotions: 'auto',
         },
 
         // ===== METADATOS PARA WEBHOOK =====
