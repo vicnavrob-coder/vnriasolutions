@@ -33,6 +33,7 @@ export async function POST(request: NextRequest) {
       shipping_address_collection: {
         allowed_countries: ['ES', 'FR', 'DE', 'IT', 'PT', 'GB', 'NL', 'BE'],
       },
+      phone_number_collection: { enabled: true },
       metadata: {
         product_slug: product.slug,
         cj_sku: product.cjSku,

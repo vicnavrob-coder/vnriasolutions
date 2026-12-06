@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-VNR Dashboard - Actualiza datos de Stripe y estado del sitio
+VNR Dashboard - Actualiza datos de Stripe, clientes y pedidos
 Ejecutar: python3 update_dashboard.py
 """
 
@@ -13,23 +13,24 @@ from pathlib import Path
 # Configuracion
 SCRIPT_DIR = Path(__file__).parent
 DATA_FILE = SCRIPT_DIR / "dashboard_data.json"
-ENV_FILE = Path.home() / "agente-personal" / ".env"
+ENV_FILE = SCRIPT_DIR.parent / ".env.local"
+ENV_FILE_ALT = Path.home() / "agente-personal" / ".env"
 
 # URLs a verificar
 SITE_URLS = [
-    "https://vnriasolutions.com",
-    "https://vnriasolutions.com/bundle-premium.html",
-    "https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html",
-    "https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html",
-    "https://vnriasolutions.com/servicios.html",
-    "https://vnriasolutions.com/herramientas-ia.html",
+    "https://vnriasolutions.vercel.app",
+    "https://vnriasolutions.vercel.app/tienda",
+    "https://vnriasolutions.vercel.app/tienda/accesorios",
+    "https://vnriasolutions.vercel.app/blog",
 ]
 
-# Cargar variables de entorno
 def load_env():
+    """Cargar variables de entorno"""
     env_vars = {}
-    if ENV_FILE.exists():
-        with open(ENV_FILE) as f:
+    # Intentar primero .env.local del proyecto
+    env_file = ENV_FILE if ENV_FILE.exists() else ENV_FILE_ALT
+    if env_file.exists():
+        with open(env_file) as f:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith("#") and "=" in line:
@@ -37,8 +38,8 @@ def load_env():
                     env_vars[key] = value
     return env_vars
 
-# Verificar estado de URLs
 def check_site_status():
+    """Verificar estado de URLs"""
     results = []
     for url in SITE_URLS:
         try:
@@ -61,8 +62,8 @@ def check_site_status():
             })
     return results
 
-# Obtener datos de Stripe
 def get_stripe_data(api_key):
+    """Obtener datos de Stripe: balance, pagos, productos"""
     if not api_key:
         return {"error": "No API key"}
 
@@ -123,61 +124,114 @@ def get_stripe_data(api_key):
                             "description": charge.get("description", "Pago"),
                         })
 
-        # Productos
-        r = requests.get(f"{base_url}/products", headers=headers, params={"limit": 10, "active": "true"})
-        if r.status_code == 200:
-            products = r.json().get("data", [])
-            for p in products:
-                # Obtener precio
-                price_id = p.get("default_price")
-                price_amount = None
-                if price_id:
-                    pr = requests.get(f"{base_url}/prices/{price_id}", headers=headers)
-                    if pr.status_code == 200:
-                        price_amount = pr.json().get("unit_amount", 0) / 100
-
-                data["products"].append({
-                    "id": p["id"],
-                    "name": p["name"],
-                    "price": price_amount,
-                    "active": p["active"],
-                })
-
     except Exception as e:
         data["error"] = str(e)
 
     return data
 
-# Resumen del sitio
-def get_site_summary():
+def get_customers_and_orders(api_key):
+    """Obtener clientes y pedidos de Stripe Checkout Sessions"""
+    if not api_key:
+        return {"customers": [], "orders": [], "error": "No API key"}
+
+    headers = {"Authorization": f"Bearer {api_key}"}
+    base_url = "https://api.stripe.com/v1"
+
+    customers = []
+    orders = []
+    seen_emails = set()
+
+    try:
+        # Obtener checkout sessions completadas
+        r = requests.get(
+            f"{base_url}/checkout/sessions",
+            headers=headers,
+            params={
+                "limit": 100,
+                "status": "complete",
+                "expand[]": "data.line_items"
+            }
+        )
+
+        if r.status_code == 200:
+            sessions = r.json().get("data", [])
+
+            for session in sessions:
+                # Extraer datos del cliente
+                email = session.get("customer_details", {}).get("email") or session.get("customer_email")
+                name = session.get("customer_details", {}).get("name", "")
+                phone = session.get("customer_details", {}).get("phone", "")
+
+                # Direccion de envio
+                shipping = session.get("shipping_details") or session.get("customer_details", {})
+                address = shipping.get("address", {})
+
+                # Agregar cliente si es nuevo
+                if email and email not in seen_emails:
+                    seen_emails.add(email)
+                    customers.append({
+                        "email": email,
+                        "name": name,
+                        "phone": phone,
+                        "address": {
+                            "line1": address.get("line1", ""),
+                            "line2": address.get("line2", ""),
+                            "city": address.get("city", ""),
+                            "postal_code": address.get("postal_code", ""),
+                            "country": address.get("country", ""),
+                        },
+                        "created": datetime.fromtimestamp(session["created"]).strftime("%Y-%m-%d"),
+                    })
+
+                # Extraer datos del pedido
+                metadata = session.get("metadata", {})
+                amount = session.get("amount_total", 0) / 100
+
+                # Nombre del producto
+                product_name = metadata.get("product_slug", "Producto")
+                line_items = session.get("line_items", {}).get("data", [])
+                if line_items:
+                    product_name = line_items[0].get("description", product_name)
+
+                orders.append({
+                    "id": session["id"][:20],
+                    "date": datetime.fromtimestamp(session["created"]).strftime("%Y-%m-%d %H:%M"),
+                    "customer_email": email,
+                    "customer_name": name,
+                    "product": product_name,
+                    "amount": amount,
+                    "currency": session.get("currency", "eur").upper(),
+                    "status": "paid" if session.get("payment_status") == "paid" else "pending",
+                    "cj_sku": metadata.get("cj_sku", ""),
+                    "shipping_address": f"{address.get('line1', '')}, {address.get('city', '')} {address.get('postal_code', '')}",
+                })
+
+    except Exception as e:
+        return {"customers": [], "orders": [], "error": str(e)}
+
+    # Ordenar por fecha (mas reciente primero)
+    customers.sort(key=lambda x: x["created"], reverse=True)
+    orders.sort(key=lambda x: x["date"], reverse=True)
+
     return {
-        "domain": "vnriasolutions.com",
+        "customers": customers,
+        "orders": orders,
+        "total_customers": len(customers),
+        "total_orders": len(orders),
+    }
+
+def get_site_summary():
+    """Resumen del sitio"""
+    return {
+        "domain": "vnriasolutions.vercel.app",
         "hosting": "Vercel",
-        "products": [
-            {"name": "50 Prompts Basico", "price": 19, "url": "/productos/50-Prompts-ChatGPT-Profesionales-VNR.html"},
-            {"name": "150 Prompts Premium", "price": 47, "url": "/productos/150-Prompts-Bundle-Premium-VNR.html"},
-        ],
-        "pages": {
-            "landing": "/",
-            "bundle": "/bundle-premium.html",
-            "prompts_viral": "/blog/mejores-prompts-chatgpt-2026.html",
-            "servicios": "/servicios.html",
-            "herramientas": "/herramientas-ia.html",
-            "hosting": "/comparadores/mejor-hosting-2026.html",
-            "vpn": "/comparadores/mejor-vpn-2026.html",
+        "sections": {
+            "tienda_digital": "/tienda",
+            "tienda_fisica": "/tienda/accesorios",
+            "blog": "/blog",
         },
-        "content": {
-            "articulos_seo": 5,
-            "comparadores": 2,
-            "recursos_gratis": 2,
-            "productos": 2,
-        },
-        "affiliate_status": {
-            "stripe": "ACTIVO",
-            "awin": "Cuenta activa, sin programas",
-            "hostinger": "No registrado",
-            "nordvpn": "No registrado",
-        }
+        "products_digital": 16,
+        "products_physical": 19,
     }
 
 def main():
@@ -187,30 +241,54 @@ def main():
     env = load_env()
     stripe_key = env.get("STRIPE_SECRET_KEY", "")
 
+    if not stripe_key:
+        print("⚠️  No se encontro STRIPE_SECRET_KEY")
+        print(f"   Buscando en: {ENV_FILE} o {ENV_FILE_ALT}")
+
     # Recopilar datos
+    print("   📊 Obteniendo datos de Stripe...")
+    stripe_data = get_stripe_data(stripe_key)
+
+    print("   👥 Obteniendo clientes y pedidos...")
+    customers_data = get_customers_and_orders(stripe_key)
+
+    print("   🌐 Verificando estado del sitio...")
+    site_status = check_site_status()
+
     data = {
-        "updated_at": datetime.now().isoformat(),
-        "site_status": check_site_status(),
-        "stripe": get_stripe_data(stripe_key),
+        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "site_status": site_status,
+        "stripe": stripe_data,
+        "customers": customers_data.get("customers", []),
+        "orders": customers_data.get("orders", []),
+        "stats": {
+            "total_customers": customers_data.get("total_customers", 0),
+            "total_orders": customers_data.get("total_orders", 0),
+            "customers_this_week": len([c for c in customers_data.get("customers", [])
+                                        if c["created"] >= (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")]),
+        },
         "summary": get_site_summary(),
     }
 
-    # Calcular metricas
-    all_ok = all(s["ok"] for s in data["site_status"])
+    # Calcular metricas de salud
+    all_ok = all(s["ok"] for s in site_status)
     data["health"] = {
         "site_ok": all_ok,
-        "avg_response_ms": round(sum(s["time_ms"] for s in data["site_status"]) / len(data["site_status"])) if data["site_status"] else 0,
+        "avg_response_ms": round(sum(s["time_ms"] for s in site_status) / len(site_status)) if site_status else 0,
     }
 
     # Guardar
     with open(DATA_FILE, "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
-    print(f"✅ Datos guardados en {DATA_FILE}")
-    print(f"   Sitio OK: {all_ok}")
-    print(f"   Balance Stripe: €{data['stripe'].get('balance', 0):.2f}")
-    print(f"   Pagos este mes: {data['stripe'].get('payments_month', 0)}")
-    print(f"   Revenue mes: €{data['stripe'].get('total_revenue', 0):.2f}")
+    print(f"\n✅ Dashboard actualizado")
+    print(f"   📁 Datos guardados en: {DATA_FILE}")
+    print(f"   🌐 Sitio OK: {all_ok}")
+    print(f"   💰 Balance Stripe: €{stripe_data.get('balance', 0):.2f}")
+    print(f"   📦 Pagos este mes: {stripe_data.get('payments_month', 0)}")
+    print(f"   💵 Revenue mes: €{stripe_data.get('total_revenue', 0):.2f}")
+    print(f"   👥 Total clientes: {customers_data.get('total_customers', 0)}")
+    print(f"   🛒 Total pedidos: {customers_data.get('total_orders', 0)}")
 
 if __name__ == "__main__":
     main()

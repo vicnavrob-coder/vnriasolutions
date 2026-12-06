@@ -37,18 +37,10 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .header h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-        }
-
+        .header h1 { font-size: 1.75rem; font-weight: 700; }
         .header h1 span { color: var(--accent); }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
+        .header-right { display: flex; align-items: center; gap: 16px; }
 
         .status-badge {
             display: flex;
@@ -60,15 +52,8 @@
             font-weight: 500;
         }
 
-        .status-badge.online {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-        }
-
-        .status-badge.offline {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-        }
+        .status-badge.online { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .status-badge.offline { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 
         .status-dot {
             width: 8px;
@@ -78,15 +63,9 @@
             animation: pulse 2s infinite;
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
-        .last-update {
-            color: var(--text-muted);
-            font-size: 0.8125rem;
-        }
+        .last-update { color: var(--text-muted); font-size: 0.8125rem; }
 
         .refresh-btn {
             background: var(--accent);
@@ -124,12 +103,7 @@
             margin-bottom: 8px;
         }
 
-        .metric-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            line-height: 1;
-        }
-
+        .metric-value { font-size: 2.5rem; font-weight: 700; line-height: 1; }
         .metric-value.success { color: var(--success); }
         .metric-value.warning { color: var(--warning); }
         .metric-value.accent { color: var(--accent); }
@@ -159,45 +133,31 @@
             align-items: center;
         }
 
-        .section-header h2 {
-            font-size: 1.125rem;
-            font-weight: 600;
-        }
+        .section-header h2 { font-size: 1.125rem; font-weight: 600; }
+        .section-body { padding: 24px; }
 
-        .section-body {
-            padding: 24px;
-        }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
+        /* Tables */
+        .data-table { width: 100%; border-collapse: collapse; }
 
-        /* Status Table */
-        .status-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .status-table th,
-        .status-table td {
+        .data-table th, .data-table td {
             padding: 14px 16px;
             text-align: left;
             border-bottom: 1px solid var(--border);
         }
 
-        .status-table th {
+        .data-table th {
             color: var(--text-muted);
             font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            background: var(--bg-elevated);
         }
 
-        .status-table tr:last-child td {
-            border-bottom: none;
-        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover { background: var(--bg-elevated); }
 
         .status-indicator {
             display: inline-flex;
@@ -209,15 +169,10 @@
             font-weight: 500;
         }
 
-        .status-indicator.ok {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-        }
-
-        .status-indicator.error {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-        }
+        .status-indicator.ok { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .status-indicator.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+        .status-indicator.paid { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .status-indicator.pending { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
 
         .time-badge {
             background: var(--bg-elevated);
@@ -227,108 +182,22 @@
             font-family: monospace;
         }
 
-        /* Products */
-        .product-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .amount { font-weight: 700; color: var(--success); }
+        .text-muted { color: var(--text-muted); font-size: 0.8125rem; }
+        .text-small { font-size: 0.75rem; color: var(--text-muted); }
 
-        .product-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
+        /* Customer/Order details */
+        .detail-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .detail-tag {
             background: var(--bg-elevated);
-            border-radius: 8px;
-        }
-
-        .product-info h4 {
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .product-info p {
-            color: var(--text-muted);
-            font-size: 0.8125rem;
-        }
-
-        .product-price {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--success);
-        }
-
-        /* Recent Payments */
-        .payment-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .payment-item:last-child {
-            border-bottom: none;
-        }
-
-        .payment-amount {
-            font-weight: 700;
-            color: var(--success);
-        }
-
-        .payment-date {
-            color: var(--text-muted);
-            font-size: 0.8125rem;
-        }
-
-        /* Affiliates */
-        .affiliate-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .affiliate-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 16px;
-            background: var(--bg-elevated);
-            border-radius: 8px;
-        }
-
-        .affiliate-name {
-            font-weight: 500;
-        }
-
-        .affiliate-status {
-            font-size: 0.8125rem;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .affiliate-status.active {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-        }
-
-        .affiliate-status.pending {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-        }
-
-        .affiliate-status.inactive {
-            background: rgba(100, 116, 139, 0.15);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
         /* Quick Links */
-        .quick-links {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
+        .quick-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 
         .quick-link {
             display: flex;
@@ -342,30 +211,26 @@
             transition: background 0.2s;
         }
 
-        .quick-link:hover {
-            background: var(--bg-card);
-            border: 1px solid var(--accent);
-        }
+        .quick-link:hover { background: var(--bg-card); border: 1px solid var(--accent); }
+        .quick-link-icon { font-size: 1.5rem; }
+        .quick-link-text { font-weight: 500; font-size: 0.875rem; }
 
-        .quick-link-icon {
-            font-size: 1.5rem;
-        }
+        .empty-state { text-align: center; padding: 40px; color: var(--text-muted); }
 
-        .quick-link-text {
-            font-weight: 500;
-            font-size: 0.875rem;
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 40px;
+        /* Tabs */
+        .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+        .tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: var(--bg-elevated);
+            border: none;
             color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
         }
-
-        .empty-state p {
-            margin-bottom: 16px;
-        }
+        .tab.active { background: var(--accent); color: white; }
+        .tab:hover:not(.active) { color: var(--text); }
 
         @media (max-width: 1200px) {
             .grid { grid-template-columns: repeat(2, 1fr); }
@@ -375,7 +240,6 @@
 
         @media (max-width: 768px) {
             .grid { grid-template-columns: 1fr; }
-            .affiliate-grid { grid-template-columns: 1fr; }
             .quick-links { grid-template-columns: 1fr; }
         }
     </style>
@@ -397,47 +261,72 @@
     <div class="grid">
         <div class="metric-card">
             <div class="metric-label">Balance Stripe</div>
-            <div id="balance" class="metric-value success">€0</div>
+            <div id="balance" class="metric-value success">-</div>
             <div class="metric-change">Disponible para retirar</div>
         </div>
         <div class="metric-card">
             <div class="metric-label">Revenue este mes</div>
-            <div id="revenue-month" class="metric-value accent">€0</div>
+            <div id="revenue-month" class="metric-value accent">-</div>
             <div id="payments-month" class="metric-change">0 pagos</div>
         </div>
         <div class="metric-card">
-            <div class="metric-label">Pagos hoy</div>
-            <div id="payments-today" class="metric-value">0</div>
-            <div class="metric-change">Ultimas 24h</div>
+            <div class="metric-label">Total Clientes</div>
+            <div id="total-customers" class="metric-value accent">0</div>
+            <div id="customers-week" class="metric-change">+0 esta semana</div>
         </div>
         <div class="metric-card">
-            <div class="metric-label">Tiempo respuesta</div>
-            <div id="response-time" class="metric-value">0ms</div>
-            <div class="metric-change">Promedio sitio</div>
+            <div class="metric-label">Total Pedidos</div>
+            <div id="total-orders" class="metric-value success">0</div>
+            <div class="metric-change">Productos fisicos</div>
         </div>
     </div>
 
-    <!-- Metricas de contenido -->
-    <div class="grid">
-        <div class="metric-card">
-            <div class="metric-label">Articulos SEO</div>
-            <div id="articulos-count" class="metric-value accent">5</div>
-            <div class="metric-change">Publicados</div>
+    <!-- Pedidos -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Pedidos Recientes</h2>
+            <span id="orders-count" class="text-muted">0 pedidos</span>
         </div>
-        <div class="metric-card">
-            <div class="metric-label">Comparadores</div>
-            <div id="comparadores-count" class="metric-value">2</div>
-            <div class="metric-change">Hosting + VPN</div>
+        <div class="section-body" style="padding: 0; overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Envio</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table">
+                    <tr><td colspan="6" class="empty-state">Cargando pedidos...</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div class="metric-card">
-            <div class="metric-label">Recursos Gratis</div>
-            <div id="recursos-count" class="metric-value">2</div>
-            <div class="metric-change">Lead magnets</div>
+    </div>
+
+    <!-- Clientes -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Clientes</h2>
+            <span id="customers-count" class="text-muted">0 clientes</span>
         </div>
-        <div class="metric-card">
-            <div class="metric-label">URLs Monitoreadas</div>
-            <div id="urls-count" class="metric-value success">6</div>
-            <div class="metric-change">Todas OK</div>
+        <div class="section-body" style="padding: 0; overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Telefono</th>
+                        <th>Direccion</th>
+                    </tr>
+                </thead>
+                <tbody id="customers-table">
+                    <tr><td colspan="5" class="empty-state">Cargando clientes...</td></tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -448,7 +337,7 @@
                 <h2>Estado de URLs</h2>
             </div>
             <div class="section-body" style="padding: 0;">
-                <table class="status-table">
+                <table class="data-table">
                     <thead>
                         <tr>
                             <th>URL</th>
@@ -457,77 +346,30 @@
                         </tr>
                     </thead>
                     <tbody id="url-status">
-                        <tr>
-                            <td colspan="3" class="empty-state">Cargando...</td>
-                        </tr>
+                        <tr><td colspan="3" class="empty-state">Cargando...</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- Pagos recientes -->
+        <!-- Pagos recientes Stripe -->
         <div class="section">
             <div class="section-header">
-                <h2>Pagos Recientes</h2>
+                <h2>Pagos Stripe</h2>
             </div>
-            <div class="section-body" id="recent-payments">
-                <div class="empty-state">
-                    <p>No hay pagos recientes</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="two-col">
-        <!-- Productos -->
-        <div class="section">
-            <div class="section-header">
-                <h2>Productos Activos</h2>
-            </div>
-            <div class="section-body">
-                <div class="product-list" id="products-list">
-                    <div class="product-item">
-                        <div class="product-info">
-                            <h4>50 Prompts Basico</h4>
-                            <p>Pack inicial de prompts profesionales</p>
-                        </div>
-                        <div class="product-price">€19</div>
-                    </div>
-                    <div class="product-item">
-                        <div class="product-info">
-                            <h4>150 Prompts Premium</h4>
-                            <p>Coleccion completa - 10 categorias</p>
-                        </div>
-                        <div class="product-price">€47</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Estado Afiliados -->
-        <div class="section">
-            <div class="section-header">
-                <h2>Estado Afiliados</h2>
-            </div>
-            <div class="section-body">
-                <div class="affiliate-grid" id="affiliates">
-                    <div class="affiliate-item">
-                        <span class="affiliate-name">Stripe</span>
-                        <span class="affiliate-status active">ACTIVO</span>
-                    </div>
-                    <div class="affiliate-item">
-                        <span class="affiliate-name">Awin</span>
-                        <span class="affiliate-status pending">Pendiente</span>
-                    </div>
-                    <div class="affiliate-item">
-                        <span class="affiliate-name">Hostinger</span>
-                        <span class="affiliate-status inactive">No registrado</span>
-                    </div>
-                    <div class="affiliate-item">
-                        <span class="affiliate-name">NordVPN</span>
-                        <span class="affiliate-status inactive">No registrado</span>
-                    </div>
-                </div>
+            <div class="section-body" style="padding: 0;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Descripcion</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payments-table">
+                        <tr><td colspan="3" class="empty-state">Cargando pagos...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -539,9 +381,13 @@
         </div>
         <div class="section-body">
             <div class="quick-links">
-                <a href="https://vnriasolutions.com" target="_blank" class="quick-link">
+                <a href="https://vnriasolutions.vercel.app" target="_blank" class="quick-link">
                     <span class="quick-link-icon">🌐</span>
                     <span class="quick-link-text">Ver Sitio Web</span>
+                </a>
+                <a href="https://vnriasolutions.vercel.app/tienda/accesorios" target="_blank" class="quick-link">
+                    <span class="quick-link-icon">🛍️</span>
+                    <span class="quick-link-text">Tienda Accesorios</span>
                 </a>
                 <a href="https://dashboard.stripe.com" target="_blank" class="quick-link">
                     <span class="quick-link-icon">💳</span>
@@ -555,21 +401,17 @@
                     <span class="quick-link-icon">📦</span>
                     <span class="quick-link-text">GitHub Repo</span>
                 </a>
-                <a href="https://ui.awin.com" target="_blank" class="quick-link">
-                    <span class="quick-link-icon">🔗</span>
-                    <span class="quick-link-text">Awin Network</span>
-                </a>
                 <a href="https://search.google.com/search-console" target="_blank" class="quick-link">
                     <span class="quick-link-icon">📊</span>
                     <span class="quick-link-text">Search Console</span>
                 </a>
-                <a href="https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02" target="_blank" class="quick-link">
-                    <span class="quick-link-icon">🛒</span>
-                    <span class="quick-link-text">Link Venta €19</span>
+                <a href="https://developers.cjdropshipping.com" target="_blank" class="quick-link">
+                    <span class="quick-link-icon">📦</span>
+                    <span class="quick-link-text">CJ Dropshipping</span>
                 </a>
-                <a href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03" target="_blank" class="quick-link">
-                    <span class="quick-link-icon">💎</span>
-                    <span class="quick-link-text">Link Venta €47</span>
+                <a href="https://analytics.google.com" target="_blank" class="quick-link">
+                    <span class="quick-link-icon">📈</span>
+                    <span class="quick-link-text">Google Analytics</span>
                 </a>
             </div>
         </div>
@@ -583,15 +425,14 @@
                 updateUI(data);
             } catch (error) {
                 console.error('Error cargando datos:', error);
-                document.getElementById('last-update').textContent = 'Error al cargar datos - Ejecuta update_dashboard.py';
+                document.getElementById('last-update').textContent = 'Error - Ejecuta: python3 update_dashboard.py';
             }
         }
 
         function updateUI(data) {
             // Ultima actualizacion
             if (data.updated_at) {
-                const date = new Date(data.updated_at);
-                document.getElementById('last-update').textContent = `Actualizado: ${date.toLocaleString('es-ES')}`;
+                document.getElementById('last-update').textContent = `Actualizado: ${data.updated_at}`;
             }
 
             // Estado general del sitio
@@ -609,81 +450,85 @@
                 document.getElementById('balance').textContent = `€${(data.stripe.balance || 0).toFixed(2)}`;
                 document.getElementById('revenue-month').textContent = `€${(data.stripe.total_revenue || 0).toFixed(2)}`;
                 document.getElementById('payments-month').textContent = `${data.stripe.payments_month || 0} pagos este mes`;
-                document.getElementById('payments-today').textContent = data.stripe.payments_today || 0;
-
-                // Pagos recientes
-                const paymentsContainer = document.getElementById('recent-payments');
-                if (data.stripe.recent_payments && data.stripe.recent_payments.length > 0) {
-                    paymentsContainer.innerHTML = data.stripe.recent_payments.map(p => `
-                        <div class="payment-item">
-                            <div>
-                                <div class="payment-amount">€${p.amount.toFixed(2)}</div>
-                                <div class="payment-date">${p.description}</div>
-                            </div>
-                            <div class="payment-date">${p.date}</div>
-                        </div>
-                    `).join('');
-                } else {
-                    paymentsContainer.innerHTML = '<div class="empty-state"><p>No hay pagos este mes</p></div>';
-                }
             }
 
-            // Tiempo de respuesta
-            if (data.health) {
-                document.getElementById('response-time').textContent = `${data.health.avg_response_ms}ms`;
+            // Stats clientes y pedidos
+            if (data.stats) {
+                document.getElementById('total-customers').textContent = data.stats.total_customers || 0;
+                document.getElementById('total-orders').textContent = data.stats.total_orders || 0;
+                document.getElementById('customers-week').textContent = `+${data.stats.customers_this_week || 0} esta semana`;
+            }
+
+            // Tabla de pedidos
+            if (data.orders && data.orders.length > 0) {
+                document.getElementById('orders-count').textContent = `${data.orders.length} pedidos`;
+                document.getElementById('orders-table').innerHTML = data.orders.slice(0, 20).map(order => `
+                    <tr>
+                        <td><span class="text-small">${order.date}</span></td>
+                        <td>
+                            <div>${order.customer_name || '-'}</div>
+                            <div class="text-small">${order.customer_email || ''}</div>
+                        </td>
+                        <td>
+                            <div>${order.product}</div>
+                            ${order.cj_sku ? `<div class="text-small">SKU: ${order.cj_sku}</div>` : ''}
+                        </td>
+                        <td><span class="text-small">${order.shipping_address || '-'}</span></td>
+                        <td><span class="amount">€${order.amount.toFixed(2)}</span></td>
+                        <td><span class="status-indicator ${order.status}">${order.status === 'paid' ? 'Pagado' : 'Pendiente'}</span></td>
+                    </tr>
+                `).join('');
+            } else {
+                document.getElementById('orders-table').innerHTML = '<tr><td colspan="6" class="empty-state">No hay pedidos aun</td></tr>';
+            }
+
+            // Tabla de clientes
+            if (data.customers && data.customers.length > 0) {
+                document.getElementById('customers-count').textContent = `${data.customers.length} clientes`;
+                document.getElementById('customers-table').innerHTML = data.customers.slice(0, 20).map(c => `
+                    <tr>
+                        <td><span class="text-small">${c.created}</span></td>
+                        <td>${c.name || '-'}</td>
+                        <td>${c.email}</td>
+                        <td>${c.phone || '-'}</td>
+                        <td>
+                            <span class="text-small">
+                                ${c.address.line1 ? c.address.line1 + ', ' : ''}
+                                ${c.address.city || ''} ${c.address.postal_code || ''}
+                                ${c.address.country || ''}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            } else {
+                document.getElementById('customers-table').innerHTML = '<tr><td colspan="5" class="empty-state">No hay clientes aun</td></tr>';
             }
 
             // Estado URLs
             if (data.site_status) {
-                const tbody = document.getElementById('url-status');
-                tbody.innerHTML = data.site_status.map(s => {
-                    const shortUrl = s.url.replace('https://vnriasolutions.com', '');
+                document.getElementById('url-status').innerHTML = data.site_status.map(s => {
+                    const shortUrl = s.url.replace('https://vnriasolutions.vercel.app', '') || '/';
                     return `
                         <tr>
-                            <td>${shortUrl || '/'}</td>
-                            <td>
-                                <span class="status-indicator ${s.ok ? 'ok' : 'error'}">
-                                    ${s.ok ? '✓ OK' : '✗ Error'}
-                                </span>
-                            </td>
+                            <td>${shortUrl}</td>
+                            <td><span class="status-indicator ${s.ok ? 'ok' : 'error'}">${s.ok ? 'OK' : 'Error'}</span></td>
                             <td><span class="time-badge">${s.time_ms}ms</span></td>
                         </tr>
                     `;
                 }).join('');
             }
 
-            // Afiliados
-            if (data.summary && data.summary.affiliate_status) {
-                const aff = data.summary.affiliate_status;
-                const affiliatesHtml = Object.entries(aff).map(([name, status]) => {
-                    let statusClass = 'inactive';
-                    if (status.includes('ACTIVO')) statusClass = 'active';
-                    else if (status.includes('activa') || status.includes('Pendiente')) statusClass = 'pending';
-
-                    return `
-                        <div class="affiliate-item">
-                            <span class="affiliate-name">${name.charAt(0).toUpperCase() + name.slice(1)}</span>
-                            <span class="affiliate-status ${statusClass}">${status}</span>
-                        </div>
-                    `;
-                }).join('');
-                document.getElementById('affiliates').innerHTML = affiliatesHtml;
-            }
-
-            // Metricas de contenido
-            if (data.summary && data.summary.content) {
-                const content = data.summary.content;
-                document.getElementById('articulos-count').textContent = content.articulos_seo || 5;
-                document.getElementById('comparadores-count').textContent = content.comparadores || 2;
-                document.getElementById('recursos-count').textContent = content.recursos_gratis || 2;
-            }
-
-            // URLs monitoreadas
-            if (data.site_status) {
-                const urlsCount = data.site_status.length;
-                const allOk = data.site_status.every(s => s.ok);
-                document.getElementById('urls-count').textContent = urlsCount;
-                document.getElementById('urls-count').nextElementSibling.textContent = allOk ? 'Todas OK' : 'Algunas con error';
+            // Pagos Stripe
+            if (data.stripe && data.stripe.recent_payments && data.stripe.recent_payments.length > 0) {
+                document.getElementById('payments-table').innerHTML = data.stripe.recent_payments.map(p => `
+                    <tr>
+                        <td><span class="text-small">${p.date}</span></td>
+                        <td>${p.description}</td>
+                        <td><span class="amount">€${p.amount.toFixed(2)}</span></td>
+                    </tr>
+                `).join('');
+            } else {
+                document.getElementById('payments-table').innerHTML = '<tr><td colspan="3" class="empty-state">No hay pagos recientes</td></tr>';
             }
         }
 

@@ -1,41 +1,29 @@
 {
-  "updated_at": "2026-11-30T22:42:56.891865",
+  "updated_at": "2026-12-06 11:00:48",
   "site_status": [
     {
-      "url": "https://vnriasolutions.com",
+      "url": "https://vnriasolutions.vercel.app",
       "status": 200,
       "ok": true,
-      "time_ms": 448
+      "time_ms": 636
     },
     {
-      "url": "https://vnriasolutions.com/bundle-premium.html",
+      "url": "https://vnriasolutions.vercel.app/tienda",
       "status": 200,
       "ok": true,
-      "time_ms": 349
+      "time_ms": 364
     },
     {
-      "url": "https://vnriasolutions.com/blog/mejores-prompts-chatgpt-2026.html",
-      "status": 200,
-      "ok": true,
-      "time_ms": 209
-    },
-    {
-      "url": "https://vnriasolutions.com/comparadores/chatgpt-vs-claude-2026.html",
-      "status": 200,
-      "ok": true,
-      "time_ms": 356
-    },
-    {
-      "url": "https://vnriasolutions.com/servicios.html",
+      "url": "https://vnriasolutions.vercel.app/tienda/accesorios",
       "status": 200,
       "ok": true,
       "time_ms": 208
     },
     {
-      "url": "https://vnriasolutions.com/herramientas-ia.html",
+      "url": "https://vnriasolutions.vercel.app/blog",
       "status": 200,
       "ok": true,
-      "time_ms": 189
+      "time_ms": 306
     }
   ],
   "stripe": {
@@ -45,90 +33,28 @@
     "payments_week": 0,
     "payments_month": 0,
     "recent_payments": [],
-    "products": [
-      {
-        "id": "prod_VizxopoJIy8QeX",
-        "name": "Bundle Premium: 150 Prompts ChatGPT Profesionales",
-        "price": null,
-        "active": true
-      },
-      {
-        "id": "prod_VimKrW2cz7L3N3",
-        "name": "50 Prompts ChatGPT Profesionales",
-        "price": null,
-        "active": true
-      },
-      {
-        "id": "prod_Vc2Qmw5epQUHqM",
-        "name": "Pago 50 CHF",
-        "price": null,
-        "active": true
-      },
-      {
-        "id": "prod_Vb49P9WN4crRvC",
-        "name": "Swiss Starter Pack - De 0 a Empleado en Suiza",
-        "price": null,
-        "active": true
-      },
-      {
-        "id": "prod_VZYt6JQ1lZqvfm",
-        "name": "Plan Premium HispanosEnSuiza",
-        "price": null,
-        "active": true
-      },
-      {
-        "id": "prod_VZXrjJK7FDz492",
-        "name": "CV Suizo - Generador Profesional",
-        "price": null,
-        "active": true
-      },
-      {
-        "id": "prod_VZG4DkixJICfco",
-        "name": "Premium",
-        "price": null,
-        "active": true
-      }
-    ]
+    "products": []
+  },
+  "customers": [],
+  "orders": [],
+  "stats": {
+    "total_customers": 0,
+    "total_orders": 0,
+    "customers_this_week": 0
   },
   "summary": {
-    "domain": "vnriasolutions.com",
+    "domain": "vnriasolutions.vercel.app",
     "hosting": "Vercel",
-    "products": [
-      {
-        "name": "50 Prompts Basico",
-        "price": 19,
-        "url": "/productos/50-Prompts-ChatGPT-Profesionales-VNR.html"
-      },
-      {
-        "name": "150 Prompts Premium",
-        "price": 47,
-        "url": "/productos/150-Prompts-Bundle-Premium-VNR.html"
-      }
-    ],
-    "pages": {
-      "landing": "/",
-      "bundle": "/bundle-premium.html",
-      "prompts_viral": "/blog/mejores-prompts-chatgpt-2026.html",
-      "servicios": "/servicios.html",
-      "herramientas": "/herramientas-ia.html",
-      "hosting": "/comparadores/mejor-hosting-2026.html",
-      "vpn": "/comparadores/mejor-vpn-2026.html"
+    "sections": {
+      "tienda_digital": "/tienda",
+      "tienda_fisica": "/tienda/accesorios",
+      "blog": "/blog"
     },
-    "content": {
-      "articulos_seo": 5,
-      "comparadores": 2,
-      "recursos_gratis": 2,
-      "productos": 2
-    },
-    "affiliate_status": {
-      "stripe": "ACTIVO",
-      "awin": "Cuenta activa, sin programas",
-      "hostinger": "No registrado",
-      "nordvpn": "No registrado"
-    }
+    "products_digital": 16,
+    "products_physical": 19
   },
   "health": {
     "site_ok": true,
-    "avg_response_ms": 293
+    "avg_response_ms": 378
   }
 }
