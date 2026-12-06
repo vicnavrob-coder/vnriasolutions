@@ -240,30 +240,25 @@ function determineBadge(listingCount?: number, createTime?: string): 'nuevo' | '
 }
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
-  const apiKey = process.env.CJ_API_KEY;
   const accessToken = process.env.CJ_ACCESS_TOKEN;
 
-  if (!apiKey || !accessToken) {
+  if (!accessToken) {
     throw new Error('CJ API credentials not configured');
   }
 
-  // CJ API endpoint para productos trending
-  const url = 'https://developers.cjdropshipping.com/api2.0/v1/product/list';
+  // CJ API endpoint para productos trending (usa GET con query params)
+  const params = new URLSearchParams({
+    pageNum: '1',
+    pageSize: limit.toString(),
+  });
+
+  const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
 
   const response = await fetch(url, {
-    method: 'POST',
+    method: 'GET',
     headers: {
-      'Content-Type': 'application/json',
       'CJ-Access-Token': accessToken,
     },
-    body: JSON.stringify({
-      pageNum: 1,
-      pageSize: limit,
-      productFlag: 0, // 0 = Trending products
-      orderBy: 1, // 1 = Order by listing count (popularity)
-      // Categorías tech relevantes para nuestro nicho
-      categoryId: '', // Dejar vacío para todos los productos
-    }),
   });
 
   if (!response.ok) {
@@ -286,16 +281,14 @@ export async function fetchProductDetails(pid: string): Promise<CJProductDetailR
     return null;
   }
 
-  const url = `https://developers.cjdropshipping.com/api2.0/v1/product/query`;
+  const url = `https://developers.cjdropshipping.com/api2.0/v1/product/query?pid=${pid}`;
 
   try {
     const response = await fetch(url, {
-      method: 'POST',
+      method: 'GET',
       headers: {
-        'Content-Type': 'application/json',
         'CJ-Access-Token': accessToken,
       },
-      body: JSON.stringify({ pid }),
     });
 
     if (!response.ok) return null;
