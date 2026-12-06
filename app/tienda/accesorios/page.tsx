@@ -91,7 +91,7 @@ export default function AccesoriosPage() {
             <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2">
               Más vendidos
             </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {featuredProducts.slice(0, 4).map((product) => (
                 <PhysicalProductCard key={product.id} product={product} />
               ))}
@@ -116,7 +116,7 @@ export default function AccesoriosPage() {
                 <span className="text-slate-500 text-sm">{categoryProducts.length} productos</span>
               </div>
               <p className="text-slate-600 mb-6">{cat.description}</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                 {categoryProducts.map((product) => (
                   <PhysicalProductCard key={product.id} product={product} />
                 ))}
