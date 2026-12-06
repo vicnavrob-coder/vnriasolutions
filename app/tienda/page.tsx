@@ -77,6 +77,46 @@ export default function TiendaPage() {
         </div>
       </section>
 
+      {/* NUEVO: Accesorios Tech - Productos Fisicos */}
+      <section className="px-4 py-12">
+        <div className="max-w-7xl mx-auto">
+          <Link
+            href="/tienda/accesorios"
+            className="block relative overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-900/50 via-purple-900/50 to-violet-900/50 border border-cyan-500/30 hover:border-cyan-400/50 transition-all group"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative p-8 md:p-12 flex flex-col md:flex-row items-center gap-6">
+              <div className="flex-shrink-0 text-6xl md:text-7xl">🎧</div>
+              <div className="flex-1 text-center md:text-left">
+                <span className="inline-block bg-cyan-500/20 text-cyan-400 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                  NUEVO
+                </span>
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                  Accesorios Tech
+                </h2>
+                <p className="text-gray-400 mb-4 max-w-xl">
+                  Teclados gaming, webcams 4K, auriculares pro, cargadores y mas. Productos fisicos con envio a Europa. Precios desde €12.99
+                </p>
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">🎧 Audio</span>
+                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">📹 Video</span>
+                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">⌨️ Gaming</span>
+                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">🔋 Carga</span>
+                </div>
+              </div>
+              <div className="flex-shrink-0">
+                <span className="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-6 py-3 rounded-xl transition">
+                  Ver 20+ productos
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* Producto Destacado - SOLO 1 */}
       {topProduct && (
         <section className="px-4 py-12">
