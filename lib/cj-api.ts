@@ -20,9 +20,18 @@ interface CJProduct {
   createTime: string;
   productImageSet?: string[];
   description?: string;
-  sellPrice?: number;
-  sourcePrice?: number;
+  sellPrice?: number | string; // Can be "0.66 -- 0.71" or number
+  sourcePrice?: number | string;
   listingCount?: number;
+}
+
+// Helper to parse CJ price (can be "0.66 -- 0.71" or number)
+function parseCJPrice(price: number | string | undefined): number {
+  if (!price) return 0;
+  if (typeof price === 'number') return price;
+  // Handle range format "0.66 -- 0.71" - take the higher value
+  const parts = price.split('--').map(p => parseFloat(p.trim()));
+  return Math.max(...parts.filter(p => !isNaN(p))) || 0;
 }
 
 interface CJProductListResponse {
@@ -304,7 +313,8 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
   // Combinar resultados evitando duplicados
   for (const products of results) {
     for (const product of products) {
-      if (!seenPids.has(product.pid) && product.sellPrice && product.sellPrice > 0) {
+      const price = parseCJPrice(product.sellPrice);
+      if (!seenPids.has(product.pid) && price > 0) {
         seenPids.add(product.pid);
         allProducts.push(product);
       }
@@ -347,7 +357,7 @@ export async function fetchProductDetails(pid: string): Promise<CJProductDetailR
 }
 
 export function transformCJProduct(cjProduct: CJProduct, index: number): PhysicalProduct {
-  const costPrice = cjProduct.sellPrice || cjProduct.sourcePrice || 10;
+  const costPrice = parseCJPrice(cjProduct.sellPrice) || parseCJPrice(cjProduct.sourcePrice) || 10;
   const sellingPrice = calculateSellingPrice(costPrice);
   const category = getCategoryFromCJCategory(cjProduct.categoryName);
   const translatedName = translateProductName(cjProduct.productNameEn);
