@@ -14,20 +14,19 @@ export default function Navbar() {
     { href: '/tienda/accesorios', label: 'Accesorios' },
     { href: '/blog', label: 'Blog' },
     { href: '/noticias', label: 'Noticias' },
-    { href: '/servicios.html', label: 'Servicios' },
   ];
 
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[100] bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-800/50">
+    <nav className="fixed top-0 left-0 right-0 z-[100] bg-white/95 backdrop-blur-sm border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex justify-between items-center">
         <Link
           href="/"
-          className="text-lg sm:text-xl font-semibold text-white tracking-tight"
+          className="text-lg sm:text-xl font-semibold text-slate-900"
           onClick={closeMenu}
         >
-          VNR<span className="text-blue-400">.</span>IA
+          VNR<span className="text-blue-600">.</span>IA Solutions
         </Link>
 
         {/* Desktop Navigation */}
@@ -38,8 +37,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   pathname === link.href
-                    ? 'text-white'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'text-blue-600'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {link.label}
@@ -50,18 +49,17 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center gap-3">
-          {/* CTA - hidden on mobile */}
           <Link
             href="/tienda"
-            className="hidden sm:inline-flex bg-white text-zinc-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-zinc-100 transition-colors"
+            className="hidden sm:inline-flex bg-blue-600 text-white px-4 py-2 rounded-lg font-medium text-sm hover:bg-blue-700 transition-colors"
           >
-            Ver Productos
+            Ver productos
           </Link>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white p-2 -mr-2"
+            className="md:hidden text-slate-600 p-2 -mr-2"
             aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
             {isOpen ? (
@@ -79,7 +77,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       <div
-        className={`md:hidden border-t border-zinc-800/50 bg-zinc-950 overflow-hidden transition-all duration-200 ease-out ${
+        className={`md:hidden border-t border-slate-200 bg-white overflow-hidden transition-all duration-200 ease-out ${
           isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -89,21 +87,20 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className={`block py-3 text-base font-medium border-b border-zinc-800/50 last:border-0 ${
-                pathname === link.href ? 'text-white' : 'text-zinc-400'
+              className={`block py-3 text-base font-medium border-b border-slate-100 last:border-0 ${
+                pathname === link.href ? 'text-blue-600' : 'text-slate-600'
               }`}
             >
               {link.label}
             </Link>
           ))}
 
-          {/* Mobile CTA */}
           <Link
             href="/tienda"
             onClick={closeMenu}
-            className="block mt-4 mb-2 text-center bg-white text-zinc-900 py-3 rounded-lg font-medium"
+            className="block mt-4 mb-2 text-center bg-blue-600 text-white py-3 rounded-lg font-medium"
           >
-            Ver Productos
+            Ver productos
           </Link>
         </div>
       </div>
