@@ -248,22 +248,15 @@ function determineBadge(listingCount?: number, createTime?: string): 'nuevo' | '
   return undefined;
 }
 
-// Keywords de productos tech que funcionan en CJ API (verificados)
+// Keywords de productos tech (mezcla de búsqueda específica y general)
 const TECH_KEYWORDS = [
   'earbuds',
-  'mouse',
   'microphone',
-  'powerbank',
-  'led',
-  'bluetooth',
   'speaker',
-  'charger',
   'cable',
-  'headset',
   'keyboard',
-  'lamp',
   'holder',
-  'stand',
+  'led',
 ];
 
 async function searchProductsByKeyword(accessToken: string, keyword: string, limit: number = 5): Promise<CJProduct[]> {
@@ -302,8 +295,8 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  // Buscar productos tech con múltiples keywords
-  const productsPerKeyword = Math.ceil(limit / TECH_KEYWORDS.length) + 1;
+  // Buscar productos tech con múltiples keywords (más por keyword para compensar filtros)
+  const productsPerKeyword = Math.max(10, Math.ceil(limit / TECH_KEYWORDS.length) * 2);
   const allProducts: CJProduct[] = [];
   const seenPids = new Set<string>();
 
