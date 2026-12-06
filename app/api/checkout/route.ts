@@ -5,29 +5,53 @@ import { getProductBySlug } from '@/lib/products';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
+// Interfaz para productos dinámicos de búsqueda CJ
+interface DynamicProduct {
+  name: string;
+  price: number;
+  image: string;
+  cjSku: string;
+  cjPid: string;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { productSlug, productType, quantity = 1 } = body;
+    const { productSlug, productType, quantity = 1, dynamicProduct } = body;
 
-    // Intentar encontrar el producto
+    // Intentar encontrar el producto en base de datos
     const physicalProduct = getPhysicalProductBySlug(productSlug);
     const digitalProduct = getProductBySlug(productSlug);
+
+    // Si viene dynamicProduct, es un producto de la búsqueda CJ
+    const isDynamicProduct = dynamicProduct && productType === 'physical';
 
     // Determinar tipo de producto
     const isPhysical = productType === 'physical' || (physicalProduct && !digitalProduct);
     const isDigital = productType === 'digital' || (digitalProduct && !physicalProduct);
 
-    if (!physicalProduct && !digitalProduct) {
+    // Verificar que tenemos un producto válido
+    if (!physicalProduct && !digitalProduct && !isDynamicProduct) {
       return NextResponse.json({ error: 'Producto no encontrado' }, { status: 404 });
     }
 
     // Configuración base del checkout
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://vnriasolutions.com';
 
-    if (isPhysical && physicalProduct) {
+    if (isPhysical && (physicalProduct || isDynamicProduct)) {
       // ========== PRODUCTO FÍSICO ==========
       // Requiere dirección de envío completa, teléfono, email, etc.
+
+      // Determinar datos del producto (de base de datos o dinámico)
+      const productName = physicalProduct?.name || dynamicProduct.name;
+      const productPrice = physicalProduct?.price || dynamicProduct.price;
+      const productImages = physicalProduct?.images || [dynamicProduct.image];
+      const productDescription = physicalProduct?.shortDescription ||
+        physicalProduct?.description?.slice(0, 500) ||
+        `${dynamicProduct?.name} - Envío a Europa incluido`;
+      const productSlugFinal = physicalProduct?.slug || productSlug;
+      const productCjSku = physicalProduct?.cjSku || dynamicProduct?.cjSku || '';
+      const productCjPid = dynamicProduct?.cjPid || '';
 
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
@@ -42,11 +66,11 @@ export async function POST(request: NextRequest) {
           price_data: {
             currency: 'eur',
             product_data: {
-              name: physicalProduct.name,
-              images: physicalProduct.images.slice(0, 8), // Stripe permite hasta 8 imágenes
-              description: physicalProduct.shortDescription || physicalProduct.description?.slice(0, 500),
+              name: productName,
+              images: productImages.slice(0, 8), // Stripe permite hasta 8 imágenes
+              description: productDescription,
             },
-            unit_amount: Math.round(physicalProduct.price * 100),
+            unit_amount: Math.round(productPrice * 100),
           },
           quantity,
         }],
@@ -141,9 +165,11 @@ export async function POST(request: NextRequest) {
         // ===== METADATOS PARA WEBHOOK =====
         metadata: {
           product_type: 'physical',
-          product_slug: physicalProduct.slug,
-          product_name: physicalProduct.name,
-          cj_sku: physicalProduct.cjSku || '',
+          product_slug: productSlugFinal,
+          product_name: productName,
+          cj_sku: productCjSku,
+          cj_pid: productCjPid,
+          is_dynamic: isDynamicProduct ? 'true' : 'false',
           quantity: quantity.toString(),
         },
 
