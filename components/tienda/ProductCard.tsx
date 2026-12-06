@@ -77,16 +77,12 @@ export default function ProductCard({ product, variant = 'default' }: ProductCar
 
         <div className="flex items-center justify-between pt-4 border-t border-gray-800">
           <PriceTag price={product.price} originalPrice={product.originalPrice} size="sm" />
-          {product.stripePaymentLink ? (
-            <CTAButton href={product.stripePaymentLink} text="Comprar" size="sm" />
-          ) : (
-            <Link
-              href={`/tienda/producto/${product.slug}`}
-              className="px-4 py-2 text-sm font-bold text-purple-400 hover:text-purple-300 transition"
-            >
-              Ver mas
-            </Link>
-          )}
+          <Link
+            href={`/tienda/producto/${product.slug}`}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-4 py-2 rounded-lg font-bold text-sm transition"
+          >
+            Ver detalles
+          </Link>
         </div>
       </div>
     </div>

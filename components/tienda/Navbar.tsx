@@ -54,15 +54,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <SearchBar />
-            <Link
-              href="/tienda"
-              className="hidden sm:inline-flex bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-4 py-2 rounded-lg font-bold text-sm transition"
-            >
-              Ver Tienda
-            </Link>
-
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 text-gray-400 hover:text-white transition"
