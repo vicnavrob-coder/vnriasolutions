@@ -15,6 +15,7 @@ const articles = [
     date: '2026-11-08',
     readTime: '12 min',
     category: 'Comparativas',
+    emoji: '🤖',
   },
   {
     slug: 'claude-programacion-tutorial-2026',
@@ -23,6 +24,7 @@ const articles = [
     date: '2026-11-23',
     readTime: '10 min',
     category: 'Tutoriales',
+    emoji: '💻',
   },
   {
     slug: 'mejores-herramientas-ia-gratis-2026',
@@ -31,6 +33,7 @@ const articles = [
     date: '2026-11-23',
     readTime: '15 min',
     category: 'Recursos',
+    emoji: '🚀',
   },
   {
     slug: 'tutorial-claude-espanol-guia-completa-2026',
@@ -39,6 +42,7 @@ const articles = [
     date: '2026-11-08',
     readTime: '14 min',
     category: 'Tutoriales',
+    emoji: '📚',
   },
 ];
 
@@ -48,13 +52,10 @@ export default function BlogPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <header className="text-center mb-12">
-          <Link href="/" className="text-white/80 hover:text-white mb-4 inline-block">
-            ← Volver a VNR IA Solutions
-          </Link>
-          <h1 className="text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Blog de Inteligencia Artificial
           </h1>
-          <p className="text-xl text-white/90">
+          <p className="text-xl text-zinc-400">
             Tutoriales, comparativas y guías sobre IA en español
           </p>
         </header>
@@ -65,36 +66,39 @@ export default function BlogPage() {
             <Link
               key={article.slug}
               href={`/blog/${article.slug}`}
-              className="card hover:shadow-xl transition-shadow group"
+              className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-blue-500 transition group"
             >
               <div className="flex justify-between items-start mb-3">
-                <span className="text-sm font-medium text-brand-purple bg-brand-purple/10 px-3 py-1 rounded-full">
+                <span className="text-sm font-medium text-purple-400 bg-purple-500/20 px-3 py-1 rounded-full">
                   {article.category}
                 </span>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-zinc-500">
                   {article.readTime} lectura
                 </span>
               </div>
 
-              <h2 className="text-2xl font-bold text-gray-800 mb-3 group-hover:text-brand-purple transition-colors">
-                {article.title}
-              </h2>
-
-              <p className="text-gray-600 mb-4">
-                {article.description}
-              </p>
-
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">
-                  {new Date(article.date).toLocaleDateString('es-ES', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                  })}
-                </span>
-                <span className="text-brand-purple font-medium group-hover:translate-x-1 transition-transform inline-flex items-center">
-                  Leer artículo →
-                </span>
+              <div className="flex items-start gap-4">
+                <span className="text-4xl">{article.emoji}</span>
+                <div className="flex-1">
+                  <h2 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition">
+                    {article.title}
+                  </h2>
+                  <p className="text-zinc-400 mb-4">
+                    {article.description}
+                  </p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-zinc-500">
+                      {new Date(article.date).toLocaleDateString('es-ES', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </span>
+                    <span className="text-blue-400 font-medium group-hover:translate-x-1 transition-transform inline-flex items-center">
+                      Leer artículo →
+                    </span>
+                  </div>
+                </div>
               </div>
             </Link>
           ))}
@@ -102,29 +106,21 @@ export default function BlogPage() {
 
         {/* CTA Section */}
         <div className="mt-16 text-center">
-          <div className="card bg-gradient-to-r from-brand-purple to-purple-600 text-white">
-            <h2 className="text-2xl font-bold mb-4">
-              ¿Tienes un problema que la IA puede resolver?
+          <div className="bg-gradient-to-r from-purple-900/50 to-blue-900/50 border border-purple-500/50 rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-white mb-4">
+              ¿Quieres dominar ChatGPT y Claude?
             </h2>
-            <p className="mb-6 text-white/90">
-              Describe tu problema y recibe una solución personalizada en minutos.
+            <p className="mb-6 text-zinc-300">
+              Consigue nuestros prompts profesionales y empieza a usar la IA como un experto.
             </p>
             <Link
-              href="/"
-              className="inline-block bg-white text-brand-purple px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+              href="/tienda"
+              className="inline-block bg-gradient-to-r from-purple-500 to-blue-500 text-white px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition"
             >
-              Obtener Solución Gratis →
+              Ver Productos →
             </Link>
           </div>
         </div>
-
-        {/* SEO Footer */}
-        <footer className="mt-16 text-center text-white/60 text-sm">
-          <p>© 2026 VNR IA Solutions - Blog de Inteligencia Artificial en Español</p>
-          <p className="mt-2">
-            Tutoriales ChatGPT | Guías Claude | Herramientas IA | Comparativas
-          </p>
-        </footer>
       </div>
     </div>
   );

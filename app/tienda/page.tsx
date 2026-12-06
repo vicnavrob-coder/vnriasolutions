@@ -21,7 +21,7 @@ export default function TiendaPage() {
   const topProduct = getProductBySlug('mega-bundle-todo-incluido');
 
   return (
-    <div className="pt-20">
+    <div>
       {/* Hero simplificado */}
       <section className="py-12 px-4 text-center">
         <div className="max-w-4xl mx-auto">
@@ -31,7 +31,7 @@ export default function TiendaPage() {
               Inteligencia Artificial
             </span>
           </h1>
-          <p className="text-xl text-gray-400 mb-8">
+          <p className="text-xl text-zinc-400 mb-8">
             Prompts, cursos y herramientas para dominar la IA
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function TiendaPage() {
       {/* Que tipo de producto buscas - ENTRADA CLARA */}
       <section className="px-4 pb-12">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-lg font-medium text-gray-400 text-center mb-6">
+          <h2 className="text-lg font-medium text-zinc-400 text-center mb-6">
             ¿Que tipo de producto buscas?
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -48,10 +48,10 @@ export default function TiendaPage() {
               <Link
                 key={cat.id}
                 href={`/tienda?categoria=${cat.id}`}
-                className="flex flex-col items-center gap-2 p-4 bg-gray-900 border border-gray-800 rounded-xl hover:border-purple-500 hover:bg-gray-800 transition text-center group"
+                className="flex flex-col items-center gap-2 p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-purple-500 hover:bg-zinc-800 transition text-center group"
               >
                 <span className="text-3xl">{cat.icon}</span>
-                <span className="text-sm font-medium text-gray-300 group-hover:text-white">{cat.name}</span>
+                <span className="text-sm font-medium text-zinc-300 group-hover:text-white">{cat.name}</span>
               </Link>
             ))}
           </div>
@@ -59,13 +59,13 @@ export default function TiendaPage() {
       </section>
 
       {/* Sectores - NAVEGACION PRINCIPAL */}
-      <section className="px-4 py-12 bg-gray-900/50">
+      <section className="px-4 py-12 bg-zinc-900/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-white mb-2">
               Elige tu sector
             </h2>
-            <p className="text-gray-400">
+            <p className="text-zinc-400">
               Productos especializados para cada area
             </p>
           </div>
@@ -94,14 +94,14 @@ export default function TiendaPage() {
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
                   Accesorios Tech
                 </h2>
-                <p className="text-gray-400 mb-4 max-w-xl">
+                <p className="text-zinc-400 mb-4 max-w-xl">
                   Teclados gaming, webcams 4K, auriculares pro, cargadores y mas. Productos fisicos con envio a Europa. Precios desde €12.99
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">🎧 Audio</span>
-                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">📹 Video</span>
-                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">⌨️ Gaming</span>
-                  <span className="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded-full">🔋 Carga</span>
+                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">🎧 Audio</span>
+                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">📹 Video</span>
+                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">⌨️ Gaming</span>
+                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">🔋 Carga</span>
                 </div>
               </div>
               <div className="flex-shrink-0">
@@ -135,8 +135,8 @@ export default function TiendaPage() {
       )}
 
       {/* CTA Final - Mas conciso */}
-      <section className="px-4 py-12 text-center border-t border-gray-800">
-        <p className="text-gray-400 mb-4">
+      <section className="px-4 py-12 text-center border-t border-zinc-800">
+        <p className="text-zinc-400 mb-4">
           ¿Tienes dudas? Contactanos
         </p>
         <a
