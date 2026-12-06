@@ -248,18 +248,22 @@ function determineBadge(listingCount?: number, createTime?: string): 'nuevo' | '
   return undefined;
 }
 
-// Keywords de productos tech que funcionan en CJ API
+// Keywords de productos tech que funcionan en CJ API (verificados)
 const TECH_KEYWORDS = [
   'earbuds',
-  'webcam',
   'mouse',
-  'smartwatch',
   'microphone',
-  'tripod',
   'powerbank',
-  'usb',
   'led',
-  'gaming',
+  'bluetooth',
+  'speaker',
+  'charger',
+  'cable',
+  'headset',
+  'keyboard',
+  'lamp',
+  'holder',
+  'stand',
 ];
 
 async function searchProductsByKeyword(accessToken: string, keyword: string, limit: number = 5): Promise<CJProduct[]> {
