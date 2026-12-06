@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "VNR IA Solutions - Resuelve Cualquier Problema con IA",
-  description: "Describe tu problema y obtén una solución personalizada creada por un agente IA especializado. Gratis para empezar.",
+  title: "VNR IA Solutions - Domina la Inteligencia Artificial",
+  description: "Aprende a usar ChatGPT y Claude como un profesional. Tutoriales, prompts, tienda de productos digitales y accesorios tech.",
+  keywords: "ChatGPT, Claude, IA, inteligencia artificial, prompts, tutoriales, tienda",
+  openGraph: {
+    title: "VNR IA Solutions",
+    description: "Prompts profesionales, cursos y herramientas de IA",
+    type: "website",
+    locale: "es_ES",
+    url: "https://vnriasolutions.com",
+  },
 };
 
 export default function RootLayout({
@@ -13,8 +23,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className="antialiased">
-        {children}
+      <body className="antialiased bg-zinc-950 text-white">
+        <Navbar />
+        <main className="pt-24">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
