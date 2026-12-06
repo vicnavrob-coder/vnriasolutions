@@ -1,4 +1,14 @@
 {
   "version": 2,
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "rewrites": [
+    {
+      "source": "/tienda",
+      "destination": "/tienda"
+    },
+    {
+      "source": "/tienda/:path*",
+      "destination": "/tienda/:path*"
+    }
+  ]
 }
