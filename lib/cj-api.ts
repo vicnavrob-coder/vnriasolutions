@@ -248,44 +248,26 @@ function determineBadge(listingCount?: number, createTime?: string): 'nuevo' | '
   return undefined;
 }
 
-// Keywords de productos tech (mezcla de búsqueda específica y general)
-const TECH_KEYWORDS = [
-  'earbuds',
-  'microphone',
-  'speaker',
-  'cable',
-  'keyboard',
-  'holder',
-  'led',
+// Categorías tech que nos interesan (filtrar por nombre de categoría de CJ)
+const TECH_CATEGORY_KEYWORDS = [
+  'earphone', 'headphone', 'audio', 'speaker',
+  'computer', 'keyboard', 'mouse',
+  'phone', 'charger', 'cable', 'usb',
+  'camera', 'webcam', 'video',
+  'light', 'led', 'lamp',
+  'gaming', 'electronics',
+  'watch', 'smartwatch',
+  'microphone', 'mic',
+  'storage', 'holder', 'stand',
 ];
 
-async function searchProductsByKeyword(accessToken: string, keyword: string, limit: number = 5): Promise<CJProduct[]> {
-  const params = new URLSearchParams({
-    pageNum: '1',
-    pageSize: limit.toString(),
-    productNameEn: keyword,
-  });
+function isTechProduct(product: CJProduct): boolean {
+  const categoryLower = (product.categoryName || '').toLowerCase();
+  const nameLower = (product.productNameEn || '').toLowerCase();
 
-  const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
-
-  try {
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'CJ-Access-Token': accessToken,
-      },
-    });
-
-    if (!response.ok) return [];
-
-    const data: CJProductListResponse = await response.json();
-
-    if (!data.result || data.code !== 200) return [];
-
-    return data.data.list;
-  } catch {
-    return [];
-  }
+  return TECH_CATEGORY_KEYWORDS.some(keyword =>
+    categoryLower.includes(keyword) || nameLower.includes(keyword)
+  );
 }
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -295,31 +277,40 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  // Buscar productos tech con múltiples keywords (más por keyword para compensar filtros)
-  const productsPerKeyword = Math.max(10, Math.ceil(limit / TECH_KEYWORDS.length) * 2);
-  const allProducts: CJProduct[] = [];
-  const seenPids = new Set<string>();
+  // Buscar más productos para tener suficientes después del filtro
+  const pageSize = Math.min(100, limit * 5);
+  const params = new URLSearchParams({
+    pageNum: '1',
+    pageSize: pageSize.toString(),
+  });
 
-  // Buscar en paralelo para mayor velocidad
-  const searchPromises = TECH_KEYWORDS.map(keyword =>
-    searchProductsByKeyword(accessToken, keyword, productsPerKeyword)
-  );
+  const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
 
-  const results = await Promise.all(searchPromises);
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      'CJ-Access-Token': accessToken,
+    },
+  });
 
-  // Combinar resultados evitando duplicados
-  for (const products of results) {
-    for (const product of products) {
-      const price = parseCJPrice(product.sellPrice);
-      if (!seenPids.has(product.pid) && price > 0) {
-        seenPids.add(product.pid);
-        allProducts.push(product);
-      }
-    }
+  if (!response.ok) {
+    throw new Error(`CJ API error: ${response.status} ${response.statusText}`);
   }
 
+  const data: CJProductListResponse = await response.json();
+
+  if (!data.result || data.code !== 200) {
+    throw new Error(`CJ API error: ${data.message}`);
+  }
+
+  // Filtrar productos tech con precio válido
+  const techProducts = data.data.list.filter(product => {
+    const price = parseCJPrice(product.sellPrice);
+    return price > 0 && isTechProduct(product);
+  });
+
   // Ordenar por listingCount (popularidad) y limitar
-  return allProducts
+  return techProducts
     .sort((a, b) => (b.listingCount || 0) - (a.listingCount || 0))
     .slice(0, limit);
 }
