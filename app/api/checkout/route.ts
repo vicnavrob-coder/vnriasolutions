@@ -2,84 +2,49 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getPhysicalProductBySlug } from '@/lib/cj-products';
 
-// Stripe Checkout API for physical products
-
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(request: NextRequest) {
   try {
-    const { productSlug, quantity = 1 } = await request.json();
+    const body = await request.json();
+    const product = getPhysicalProductBySlug(body.productSlug);
 
-    const product = getPhysicalProductBySlug(productSlug);
     if (!product) {
       return NextResponse.json({ error: 'Producto no encontrado' }, { status: 404 });
     }
 
-    // Create Stripe Checkout Session with shipping
+    // Stripe Checkout - simple y directo
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
       mode: 'payment',
-      line_items: [
-        {
-          price_data: {
-            currency: 'eur',
-            product_data: {
-              name: product.name,
-              description: product.shortDescription,
-              images: product.images.slice(0, 1),
-              metadata: {
-                cj_sku: product.cjSku,
-                cj_pid: product.cjPid || '',
-                product_slug: product.slug,
-              },
-            },
-            unit_amount: Math.round(product.price * 100), // Stripe uses cents
+      line_items: [{
+        price_data: {
+          currency: 'eur',
+          product_data: {
+            name: product.name,
+            images: [product.images[0]],
           },
-          quantity: quantity,
+          unit_amount: Math.round(product.price * 100),
         },
-      ],
-      // Collect shipping address
+        quantity: body.quantity || 1,
+      }],
+      // Desactivar Managed Payments para usar shipping_address_collection
+      managed_payments: { enabled: false },
       shipping_address_collection: {
-        allowed_countries: [
-          'ES', 'FR', 'DE', 'IT', 'PT', 'NL', 'BE', 'AT', 'CH', 'GB',
-          'IE', 'PL', 'CZ', 'SE', 'DK', 'FI', 'NO', 'GR', 'HU', 'RO'
-        ],
+        allowed_countries: ['ES', 'FR', 'DE', 'IT', 'PT', 'GB', 'NL', 'BE'],
       },
-      // Shipping options
-      shipping_options: [
-        {
-          shipping_rate_data: {
-            type: 'fixed_amount',
-            fixed_amount: {
-              amount: 0,
-              currency: 'eur',
-            },
-            display_name: 'Envio estandar',
-            delivery_estimate: {
-              minimum: { unit: 'business_day', value: 7 },
-              maximum: { unit: 'business_day', value: 15 },
-            },
-          },
-        },
-      ],
-      // Store product info for webhook
       metadata: {
         product_slug: product.slug,
-        product_name: product.name,
         cj_sku: product.cjSku,
-        cj_pid: product.cjPid || '',
-        cost_price: product.costPrice.toString(),
       },
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout/cancel`,
-    });
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL}/checkout/success`,
+      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/tienda/accesorios`,
+    } as Parameters<typeof stripe.checkout.sessions.create>[0]);
 
-    return NextResponse.json({ sessionId: session.id, url: session.url });
+    return NextResponse.json({ url: session.url });
   } catch (error) {
     console.error('Checkout error:', error);
-    return NextResponse.json(
-      { error: 'Error al crear la sesion de pago' },
-      { status: 500 }
-    );
+    const message = error instanceof Error ? error.message : 'Error desconocido';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
