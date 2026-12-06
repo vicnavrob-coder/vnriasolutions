@@ -1,14 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import BuyButton from '@/components/BuyButton';
 
-const products = [
-  {
-    name: '50 Prompts ChatGPT Profesionales',
-    description: 'Prompts optimizados para marketing, ventas, productividad y estrategia.',
-    price: 19,
-    originalPrice: 39,
-    discount: 52,
+// Productos principales - checkout dinámico via API
+const mainProducts = {
+  prompts50: {
+    slug: '50-prompts-chatgpt-basicos',
     features: [
       '10 prompts de Marketing y Copywriting',
       '10 prompts de Redes Sociales',
@@ -16,11 +14,8 @@ const products = [
       '10 prompts de Productividad',
       '10 prompts de Análisis y Estrategia',
     ],
-    stripeLink: 'https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02',
-    tag: 'Más vendido',
-    color: 'blue',
   },
-];
+};
 
 const testimonials = [
   {
@@ -138,7 +133,7 @@ export default function HomePage() {
                 Prompts optimizados para marketing, ventas, productividad y estrategia. Usados por profesionales que facturan más de 6 cifras.
               </p>
               <ul className="space-y-3 mb-8">
-                {products[0].features.map((feature, i) => (
+                {mainProducts.prompts50.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-zinc-300">
                     <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -152,14 +147,12 @@ export default function HomePage() {
                 <span className="text-xl text-zinc-500 line-through">39€</span>
                 <span className="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">-52%</span>
               </div>
-              <a
-                href="https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02"
-                target="_blank"
-                rel="noopener noreferrer"
+              <BuyButton
+                productSlug="50-prompts-chatgpt-basicos"
                 className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-lg font-bold transition"
               >
                 Comprar Ahora →
-              </a>
+              </BuyButton>
             </div>
             <div className="flex justify-center">
               <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-6 w-full max-w-sm">
@@ -230,14 +223,12 @@ export default function HomePage() {
                 <span className="text-xl text-zinc-500 line-through">€244</span>
                 <span className="bg-amber-500 text-black text-xs font-bold px-2 py-1 rounded">AHORRAS €97</span>
               </div>
-              <a
-                href="https://buy.stripe.com/9B6cN5g503p0glU1345wI05"
-                target="_blank"
-                rel="noopener noreferrer"
+              <BuyButton
+                productSlug="mega-bundle-todo-incluido"
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white px-10 py-5 rounded-lg font-bold text-lg hover:scale-105 transition-transform"
               >
                 Obtener Mega Bundle Ahora →
-              </a>
+              </BuyButton>
               <p className="text-zinc-500 text-sm mt-3">Garantía 30 días - Sin riesgo</p>
             </div>
             <div className="flex justify-center">
@@ -300,14 +291,12 @@ export default function HomePage() {
                 <span className="text-xl text-zinc-500 line-through">€197</span>
                 <span className="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">-51%</span>
               </div>
-              <a
-                href="https://buy.stripe.com/14A4gz7yu0cO8Ts8vw5wI04"
-                target="_blank"
-                rel="noopener noreferrer"
+              <BuyButton
+                productSlug="mini-curso-chatgpt-7-dias"
                 className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-black px-8 py-4 rounded-lg font-bold transition"
               >
                 Empezar Mini-Curso →
-              </a>
+              </BuyButton>
             </div>
             <div className="flex justify-center">
               <div className="bg-zinc-950 border border-green-500/50 rounded-xl p-8 text-center">
@@ -369,14 +358,12 @@ export default function HomePage() {
                 <span className="text-xl text-zinc-500 line-through">97€</span>
                 <span className="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">-52%</span>
               </div>
-              <a
-                href="https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03"
-                target="_blank"
-                rel="noopener noreferrer"
+              <BuyButton
+                productSlug="150-prompts-premium"
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-8 py-4 rounded-lg font-bold transition hover:opacity-90"
               >
                 Comprar Bundle Premium →
-              </a>
+              </BuyButton>
               <p className="text-zinc-500 text-sm mt-3">3x más contenido por menos de 2.5x el precio</p>
             </div>
             <div className="flex justify-center">
