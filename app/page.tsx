@@ -3,576 +3,235 @@
 import Link from 'next/link';
 import BuyButton from '@/components/BuyButton';
 
-// Productos principales - checkout dinámico via API
-const mainProducts = {
-  prompts50: {
+const categories = [
+  {
+    name: 'Prompts IA',
+    description: 'ChatGPT, Claude, Midjourney',
+    icon: '🤖',
+    href: '/tienda?categoria=prompts',
+    color: 'from-blue-600 to-cyan-500',
+  },
+  {
+    name: 'Cursos',
+    description: 'Aprende desde cero',
+    icon: '🎓',
+    href: '/tienda?categoria=cursos',
+    color: 'from-purple-600 to-pink-500',
+  },
+  {
+    name: 'Accesorios Tech',
+    description: 'Teclados, webcams, audio',
+    icon: '🎧',
+    href: '/tienda/accesorios',
+    color: 'from-emerald-600 to-teal-500',
+  },
+  {
+    name: 'Ebooks y Guías',
+    description: 'Recursos descargables',
+    icon: '📚',
+    href: '/tienda?categoria=ebooks',
+    color: 'from-orange-600 to-amber-500',
+  },
+];
+
+const featuredProducts = [
+  {
+    slug: 'mega-bundle-todo-incluido',
+    name: 'MEGA BUNDLE',
+    subtitle: 'Curso + 150 Prompts + Bonuses',
+    price: 147,
+    originalPrice: 244,
+    badge: 'MÁS VENDIDO',
+    color: 'from-amber-500 to-orange-600',
+  },
+  {
+    slug: 'mini-curso-chatgpt-7-dias',
+    name: 'Mini-Curso 7 Días',
+    subtitle: 'De cero a experto en ChatGPT',
+    price: 97,
+    originalPrice: 197,
+    badge: 'POPULAR',
+    color: 'from-emerald-500 to-teal-600',
+  },
+  {
+    slug: '150-prompts-premium',
+    name: '150 Prompts Premium',
+    subtitle: '10 categorías profesionales',
+    price: 47,
+    originalPrice: 97,
+    badge: '-52%',
+    color: 'from-violet-500 to-purple-600',
+  },
+  {
     slug: '50-prompts-chatgpt-basicos',
-    features: [
-      '10 prompts de Marketing y Copywriting',
-      '10 prompts de Redes Sociales',
-      '10 prompts de Emails y Ventas',
-      '10 prompts de Productividad',
-      '10 prompts de Análisis y Estrategia',
-    ],
+    name: '50 Prompts Básicos',
+    subtitle: 'Pack inicial para empezar',
+    price: 19,
+    originalPrice: 39,
+    badge: 'STARTER',
+    color: 'from-blue-500 to-indigo-600',
   },
-};
-
-const testimonials = [
-  {
-    text: 'Los prompts de marketing me ahorraron 5 horas a la semana. El ROI fue inmediato.',
-    author: 'María C.',
-    role: 'Marketing Manager',
-    initials: 'MC',
-  },
-  {
-    text: 'Como freelancer, estos prompts son oro. Escribo propuestas y emails en minutos.',
-    author: 'Jorge L.',
-    role: 'Consultor',
-    initials: 'JL',
-  },
-  {
-    text: 'Pensé que sabía usar ChatGPT, pero estos prompts están a otro nivel.',
-    author: 'Ana S.',
-    role: 'CEO Startup',
-    initials: 'AS',
-  },
-];
-
-const articles = [
-  {
-    title: 'ChatGPT vs Claude 2026',
-    description: 'Análisis detallado de las dos mejores IAs.',
-    tag: 'Comparativa',
-    emoji: '🤖',
-    link: '/comparadores/chatgpt-vs-claude-2026.html',
-  },
-  {
-    title: 'Claude para Programación',
-    description: 'Aprende a usar Claude para escribir código.',
-    tag: 'Tutorial',
-    emoji: '💻',
-    link: '/tutoriales/claude-programacion-2026.html',
-  },
-  {
-    title: '50 Herramientas IA Gratis',
-    description: 'Las mejores herramientas sin pagar.',
-    tag: 'Guía',
-    emoji: '🚀',
-    link: '/herramientas/mejores-ia-gratis-2026.html',
-  },
-  {
-    title: 'Guía Completa de Claude',
-    description: 'Todo sobre Claude de Anthropic.',
-    tag: 'Tutorial',
-    emoji: '📚',
-    link: '/blog/tutorial-claude-espanol.html',
-  },
-];
-
-const tools = [
-  { name: 'ChatGPT Plus', description: 'El chatbot más versátil.', emoji: '🤖', link: 'https://chat.openai.com' },
-  { name: 'Claude Pro', description: 'El mejor para textos largos.', emoji: '💬', link: 'https://claude.ai' },
-  { name: 'Notion AI', description: 'IA integrada en tu workspace.', emoji: '📝', link: 'https://notion.so' },
-  { name: 'Copy.ai', description: 'Genera copy en segundos.', emoji: '✍️', link: 'https://copy.ai' },
 ];
 
 export default function HomePage() {
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="pt-12 pb-24 px-6 relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center relative">
-          <div className="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-4 py-1.5 rounded-full text-sm text-zinc-400 mb-6">
-            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            BLACK FRIDAY: Mega Bundle Todo Incluido €147
-          </div>
-          <h1 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6 tracking-tight">
+    <div className="min-h-screen">
+      {/* Hero - Limpio y directo */}
+      <section className="relative py-24 px-6 overflow-hidden">
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-violet-950/50 via-zinc-950 to-blue-950/50" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-violet-500/20 to-blue-500/20 rounded-full blur-3xl" />
+
+        <div className="relative max-w-5xl mx-auto text-center">
+          <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight">
             Domina la{' '}
-            <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-blue-400 to-cyan-400">
               Inteligencia Artificial
             </span>
           </h1>
-          <p className="text-lg text-zinc-400 max-w-xl mx-auto mb-10">
-            Aprende a usar ChatGPT y Claude como un profesional. Tutoriales, prompts y herramientas para multiplicar tu productividad.
+          <p className="text-xl md:text-2xl text-zinc-400 mb-10 max-w-2xl mx-auto">
+            Prompts profesionales, cursos y herramientas para multiplicar tu productividad
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
-              href="/mega-bundle.html"
-              className="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform"
+              href="/tienda"
+              className="bg-gradient-to-r from-violet-600 to-blue-600 text-white px-10 py-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform shadow-lg shadow-violet-500/25"
             >
-              Ver Mega Bundle - €147 →
+              Explorar Tienda →
             </Link>
             <Link
-              href="/cursos/mini-curso-chatgpt.html"
-              className="bg-zinc-900 border border-zinc-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-zinc-800 transition"
+              href="/tienda/accesorios"
+              className="bg-zinc-800/80 backdrop-blur text-white px-8 py-4 rounded-xl font-semibold hover:bg-zinc-700 transition border border-zinc-700"
             >
-              Mini-Curso €97
-            </Link>
-            <Link
-              href="#articulos"
-              className="bg-zinc-900 border border-zinc-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-zinc-800 transition"
-            >
-              Ver Tutoriales Gratis
+              Ver Accesorios Tech
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Product: 50 Prompts */}
+      {/* Categorías - Visual y directo */}
       <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-br from-zinc-900 to-zinc-900/50 border border-zinc-800 rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
-            <div className="relative">
-              <span className="inline-block bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded uppercase tracking-wide mb-4">
-                Más vendido
-              </span>
-              <h2 className="text-3xl font-bold mb-4">50 Prompts ChatGPT Profesionales</h2>
-              <p className="text-zinc-400 mb-6">
-                Prompts optimizados para marketing, ventas, productividad y estrategia. Usados por profesionales que facturan más de 6 cifras.
-              </p>
-              <ul className="space-y-3 mb-8">
-                {mainProducts.prompts50.features.map((feature, i) => (
-                  <li key={i} className="flex items-center gap-3 text-zinc-300">
-                    <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-5xl font-extrabold">19€</span>
-                <span className="text-xl text-zinc-500 line-through">39€</span>
-                <span className="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">-52%</span>
-              </div>
-              <BuyButton
-                productSlug="50-prompts-chatgpt-basicos"
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-lg font-bold transition"
+          <h2 className="text-2xl font-bold text-center mb-10 text-zinc-300">
+            ¿Qué estás buscando?
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {categories.map((cat) => (
+              <Link
+                key={cat.name}
+                href={cat.href}
+                className="group relative overflow-hidden rounded-2xl p-6 bg-zinc-900/80 border border-zinc-800 hover:border-zinc-600 transition-all hover:-translate-y-1"
               >
-                Comprar Ahora →
-              </BuyButton>
-            </div>
-            <div className="flex justify-center">
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-6 w-full max-w-sm">
-                <div className="flex gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-zinc-700" />
-                  <div className="w-3 h-3 rounded-full bg-zinc-700" />
-                  <div className="w-3 h-3 rounded-full bg-zinc-700" />
+                <div className={`absolute inset-0 bg-gradient-to-br ${cat.color} opacity-0 group-hover:opacity-10 transition-opacity`} />
+                <div className="relative">
+                  <span className="text-4xl mb-4 block">{cat.icon}</span>
+                  <h3 className="font-bold text-white mb-1">{cat.name}</h3>
+                  <p className="text-sm text-zinc-500">{cat.description}</p>
                 </div>
-                <div className="space-y-3">
-                  <div className="h-3 bg-zinc-800 rounded w-full" />
-                  <div className="h-3 bg-zinc-800 rounded w-4/5" />
-                  <div className="h-3 bg-zinc-800 rounded w-3/5" />
-                  <div className="h-3 bg-zinc-800 rounded w-5/6" />
-                  <div className="h-3 bg-zinc-800 rounded w-2/3" />
-                </div>
-              </div>
-            </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Mega Bundle */}
-      <section className="py-16 px-6 bg-gradient-to-b from-amber-950/30 to-zinc-950 border-y-2 border-amber-500/30">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-br from-amber-950/50 to-zinc-900 border-2 border-amber-500 rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wide mb-4 animate-pulse">
-                BLACK FRIDAY -40%
-              </span>
-              <h2 className="text-3xl font-bold mb-4">MEGA BUNDLE: Todo Incluido</h2>
-              <p className="text-zinc-400 mb-6">
-                El pack definitivo para dominar ChatGPT. Mini-curso + 150 prompts + bonuses exclusivos. Todo por menos del precio del curso solo.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Mini-Curso 7 Días (valor €97)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  150 Prompts Premium (valor €47)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Checklist IA Negocios (valor €50)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  + 50 Prompts Exclusivos + Templates Notion
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Acceso VIP + Soporte Prioritario
-                </li>
-              </ul>
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-5xl font-extrabold text-amber-500">€147</span>
-                <span className="text-xl text-zinc-500 line-through">€244</span>
-                <span className="bg-amber-500 text-black text-xs font-bold px-2 py-1 rounded">AHORRAS €97</span>
-              </div>
-              <BuyButton
-                productSlug="mega-bundle-todo-incluido"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white px-10 py-5 rounded-lg font-bold text-lg hover:scale-105 transition-transform"
-              >
-                Obtener Mega Bundle Ahora →
-              </BuyButton>
-              <p className="text-zinc-500 text-sm mt-3">Garantía 30 días - Sin riesgo</p>
-            </div>
-            <div className="flex justify-center">
-              <div className="bg-zinc-950 border border-amber-500/50 rounded-xl p-8 text-center">
-                <div className="text-6xl mb-4">🎁</div>
-                <div className="text-3xl font-extrabold text-amber-500 mb-2">TODO</div>
-                <div className="text-zinc-400 mb-6">incluido por €147</div>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  <span className="bg-amber-500 text-black px-3 py-1 rounded text-xs font-bold">Curso</span>
-                  <span className="bg-amber-500 text-black px-3 py-1 rounded text-xs font-bold">150 Prompts</span>
-                  <span className="bg-amber-500 text-black px-3 py-1 rounded text-xs font-bold">Bonuses</span>
-                  <span className="bg-amber-500 text-black px-3 py-1 rounded text-xs font-bold">VIP</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mini-Curso */}
+      {/* Productos Destacados */}
       <section className="py-16 px-6 bg-zinc-900/50">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-br from-green-950/50 to-zinc-900 border-2 border-green-500 rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="inline-block bg-green-500 text-black text-xs font-bold px-3 py-1 rounded uppercase tracking-wide mb-4">
-                Formación completa
-              </span>
-              <h2 className="text-3xl font-bold mb-4">Mini-Curso: Domina ChatGPT en 7 Días</h2>
-              <p className="text-zinc-400 mb-6">
-                De cero a experto en una semana. 7 lecciones en video, ejercicios prácticos y certificado de finalización.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  7 lecciones en video (4+ horas)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Ejercicios prácticos diarios
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Proyecto final real
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Certificado de finalización
-                </li>
-              </ul>
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-5xl font-extrabold text-green-500">€97</span>
-                <span className="text-xl text-zinc-500 line-through">€197</span>
-                <span className="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">-51%</span>
-              </div>
-              <BuyButton
-                productSlug="mini-curso-chatgpt-7-dias"
-                className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-black px-8 py-4 rounded-lg font-bold transition"
-              >
-                Empezar Mini-Curso →
-              </BuyButton>
-            </div>
-            <div className="flex justify-center">
-              <div className="bg-zinc-950 border border-green-500/50 rounded-xl p-8 text-center">
-                <div className="text-6xl mb-4">🎓</div>
-                <div className="text-3xl font-extrabold text-green-500 mb-2">7 Días</div>
-                <div className="text-zinc-400">De cero a experto</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Bundle Premium */}
-      <section className="py-16 px-6 bg-gradient-to-b from-indigo-950/30 to-zinc-950 border-y border-indigo-500/30">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-br from-indigo-950/50 to-zinc-900 border-2 border-indigo-500 rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wide mb-4">
-                Oferta especial
-              </span>
-              <h2 className="text-3xl font-bold mb-4">Bundle Premium: 150 Prompts</h2>
-              <p className="text-zinc-400 mb-6">
-                La colección completa. 10 categorías, 150 prompts profesionales para dominar cualquier tarea con IA.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Productividad y Organización (15 prompts)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Escritura y Contenido (15 prompts)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Negocios y Estrategia (15 prompts)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Programación y Desarrollo (15 prompts)
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  + 6 categorías más (Marketing, Aprendizaje, Creatividad...)
-                </li>
-              </ul>
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-5xl font-extrabold">47€</span>
-                <span className="text-xl text-zinc-500 line-through">97€</span>
-                <span className="bg-green-500 text-black text-xs font-bold px-2 py-1 rounded">-52%</span>
-              </div>
-              <BuyButton
-                productSlug="150-prompts-premium"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-8 py-4 rounded-lg font-bold transition hover:opacity-90"
-              >
-                Comprar Bundle Premium →
-              </BuyButton>
-              <p className="text-zinc-500 text-sm mt-3">3x más contenido por menos de 2.5x el precio</p>
-            </div>
-            <div className="flex justify-center">
-              <div className="bg-zinc-950 border border-indigo-500/50 rounded-xl p-8 text-center">
-                <div className="text-6xl mb-4">📚</div>
-                <div className="text-4xl font-extrabold text-indigo-500 mb-2">150</div>
-                <div className="text-zinc-400 mb-6">Prompts Profesionales</div>
-                <div className="flex flex-wrap gap-2 justify-center">
-                  <span className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded text-xs">Productividad</span>
-                  <span className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded text-xs">Negocios</span>
-                  <span className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded text-xs">Código</span>
-                  <span className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded text-xs">Marketing</span>
-                  <span className="bg-zinc-800 text-zinc-300 px-3 py-1 rounded text-xs">+6 más</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Articles */}
-      <section id="articulos" className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Tutoriales y Guías</h2>
-            <p className="text-zinc-400">Contenido práctico para dominar las mejores herramientas de IA</p>
+            <h2 className="text-3xl font-bold text-white mb-3">Productos Destacados</h2>
+            <p className="text-zinc-400">Los más vendidos de nuestra tienda</p>
           </div>
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {articles.map((article, i) => (
-              <Link
-                key={i}
-                href={article.link}
-                className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden hover:border-blue-500 hover:-translate-y-1 transition-all group"
+            {featuredProducts.map((product) => (
+              <div
+                key={product.slug}
+                className="group bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-600 transition-all hover:-translate-y-1"
               >
-                <div className="h-40 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-5xl">
-                  {article.emoji}
-                </div>
-                <div className="p-6">
-                  <span className="inline-block bg-zinc-800 text-blue-400 text-xs font-semibold px-2 py-1 rounded uppercase mb-3">
-                    {article.tag}
+                {/* Header con gradiente */}
+                <div className={`h-32 bg-gradient-to-br ${product.color} flex items-center justify-center relative`}>
+                  <span className="absolute top-3 right-3 bg-black/30 backdrop-blur text-white text-xs font-bold px-2 py-1 rounded">
+                    {product.badge}
                   </span>
-                  <h3 className="font-semibold mb-2 group-hover:text-blue-400 transition">{article.title}</h3>
-                  <p className="text-zinc-400 text-sm mb-4">{article.description}</p>
-                  <span className="text-blue-400 text-sm font-semibold">Leer artículo →</span>
+                  <span className="text-5xl opacity-80">
+                    {product.slug.includes('curso') ? '🎓' : product.slug.includes('bundle') ? '🎁' : '📄'}
+                  </span>
                 </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Testimonials */}
-      <section className="py-20 px-6 bg-zinc-900/50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Lo que dicen los profesionales</h2>
-            <p className="text-zinc-400">Resultados reales de personas que usan nuestros prompts</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
-                <div className="text-amber-400 mb-4 tracking-wider">★★★★★</div>
-                <blockquote className="text-zinc-300 mb-6 leading-relaxed">"{t.text}"</blockquote>
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center font-semibold text-sm">
-                    {t.initials}
+                {/* Contenido */}
+                <div className="p-5">
+                  <h3 className="font-bold text-white mb-1">{product.name}</h3>
+                  <p className="text-sm text-zinc-500 mb-4">{product.subtitle}</p>
+
+                  <div className="flex items-baseline gap-2 mb-4">
+                    <span className="text-2xl font-bold text-white">€{product.price}</span>
+                    <span className="text-sm text-zinc-500 line-through">€{product.originalPrice}</span>
                   </div>
-                  <div>
-                    <div className="font-semibold">{t.author}</div>
-                    <div className="text-zinc-500 text-sm">{t.role}</div>
-                  </div>
+
+                  <BuyButton
+                    productSlug={product.slug}
+                    className={`w-full py-3 rounded-lg font-semibold text-white bg-gradient-to-r ${product.color} hover:opacity-90 transition`}
+                  >
+                    Comprar
+                  </BuyButton>
                 </div>
               </div>
             ))}
           </div>
+
+          <div className="text-center mt-10">
+            <Link
+              href="/tienda"
+              className="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300 font-semibold transition"
+            >
+              Ver todos los productos →
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Tools */}
-      <section className="py-20 px-6">
+      {/* Accesorios Tech - Banner */}
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Herramientas Recomendadas</h2>
-            <p className="text-zinc-400">Las IAs que usamos y recomendamos</p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6">
-            {tools.map((tool, i) => (
-              <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition">
-                <div className="text-4xl mb-4">{tool.emoji}</div>
-                <h3 className="font-semibold mb-2">{tool.name}</h3>
-                <p className="text-zinc-400 text-sm mb-4">{tool.description}</p>
-                <a href={tool.link} target="_blank" rel="noopener noreferrer" className="text-blue-400 text-sm font-medium hover:underline">
-                  Probar gratis →
-                </a>
+          <Link
+            href="/tienda/accesorios"
+            className="block relative overflow-hidden rounded-3xl bg-gradient-to-r from-cyan-900/30 to-emerald-900/30 border border-cyan-500/30 hover:border-cyan-400/50 transition-all group"
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-emerald-500/5 group-hover:opacity-100 opacity-0 transition" />
+            <div className="relative p-10 md:p-14 flex flex-col md:flex-row items-center gap-8">
+              <div className="text-7xl">🎧</div>
+              <div className="flex-1 text-center md:text-left">
+                <span className="inline-block bg-cyan-500/20 text-cyan-400 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                  PRODUCTOS FÍSICOS
+                </span>
+                <h2 className="text-3xl font-bold text-white mb-2">Accesorios Tech</h2>
+                <p className="text-zinc-400 max-w-lg">
+                  Teclados gaming, webcams 4K, auriculares, cargadores y más. Envío a toda Europa.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Comparadores */}
-      <section className="py-20 px-6 bg-zinc-900/50 border-t border-zinc-800">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Comparadores Útiles</h2>
-            <p className="text-zinc-400">Encuentra las mejores herramientas para tu negocio</p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6">
-            <Link href="/comparadores/mejor-hosting-2026.html" className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition group">
-              <div className="text-4xl mb-4">🌐</div>
-              <h3 className="font-semibold mb-2 group-hover:text-blue-400 transition">Mejor Hosting 2026</h3>
-              <p className="text-zinc-400 text-sm mb-4">Comparativa de los 8 mejores hostings. Desde 2.99€/mes.</p>
-              <span className="text-blue-400 text-sm font-medium">Ver comparativa →</span>
-            </Link>
-            <Link href="/comparadores/mejor-vpn-2026.html" className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition group">
-              <div className="text-4xl mb-4">🔒</div>
-              <h3 className="font-semibold mb-2 group-hover:text-blue-400 transition">Mejor VPN 2026</h3>
-              <p className="text-zinc-400 text-sm mb-4">Protege tu privacidad. Las 5 mejores VPNs analizadas.</p>
-              <span className="text-blue-400 text-sm font-medium">Ver comparativa →</span>
-            </Link>
-            <Link href="/herramientas-ia.html" className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition group">
-              <div className="text-4xl mb-4">🤖</div>
-              <h3 className="font-semibold mb-2 group-hover:text-blue-400 transition">Herramientas IA</h3>
-              <p className="text-zinc-400 text-sm mb-4">Las mejores IAs para escritura, imágenes y productividad.</p>
-              <span className="text-blue-400 text-sm font-medium">Ver herramientas →</span>
-            </Link>
-            <Link href="/servicios.html" className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition group">
-              <div className="text-4xl mb-4">💼</div>
-              <h3 className="font-semibold mb-2 group-hover:text-blue-400 transition">Consultoría IA</h3>
-              <p className="text-zinc-400 text-sm mb-4">Implementamos IA en tu empresa. Chatbots, automatización.</p>
-              <span className="text-blue-400 text-sm font-medium">Ver servicios →</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Services B2B */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-br from-purple-950/50 to-zinc-900 border-2 border-purple-500 rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <span className="inline-block bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wide mb-4">
-                Para empresas
-              </span>
-              <h2 className="text-3xl font-bold mb-4">Implementa IA en tu Negocio</h2>
-              <p className="text-zinc-400 mb-6">
-                Chatbots, automatización, análisis de datos. Soluciones personalizadas para maximizar tu productividad.
-              </p>
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Chatbot IA personalizado desde €497
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Automatización de procesos desde €297
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Formación para equipos desde €150/h
-                </li>
-                <li className="flex items-center gap-3 text-zinc-300">
-                  <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  Consulta gratuita de 15 minutos
-                </li>
-              </ul>
-              <Link
-                href="/servicios.html"
-                className="inline-flex items-center gap-2 bg-purple-500 hover:bg-purple-400 text-white px-8 py-4 rounded-lg font-bold transition"
-              >
-                Solicitar Consulta Gratis →
-              </Link>
-            </div>
-            <div className="flex justify-center">
-              <div className="bg-zinc-950 border border-purple-500/50 rounded-xl p-8 text-center">
-                <div className="text-6xl mb-4">🚀</div>
-                <div className="text-2xl font-extrabold mb-2">+200%</div>
-                <div className="text-zinc-400">Productividad promedio</div>
+              <div className="bg-cyan-500 text-black font-bold px-6 py-3 rounded-xl group-hover:scale-105 transition-transform">
+                Ver 20+ productos →
               </div>
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="py-20 px-6 bg-zinc-900 border-y border-zinc-800">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Recibe recursos gratis cada semana</h2>
-          <p className="text-zinc-400 mb-8">Tutoriales, prompts y herramientas directamente en tu email</p>
-          <form action="https://formspree.io/f/xwpevpvr" method="POST" className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              name="email"
-              placeholder="tu@email.com"
-              required
-              className="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500"
-            />
-            <button type="submit" className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-bold transition">
-              Suscribirme
-            </button>
-          </form>
+      {/* CTA Final */}
+      <section className="py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            ¿Listo para dominar la IA?
+          </h2>
+          <p className="text-zinc-400 mb-8 text-lg">
+            Explora nuestra tienda y encuentra las herramientas que necesitas
+          </p>
+          <Link
+            href="/tienda"
+            className="inline-block bg-gradient-to-r from-violet-600 to-blue-600 text-white px-12 py-5 rounded-xl font-bold text-lg hover:scale-105 transition-transform shadow-lg shadow-violet-500/25"
+          >
+            Ir a la Tienda →
+          </Link>
         </div>
       </section>
     </div>
