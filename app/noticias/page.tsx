@@ -1,6 +1,16 @@
 import Link from 'next/link';
+import { Metadata } from 'next';
 
-// Noticias trending de IA (actualizar diariamente)
+export const metadata: Metadata = {
+  title: 'Noticias de IA | VNR IA Solutions',
+  description: 'Las últimas noticias y tendencias en inteligencia artificial. Mantente al día con ChatGPT, Claude, Midjourney y más.',
+  openGraph: {
+    title: 'Noticias de IA | VNR IA Solutions',
+    description: 'Las últimas noticias en inteligencia artificial',
+    type: 'website',
+  },
+};
+
 const trendingNews = [
   {
     id: 1,
@@ -76,179 +86,156 @@ const articles = [
   },
 ];
 
+const categoryColors: Record<string, string> = {
+  OpenAI: 'bg-emerald-50 text-emerald-700',
+  Anthropic: 'bg-blue-50 text-blue-700',
+  'Imágenes IA': 'bg-purple-50 text-purple-700',
+  Google: 'bg-red-50 text-red-700',
+  'Video IA': 'bg-orange-50 text-orange-700',
+  Regulación: 'bg-slate-100 text-slate-700',
+  Comparativas: 'bg-blue-50 text-blue-700',
+  Tutoriales: 'bg-emerald-50 text-emerald-700',
+  Recursos: 'bg-purple-50 text-purple-700',
+};
+
 export default function NoticiasPage() {
   return (
-    <div className="min-h-screen bg-zinc-950">
-      {/* Hero - Noticia Principal */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-gray-950 to-blue-900/30"></div>
-        <div className="relative max-w-7xl mx-auto px-4 py-16">
-          <div className="grid lg:grid-cols-5 gap-8">
+    <div className="min-h-screen bg-white">
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-slate-50 to-white py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-5 gap-8 items-center">
             {/* Main Story */}
-            <div className="lg:col-span-3">
-              <span className="inline-block bg-red-500 text-white text-xs font-bold px-3 py-1 rounded mb-4 animate-pulse">
-                🔥 ÚLTIMA HORA
+            <div className="lg:col-span-3 text-center lg:text-left">
+              <span className="inline-block text-xs font-semibold text-red-600 bg-red-50 px-3 py-1 rounded mb-4">
+                Actualidad IA
               </span>
-              <h1 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
-                La IA revoluciona 2026: Todo lo que necesitas saber hoy
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 leading-tight">
+                La IA revoluciona 2026
               </h1>
-              <p className="text-xl text-zinc-400 mb-6">
+              <p className="text-lg text-slate-600 mb-6">
                 Las últimas novedades en inteligencia artificial, herramientas gratis y tutoriales para aprovechar la tecnología que está cambiando el mundo.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
                 <Link
                   href="/blog"
-                  className="bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-xl font-bold transition"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition"
                 >
                   Ver Artículos
                 </Link>
-                <a
-                  href="https://kick.com/hablosinsaber"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-green-500 hover:bg-green-400 text-black px-6 py-3 rounded-xl font-bold transition flex items-center gap-2"
+                <Link
+                  href="/tienda"
+                  className="bg-white border border-slate-300 text-slate-700 px-6 py-3 rounded-lg font-medium hover:bg-slate-50 transition"
                 >
-                  🎮 Ver en KICK
-                </a>
+                  Ver Productos
+                </Link>
               </div>
             </div>
 
-            {/* Kick Promo Card */}
+            {/* Stats Card */}
             <div className="lg:col-span-2">
-              <a
-                href="https://kick.com/hablosinsaber"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 hover:scale-[1.02] transition-transform"
-              >
-                <div className="text-black">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="text-3xl">🎮</span>
-                    <span className="font-black text-xl">hablosinsaber</span>
+              <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                <h3 className="font-semibold text-slate-900 mb-4">Tendencias IA 2026</h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-slate-600">ChatGPT</span>
+                    <span className="text-sm font-medium text-emerald-600">+45% uso</span>
                   </div>
-                  <p className="font-bold text-lg mb-4">
-                    Streams de tecnología, gaming y más. ¡Únete a la comunidad!
-                  </p>
-                  <div className="flex items-center gap-2 bg-black/20 rounded-lg px-4 py-2 w-fit">
-                    <span className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
-                    <span className="font-bold">SÍGUENOS EN KICK</span>
+                  <div className="w-full bg-slate-100 rounded-full h-2">
+                    <div className="bg-emerald-500 h-2 rounded-full" style={{ width: '85%' }}></div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-slate-600">Claude</span>
+                    <span className="text-sm font-medium text-blue-600">+236% crecimiento</span>
+                  </div>
+                  <div className="w-full bg-slate-100 rounded-full h-2">
+                    <div className="bg-blue-500 h-2 rounded-full" style={{ width: '65%' }}></div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-slate-600">Gemini</span>
+                    <span className="text-sm font-medium text-orange-600">+120% adopción</span>
+                  </div>
+                  <div className="w-full bg-slate-100 rounded-full h-2">
+                    <div className="bg-orange-500 h-2 rounded-full" style={{ width: '50%' }}></div>
                   </div>
                 </div>
-              </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Trending News */}
-      <section id="trending" className="py-12 px-4">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-black text-white flex items-center gap-2">
-              <span>📈</span> Trending en IA
+            <h2 className="text-2xl font-bold text-slate-900">
+              Trending en IA
             </h2>
-            <span className="text-zinc-500 text-sm">Actualizado cada hora</span>
+            <span className="text-sm text-slate-500">Actualizado cada hora</span>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {trendingNews.map((news) => (
               <Link
                 key={news.id}
                 href={news.link}
-                className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl p-5 transition group"
+                className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-lg hover:border-slate-300 transition-all group"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <span className="text-xs font-bold text-purple-400 bg-purple-500/20 px-2 py-1 rounded">
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded ${categoryColors[news.category] || 'bg-slate-100 text-slate-600'}`}>
                     {news.category}
                   </span>
                   {news.hot && (
-                    <span className="text-xs font-bold text-red-400 bg-red-500/20 px-2 py-1 rounded animate-pulse">
-                      🔥 HOT
+                    <span className="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded">
+                      HOT
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-bold text-white group-hover:text-purple-400 transition mb-3 line-clamp-2">
+                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition mb-3 line-clamp-2">
                   {news.title}
                 </h3>
-                <span className="text-sm text-zinc-500">{news.time}</span>
+                <span className="text-sm text-slate-500">{news.time}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* HispanosEnSuiza Banner */}
-      <section className="py-8 px-4">
-        <div className="max-w-7xl mx-auto">
-          <a
-            href="https://hispanosensuiza.ch"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block bg-gradient-to-r from-red-600 via-yellow-500 to-red-600 rounded-2xl p-1 hover:scale-[1.01] transition-transform"
-          >
-            <div className="bg-zinc-950 rounded-xl p-6 md:p-8">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="text-center md:text-left">
-                  <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-                    <span className="text-4xl">🇪🇸🇨🇭</span>
-                    <h3 className="text-2xl md:text-3xl font-black text-white">
-                      Hispanos en Suiza
-                    </h3>
-                  </div>
-                  <p className="text-zinc-400 text-lg max-w-xl">
-                    La comunidad más grande de hispanohablantes en Suiza. Guías, recursos y una comunidad que te ayuda.
-                  </p>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <span className="bg-white text-gray-900 px-6 py-3 rounded-xl font-bold text-center hover:bg-gray-100 transition">
-                    Visitar Web →
-                  </span>
-                  <a
-                    href="https://instagram.com/hispanosensuiza"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-gradient-to-r from-purple-600 to-pink-500 text-white px-6 py-3 rounded-xl font-bold text-center hover:opacity-90 transition"
-                  >
-                    @hispanosensuiza
-                  </a>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
-
       {/* Blog Articles */}
-      <section className="py-12 px-4">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-black text-white flex items-center gap-2">
-              <span>📚</span> Guías y Tutoriales
+            <h2 className="text-2xl font-bold text-slate-900">
+              Guías y Tutoriales
             </h2>
-            <Link href="/blog" className="text-purple-400 hover:text-purple-300 font-bold transition">
+            <Link href="/blog" className="text-blue-600 hover:text-blue-700 font-medium transition">
               Ver todos →
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {articles.map((article) => (
               <Link
                 key={article.slug}
                 href={`/blog/${article.slug}`}
-                className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-2xl p-6 transition group"
+                className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg hover:border-slate-300 transition-all group"
               >
                 <div className="flex justify-between items-start mb-4">
-                  <span className="text-xs font-bold text-blue-400 bg-blue-500/20 px-3 py-1 rounded-full">
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded ${categoryColors[article.category] || 'bg-slate-100 text-slate-600'}`}>
                     {article.category}
                   </span>
-                  <span className="text-xs text-zinc-500">{article.readTime}</span>
+                  <span className="text-xs text-slate-500">{article.readTime}</span>
                 </div>
-                <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition mb-3">
+                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition mb-2">
                   {article.title}
                 </h3>
-                <p className="text-zinc-400 mb-4">{article.excerpt}</p>
-                <span className="text-purple-400 font-bold group-hover:translate-x-2 inline-block transition-transform">
-                  Leer artículo →
+                <p className="text-slate-600 mb-4">{article.excerpt}</p>
+                <span className="text-blue-600 font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all text-sm">
+                  Leer artículo
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
                 </span>
               </Link>
             ))}
@@ -256,48 +243,39 @@ export default function NoticiasPage() {
         </div>
       </section>
 
-      {/* Social Links Section */}
-      <section className="py-12 px-4 bg-zinc-900/50">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-2xl font-black text-white mb-8">Síguenos en redes</h2>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://kick.com/hablosinsaber"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-500 hover:bg-green-400 text-black px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-3"
-            >
-              <span className="text-2xl">🎮</span>
-              <div className="text-left">
-                <div className="text-xs opacity-80">KICK</div>
-                <div>hablosinsaber</div>
-              </div>
-            </a>
-            <a
-              href="https://hispanosensuiza.ch"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-to-r from-red-500 to-yellow-500 hover:opacity-90 text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-3"
-            >
-              <span className="text-2xl">🇪🇸🇨🇭</span>
-              <div className="text-left">
-                <div className="text-xs opacity-80">Web</div>
-                <div>HispanosEnSuiza</div>
-              </div>
-            </a>
-            <a
-              href="https://instagram.com/hispanosensuiza"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-90 text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-3"
-            >
-              <span className="text-2xl">📸</span>
-              <div className="text-left">
-                <div className="text-xs opacity-80">Instagram</div>
-                <div>@hispanosensuiza</div>
-              </div>
-            </a>
-          </div>
+      {/* CTA Section */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-900">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-4">
+            ¿Quieres dominar la IA?
+          </h2>
+          <p className="text-slate-300 mb-6">
+            Explora nuestros productos digitales: prompts profesionales, cursos y herramientas.
+          </p>
+          <Link
+            href="/tienda"
+            className="inline-flex items-center gap-2 bg-white text-slate-900 font-medium px-6 py-3 rounded-lg hover:bg-slate-100 transition-colors"
+          >
+            Ver Tienda
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </Link>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="py-12 px-4 sm:px-6 border-t border-slate-200">
+        <div className="max-w-2xl mx-auto text-center">
+          <p className="text-slate-600 mb-4">
+            ¿Tienes una noticia o quieres colaborar?
+          </p>
+          <a
+            href="mailto:VNR.IAsolutions@gmail.com"
+            className="text-blue-600 hover:text-blue-700 font-medium"
+          >
+            VNR.IAsolutions@gmail.com
+          </a>
         </div>
       </section>
     </div>

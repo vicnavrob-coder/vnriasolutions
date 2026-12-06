@@ -15,10 +15,10 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
   const [imageError, setImageError] = useState(false);
 
   const badgeColors: Record<string, string> = {
-    nuevo: 'bg-blue-500',
-    popular: 'bg-purple-500',
-    oferta: 'bg-red-500',
-    bestseller: 'bg-amber-500',
+    nuevo: 'bg-blue-600',
+    popular: 'bg-purple-600',
+    oferta: 'bg-red-600',
+    bestseller: 'bg-amber-600',
   };
 
   const badgeLabels: Record<string, string> = {
@@ -37,9 +37,9 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
   return (
     <div
       className={`
-        bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden
-        hover:border-purple-500/50 transition-all duration-300 group
-        ${variant === 'featured' ? 'ring-2 ring-purple-500' : ''}
+        bg-white border border-slate-200 rounded-xl overflow-hidden
+        hover:shadow-lg hover:border-slate-300 transition-all duration-300 group
+        ${variant === 'featured' ? 'ring-2 ring-blue-500' : ''}
       `}
     >
       {/* Badge */}
@@ -50,7 +50,7 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
       )}
 
       {/* Image */}
-      <div className="relative aspect-square bg-gray-800 overflow-hidden">
+      <div className="relative aspect-square bg-slate-100 overflow-hidden">
         {!imageError && product.images.length > 0 ? (
           <img
             src={product.images[imageIndex]}
@@ -59,7 +59,7 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
             onError={() => setImageError(true)}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-600">
+          <div className="w-full h-full flex items-center justify-center text-slate-400">
             <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
@@ -77,7 +77,7 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
                   setImageIndex(i);
                 }}
                 className={`w-2 h-2 rounded-full transition ${
-                  i === imageIndex ? 'bg-white' : 'bg-white/40'
+                  i === imageIndex ? 'bg-slate-900' : 'bg-slate-400'
                 }`}
               />
             ))}
@@ -86,7 +86,7 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
 
         {/* Discount badge */}
         {discount > 0 && (
-          <div className="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+          <div className="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
             -{discount}%
           </div>
         )}
@@ -96,32 +96,32 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
         {/* Category */}
         <div className="flex items-center gap-2 mb-2">
           <span className="text-sm">{categoryInfo?.icon}</span>
-          <span className="text-xs text-gray-500">{categoryInfo?.name}</span>
+          <span className="text-xs text-slate-500">{categoryInfo?.name}</span>
           {product.rating && (
             <div className="ml-auto flex items-center gap-1 text-xs">
-              <span className="text-amber-400">&#9733;</span>
-              <span className="text-white">{product.rating}</span>
-              <span className="text-gray-500">({product.reviewCount})</span>
+              <span className="text-amber-500">&#9733;</span>
+              <span className="text-slate-900">{product.rating}</span>
+              <span className="text-slate-500">({product.reviewCount})</span>
             </div>
           )}
         </div>
 
         {/* Title */}
         <Link href={`/tienda/accesorios/${product.slug}`}>
-          <h3 className="text-lg font-bold text-white group-hover:text-purple-400 transition mb-2 line-clamp-2">
+          <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition mb-2 line-clamp-2">
             {product.name}
           </h3>
         </Link>
 
         {/* Description */}
-        <p className="text-gray-400 text-sm mb-3 line-clamp-2">
+        <p className="text-slate-600 text-sm mb-3 line-clamp-2">
           {product.shortDescription}
         </p>
 
         {/* Features preview */}
         <ul className="space-y-1 mb-4">
           {product.features.slice(0, 2).map((feature, i) => (
-            <li key={i} className="flex items-center gap-2 text-xs text-gray-400">
+            <li key={i} className="flex items-center gap-2 text-xs text-slate-600">
               <svg className="w-3 h-3 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path
                   fillRule="evenodd"
@@ -135,22 +135,22 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
         </ul>
 
         {/* Price and CTA */}
-        <div className="flex items-center justify-between pt-3 border-t border-gray-800">
+        <div className="flex items-center justify-between pt-3 border-t border-slate-200">
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-black text-white">{product.price.toFixed(2)}€</span>
+              <span className="text-xl font-bold text-slate-900">{product.price.toFixed(2)}€</span>
               {product.originalPrice && (
-                <span className="text-sm text-gray-500 line-through">
+                <span className="text-sm text-slate-400 line-through">
                   {product.originalPrice.toFixed(2)}€
                 </span>
               )}
             </div>
-            <span className="text-xs text-gray-500">{product.shippingDays}</span>
+            <span className="text-xs text-slate-500">{product.shippingDays}</span>
           </div>
 
           <Link
             href={`/tienda/accesorios/${product.slug}`}
-            className="inline-flex items-center gap-1 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-4 py-2 rounded-lg font-bold text-sm transition"
+            className="inline-flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg font-medium text-sm transition"
           >
             Ver
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

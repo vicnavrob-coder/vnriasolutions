@@ -1,114 +1,157 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { getProductBySlug } from '@/lib/products';
+import { products } from '@/lib/products';
 import { sectors } from '@/lib/sectors';
 import { categories } from '@/lib/categories';
-import ProductCard from '@/components/tienda/ProductCard';
-import SectorCard from '@/components/tienda/SectorCard';
+import BuyButton from '@/components/BuyButton';
 
 export const metadata: Metadata = {
-  title: 'Tienda de Productos Digitales de IA',
-  description: 'Explora nuestra coleccion de prompts, cursos, ebooks y herramientas de IA para profesores, negocios, creativos, estudiantes y mas.',
+  title: 'Tienda - Productos de IA | VNR IA Solutions',
+  description: 'Explora nuestra colección de prompts, cursos, ebooks y herramientas de IA para profesionales y empresas.',
   openGraph: {
     title: 'Tienda | VNR IA Solutions',
-    description: 'Productos digitales de IA para todos los sectores',
+    description: 'Productos digitales de IA para profesionales',
     type: 'website',
   },
 };
 
 export default function TiendaPage() {
-  // Solo 1 producto destacado principal
-  const topProduct = getProductBySlug('mega-bundle-todo-incluido');
-
   return (
-    <div>
-      {/* Hero simplificado */}
-      <section className="py-12 px-4 text-center">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Productos de{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-violet-400">
-              Inteligencia Artificial
-            </span>
+    <div className="min-h-screen bg-white">
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-slate-50 to-white py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Tienda de productos de IA
           </h1>
-          <p className="text-xl text-zinc-400 mb-8">
-            Prompts, cursos y herramientas para dominar la IA
+          <p className="text-lg text-slate-600">
+            Prompts, cursos y herramientas para profesionales
           </p>
         </div>
       </section>
 
-      {/* Que tipo de producto buscas - ENTRADA CLARA */}
-      <section className="px-4 pb-12">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-lg font-medium text-zinc-400 text-center mb-6">
-            ¿Que tipo de producto buscas?
+      {/* Categories */}
+      <section className="py-10 px-4 sm:px-6 border-b border-slate-200">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-sm font-medium text-slate-500 text-center mb-6">
+            Filtrar por categoría
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             {Object.values(categories).map((cat) => (
               <Link
                 key={cat.id}
                 href={`/tienda?categoria=${cat.id}`}
-                className="flex flex-col items-center gap-2 p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-purple-500 hover:bg-zinc-800 transition text-center group"
+                className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition text-sm font-medium text-slate-700"
               >
-                <span className="text-3xl">{cat.icon}</span>
-                <span className="text-sm font-medium text-zinc-300 group-hover:text-white">{cat.name}</span>
+                <span>{cat.icon}</span>
+                <span>{cat.name}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Sectores - NAVEGACION PRINCIPAL */}
-      <section className="px-4 py-12 bg-zinc-900/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-white mb-2">
-              Elige tu sector
-            </h2>
-            <p className="text-zinc-400">
-              Productos especializados para cada area
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {Object.values(sectors).map((sector) => (
-              <SectorCard key={sector.id} sector={sector} />
+      {/* All Products */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl font-bold text-slate-900 mb-8 text-center">
+            Todos los productos
+          </h2>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((product) => (
+              <div
+                key={product.slug}
+                className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg hover:border-slate-300 transition-all"
+              >
+                <div className="mb-4">
+                  {product.category && (
+                    <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded">
+                      {product.category}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                  {product.name}
+                </h3>
+                <p className="text-sm text-slate-600 mb-4 line-clamp-2">
+                  {product.shortDescription || product.description}
+                </p>
+
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-2xl font-bold text-slate-900">€{product.price}</span>
+                  {product.originalPrice && (
+                    <span className="text-sm text-slate-400 line-through">€{product.originalPrice}</span>
+                  )}
+                </div>
+
+                <BuyButton
+                  productSlug={product.slug}
+                  className="w-full py-3 rounded-lg font-medium text-sm bg-slate-900 text-white hover:bg-slate-800 transition-colors"
+                >
+                  Comprar
+                </BuyButton>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* NUEVO: Accesorios Tech - Productos Fisicos */}
-      <section className="px-4 py-12">
-        <div className="max-w-7xl mx-auto">
+      {/* Sectors */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">
+              Productos por sector
+            </h2>
+            <p className="text-slate-600">
+              Encuentra productos especializados para tu área
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {Object.values(sectors).map((sector) => (
+              <Link
+                key={sector.id}
+                href={`/tienda/${sector.id}`}
+                className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md hover:border-slate-300 transition-all group"
+              >
+                <span className="text-3xl mb-3 block">{sector.icon}</span>
+                <h3 className="font-semibold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">
+                  {sector.name}
+                </h3>
+                <p className="text-sm text-slate-500">
+                  {sector.description}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Accessories Banner */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto">
           <Link
             href="/tienda/accesorios"
-            className="block relative overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-900/50 via-purple-900/50 to-violet-900/50 border border-cyan-500/30 hover:border-cyan-400/50 transition-all group"
+            className="block bg-white border border-slate-200 rounded-xl p-6 sm:p-8 hover:shadow-md transition-shadow"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="relative p-8 md:p-12 flex flex-col md:flex-row items-center gap-6">
-              <div className="flex-shrink-0 text-6xl md:text-7xl">🎧</div>
-              <div className="flex-1 text-center md:text-left">
-                <span className="inline-block bg-cyan-500/20 text-cyan-400 text-xs font-bold px-3 py-1 rounded-full mb-3">
-                  NUEVO
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="flex-1">
+                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded mb-3 inline-block">
+                  Productos físicos
                 </span>
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">
                   Accesorios Tech
-                </h2>
-                <p className="text-zinc-400 mb-4 max-w-xl">
-                  Teclados gaming, webcams 4K, auriculares pro, cargadores y mas. Productos fisicos con envio a Europa. Precios desde €12.99
+                </h3>
+                <p className="text-slate-600 mb-3">
+                  Teclados, webcams, auriculares y más. Envío a toda Europa.
                 </p>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">🎧 Audio</span>
-                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">📹 Video</span>
-                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">⌨️ Gaming</span>
-                  <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">🔋 Carga</span>
-                </div>
-              </div>
-              <div className="flex-shrink-0">
-                <span className="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-6 py-3 rounded-xl transition">
-                  Ver 20+ productos
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <span className="text-blue-600 font-medium inline-flex items-center gap-1">
+                  Ver catálogo
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </span>
               </div>
@@ -117,34 +160,19 @@ export default function TiendaPage() {
         </div>
       </section>
 
-      {/* Producto Destacado - SOLO 1 */}
-      {topProduct && (
-        <section className="px-4 py-12">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-6">
-              <span className="inline-block bg-amber-500/20 text-amber-400 text-sm font-bold px-4 py-1 rounded-full mb-2">
-                RECOMENDADO
-              </span>
-              <h2 className="text-xl font-bold text-white">
-                El pack mas completo
-              </h2>
-            </div>
-            <ProductCard product={topProduct} variant="featured" />
-          </div>
-        </section>
-      )}
-
-      {/* CTA Final - Mas conciso */}
-      <section className="px-4 py-12 text-center border-t border-zinc-800">
-        <p className="text-zinc-400 mb-4">
-          ¿Tienes dudas? Contactanos
-        </p>
-        <a
-          href="mailto:VNR.IAsolutions@gmail.com"
-          className="text-purple-400 hover:text-purple-300 font-medium"
-        >
-          VNR.IAsolutions@gmail.com
-        </a>
+      {/* CTA */}
+      <section className="py-12 px-4 sm:px-6 border-t border-slate-200">
+        <div className="max-w-2xl mx-auto text-center">
+          <p className="text-slate-600 mb-4">
+            ¿Tienes preguntas sobre algún producto?
+          </p>
+          <a
+            href="mailto:VNR.IAsolutions@gmail.com"
+            className="text-blue-600 hover:text-blue-700 font-medium"
+          >
+            VNR.IAsolutions@gmail.com
+          </a>
+        </div>
       </section>
     </div>
   );
