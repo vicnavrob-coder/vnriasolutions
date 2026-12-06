@@ -1,6 +1,13 @@
 {
   "version": 2,
   "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/tienda",
