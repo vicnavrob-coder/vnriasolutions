@@ -115,11 +115,45 @@ function transformProduct(cjProduct: CJProduct): PhysicalProduct {
   };
 }
 
+// Mapeo de términos en español a inglés para búsqueda
+const SEARCH_TRANSLATIONS: Record<string, string[]> = {
+  'auriculares': ['earbuds', 'headphone', 'earphone', 'TWS'],
+  'auricular': ['earbuds', 'headphone', 'earphone'],
+  'cascos': ['headphone', 'headset'],
+  'raton': ['mouse'],
+  'ratón': ['mouse'],
+  'teclado': ['keyboard'],
+  'altavoz': ['speaker', 'bluetooth speaker'],
+  'altavoces': ['speaker', 'bluetooth speaker'],
+  'cargador': ['charger', 'charging'],
+  'cable': ['cable', 'usb cable'],
+  'lampara': ['lamp', 'light', 'led'],
+  'lámpara': ['lamp', 'light', 'led'],
+  'luz': ['light', 'led', 'lamp'],
+  'camara': ['camera', 'webcam'],
+  'cámara': ['camera', 'webcam'],
+  'webcam': ['webcam', 'camera'],
+  'tripode': ['tripod', 'stand'],
+  'trípode': ['tripod', 'stand'],
+  'soporte': ['stand', 'holder', 'mount'],
+  'reloj': ['watch', 'smartwatch'],
+  'smartwatch': ['smartwatch', 'watch'],
+  'monitor': ['monitor', 'display'],
+  'pantalla': ['monitor', 'screen', 'display'],
+  'hub': ['hub', 'usb hub'],
+  'micro': ['microphone', 'mic'],
+  'microfono': ['microphone', 'mic'],
+  'micrófono': ['microphone', 'mic'],
+  'funda': ['case', 'cover'],
+  'bateria': ['power bank', 'battery'],
+  'batería': ['power bank', 'battery'],
+};
+
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get('q');
   const page = parseInt(searchParams.get('page') || '1');
-  const limit = Math.min(parseInt(searchParams.get('limit') || '20'), 50);
+  const limit = Math.min(parseInt(searchParams.get('limit') || '24'), 50);
 
   if (!query || query.length < 2) {
     return NextResponse.json({
@@ -138,42 +172,75 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const params = new URLSearchParams({
-      pageNum: page.toString(),
-      pageSize: limit.toString(),
-      productNameEn: query,
-    });
+    // Normalizar query y buscar traducciones
+    const normalizedQuery = query.toLowerCase().trim();
+    const searchTerms: string[] = [];
 
-    const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
-
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'CJ-Access-Token': accessToken,
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`CJ API error: ${response.status}`);
+    // Buscar si hay traducción para el término
+    for (const [spanish, english] of Object.entries(SEARCH_TRANSLATIONS)) {
+      if (normalizedQuery.includes(spanish)) {
+        searchTerms.push(...english);
+      }
     }
 
-    const data: CJSearchResponse = await response.json();
-
-    if (!data.result || data.code !== 200) {
-      throw new Error(data.message || 'Error en búsqueda');
+    // Si no hay traducción, usar el query original
+    if (searchTerms.length === 0) {
+      searchTerms.push(query);
     }
 
-    // Filtrar productos con precio válido y transformar
-    const products = data.data.list
-      .filter(p => parseCJPrice(p.sellPrice) > 0)
-      .map(transformProduct);
+    // Función para buscar un término
+    const searchTerm = async (term: string): Promise<CJProduct[]> => {
+      const params = new URLSearchParams({
+        pageNum: page.toString(),
+        pageSize: '30', // Pedir más para filtrar después
+        productNameEn: term,
+      });
+
+      const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
+
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'CJ-Access-Token': accessToken,
+        },
+      });
+
+      if (!response.ok) return [];
+
+      const data: CJSearchResponse = await response.json();
+
+      if (!data.result || data.code !== 200) return [];
+
+      return data.data.list.filter(p => {
+        const price = parseCJPrice(p.sellPrice);
+        return price > 0 && price < 200;
+      });
+    };
+
+    // Buscar con todos los términos en paralelo
+    const results = await Promise.all(searchTerms.map(searchTerm));
+    const allProducts = results.flat();
+
+    // Eliminar duplicados
+    const uniqueProducts = Array.from(
+      new Map(allProducts.map(p => [p.pid, p])).values()
+    );
+
+    // Ordenar por relevancia (listingCount) y limitar
+    const sortedProducts = uniqueProducts
+      .sort((a, b) => (b.listingCount || 0) - (a.listingCount || 0))
+      .slice(0, limit);
+
+    // Transformar a nuestro formato
+    const products = sortedProducts.map(transformProduct);
 
     return NextResponse.json({
       success: true,
       query,
+      searchTerms,
       page,
-      totalResults: data.data.total,
-      totalPages: Math.ceil(data.data.total / limit),
+      totalResults: uniqueProducts.length,
+      totalPages: Math.ceil(uniqueProducts.length / limit),
       products,
     });
 

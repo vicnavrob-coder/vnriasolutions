@@ -270,28 +270,23 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords para buscar productos TECH - más variedad y más genéricos
+// Keywords PROBADOS que devuelven productos de CJ (20 cada uno)
 const TECH_SEARCH_KEYWORDS = [
-  'bluetooth',
-  'wireless',
-  'earbuds',
-  'headphones',
-  'speaker',
-  'charger',
-  'usb',
-  'phone stand',
-  'phone holder',
-  'smartwatch',
-  'watch band',
-  'keyboard',
-  'mouse pad',
-  'led light',
-  'desk lamp',
-  'power bank',
-  'cable',
-  'adapter',
-  'case phone',
-  'screen protector',
+  'bluetooth',    // auriculares, speakers
+  'headphone',    // auriculares
+  'TWS',          // earbuds true wireless
+  'earbuds',      // auriculares
+  'mouse',        // ratones gaming
+  'lamp',         // lámparas LED
+  'light',        // luces, ring lights
+  'camera',       // webcams, cámaras
+  'tripod',       // trípodes
+  'hub',          // USB hubs
+  'monitor',      // monitores, soportes
+  'usb',          // cables, cargadores
+  'gaming',       // accesorios gaming
+  'phone',        // accesorios teléfono
+  'tablet',       // accesorios tablet
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -301,12 +296,12 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  // Función para buscar por un keyword
+  // Función para buscar por un keyword - pedir 15 por keyword
   const searchByKeyword = async (keyword: string): Promise<CJProduct[]> => {
     try {
       const params = new URLSearchParams({
         pageNum: '1',
-        pageSize: '10',
+        pageSize: '15',
         productNameEn: keyword,
       });
 
@@ -324,7 +319,8 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
         if (data.result && data.code === 200 && data.data.list) {
           return data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            return price > 0.5 && price < 100;
+            // Productos con precio válido entre 1€ y 150€
+            return price >= 1 && price <= 150;
           });
         }
       }
@@ -334,7 +330,7 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     return [];
   };
 
-  // Ejecutar TODAS las búsquedas en paralelo para velocidad
+  // Ejecutar TODAS las búsquedas en paralelo
   const results = await Promise.all(
     TECH_SEARCH_KEYWORDS.map(kw => searchByKeyword(kw))
   );
@@ -342,28 +338,23 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
   // Combinar todos los resultados
   const allProducts = results.flat();
 
+  console.log(`CJ API: Total productos antes de filtrar: ${allProducts.length}`);
+
   // Eliminar duplicados por pid
   const uniqueProducts = Array.from(
     new Map(allProducts.map(p => [p.pid, p])).values()
   );
 
-  // Filtrar solo productos que parecen tech por categoría o nombre
-  const techProducts = uniqueProducts.filter(p => {
-    const name = (p.productNameEn || '').toLowerCase();
-    const cat = (p.categoryName || '').toLowerCase();
-    const techIndicators = ['bluetooth', 'wireless', 'usb', 'phone', 'charger', 'speaker',
-      'earbuds', 'headphone', 'keyboard', 'mouse', 'led', 'light', 'cable', 'adapter',
-      'power', 'stand', 'holder', 'watch', 'screen', 'case', 'electronics', 'audio'];
-    return techIndicators.some(ind => name.includes(ind) || cat.includes(ind));
-  });
-
-  // Si hay suficientes tech, usar esos; si no, usar todos
-  const finalProducts = techProducts.length >= limit ? techProducts : uniqueProducts;
+  console.log(`CJ API: Productos únicos: ${uniqueProducts.length}`);
 
   // Ordenar por listingCount (popularidad) y limitar
-  return finalProducts
+  const sorted = uniqueProducts
     .sort((a, b) => (b.listingCount || 0) - (a.listingCount || 0))
     .slice(0, limit);
+
+  console.log(`CJ API: Devolviendo ${sorted.length} productos`);
+
+  return sorted;
 }
 
 export async function fetchProductDetails(pid: string): Promise<CJProductDetailResponse['data'] | null> {
