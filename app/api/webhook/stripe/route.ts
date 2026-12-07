@@ -23,6 +23,7 @@ async function createCJOrder(orderData: {
   productSku: string;
   quantity: number;
   customerEmail: string;
+  customerPhone: string;
   orderId: string;
 }) {
   const CJ_ACCESS_TOKEN = process.env.CJ_ACCESS_TOKEN;
@@ -49,8 +50,9 @@ async function createCJOrder(orderData: {
       shippingCity: address.city,
       shippingAddress: `${address.line1}${address.line2 ? ', ' + address.line2 : ''}`,
       shippingCustomerName: orderData.shippingAddress.name,
-      shippingPhone: '', // CJ may require phone, we'll handle this
-      remark: `Order from VNR IA Solutions - ${orderData.customerEmail}`,
+      shippingPhone: orderData.customerPhone || '+0000000000',
+      shippingEmail: orderData.customerEmail,
+      remark: `VNR IA Solutions Order - ${orderData.customerEmail}`,
       products: [
         {
           vid: orderData.productSku,
@@ -97,8 +99,9 @@ export async function POST(request: NextRequest) {
         const cjOrder = await createCJOrder({
           shippingAddress: session.shipping_details as ShippingAddress,
           productSku: metadata.cj_sku || '',
-          quantity: 1, // We only support 1 item per order for now
+          quantity: parseInt(metadata.quantity) || 1,
           customerEmail: session.customer_email || '',
+          customerPhone: session.customer_details?.phone || '',
           orderId: session.id,
         });
 
@@ -109,6 +112,7 @@ export async function POST(request: NextRequest) {
           timestamp: new Date().toISOString(),
           stripeSessionId: session.id,
           customerEmail: session.customer_email,
+          customerPhone: session.customer_details?.phone || '',
           productName: metadata.product_name || 'Unknown',
           productType: metadata.product_type || 'physical',
           productSlug: metadata.product_slug || '',
@@ -118,8 +122,8 @@ export async function POST(request: NextRequest) {
           amountTotal: session.amount_total / 100,
           currency: session.currency?.toUpperCase() || 'EUR',
           shippingName: session.shipping_details?.name || '',
-          shippingCountry: session.shipping_details?.address?.country || '',
-          cjOrderResult: cjOrder?.data?.orderId || 'pending',
+          shippingAddress: `${session.shipping_details?.address?.line1 || ''}, ${session.shipping_details?.address?.city || ''}, ${session.shipping_details?.address?.postal_code || ''}, ${session.shipping_details?.address?.country || ''}`,
+          cjOrderId: cjOrder?.data?.orderId || 'pending',
           status: 'completed',
         };
 
