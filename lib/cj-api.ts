@@ -301,16 +301,12 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  const allProducts: CJProduct[] = [];
-
-  // Buscar por cada keyword con más productos
-  for (const keyword of TECH_SEARCH_KEYWORDS) {
-    if (allProducts.length >= limit * 4) break; // Traer bastantes más para filtrar
-
+  // Función para buscar por un keyword
+  const searchByKeyword = async (keyword: string): Promise<CJProduct[]> => {
     try {
       const params = new URLSearchParams({
         pageNum: '1',
-        pageSize: '10', // 10 por keyword
+        pageSize: '10',
         productNameEn: keyword,
       });
 
@@ -326,18 +322,25 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
       if (response.ok) {
         const data: CJProductListResponse = await response.json();
         if (data.result && data.code === 200 && data.data.list) {
-          const validProducts = data.data.list.filter(p => {
+          return data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            // Filtrar por precio razonable
             return price > 0.5 && price < 100;
           });
-          allProducts.push(...validProducts);
         }
       }
     } catch (error) {
       console.error(`Error searching for ${keyword}:`, error);
     }
-  }
+    return [];
+  };
+
+  // Ejecutar TODAS las búsquedas en paralelo para velocidad
+  const results = await Promise.all(
+    TECH_SEARCH_KEYWORDS.map(kw => searchByKeyword(kw))
+  );
+
+  // Combinar todos los resultados
+  const allProducts = results.flat();
 
   // Eliminar duplicados por pid
   const uniqueProducts = Array.from(
@@ -348,7 +351,6 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
   const techProducts = uniqueProducts.filter(p => {
     const name = (p.productNameEn || '').toLowerCase();
     const cat = (p.categoryName || '').toLowerCase();
-    // Keywords que indican producto tech
     const techIndicators = ['bluetooth', 'wireless', 'usb', 'phone', 'charger', 'speaker',
       'earbuds', 'headphone', 'keyboard', 'mouse', 'led', 'light', 'cable', 'adapter',
       'power', 'stand', 'holder', 'watch', 'screen', 'case', 'electronics', 'audio'];
