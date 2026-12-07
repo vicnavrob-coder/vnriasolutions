@@ -104,8 +104,34 @@ export async function POST(request: NextRequest) {
 
         console.log('CJ Order created:', cjOrder);
 
-        // TODO: Save order to database
-        // TODO: Send confirmation email to customer
+        // Log order details for tracking (Vercel logs)
+        const orderRecord = {
+          timestamp: new Date().toISOString(),
+          stripeSessionId: session.id,
+          customerEmail: session.customer_email,
+          productName: metadata.product_name || 'Unknown',
+          productType: metadata.product_type || 'physical',
+          productSlug: metadata.product_slug || '',
+          cjSku: metadata.cj_sku || '',
+          cjPid: metadata.cj_pid || '',
+          quantity: metadata.quantity || '1',
+          amountTotal: session.amount_total / 100,
+          currency: session.currency?.toUpperCase() || 'EUR',
+          shippingName: session.shipping_details?.name || '',
+          shippingCountry: session.shipping_details?.address?.country || '',
+          cjOrderResult: cjOrder?.data?.orderId || 'pending',
+          status: 'completed',
+        };
+
+        console.log('ORDER_RECORD:', JSON.stringify(orderRecord));
+
+        // Email notification would go here
+        // For now, we log the intent - integrate Resend/SendGrid later
+        console.log('EMAIL_PENDING:', {
+          to: session.customer_email,
+          subject: `Pedido confirmado - ${metadata.product_name}`,
+          orderId: session.id,
+        });
 
       } catch (error) {
         console.error('Error processing order:', error);

@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: Props) {
   // Read markdown file
   let content = '';
   try {
-    const filePath = path.join(process.cwd(), 'content', `${slug}.md`);
+    const filePath = path.join(process.cwd(), 'public', 'blog', `${slug}.md`);
     content = fs.readFileSync(filePath, 'utf-8');
   } catch (error) {
     notFound();
