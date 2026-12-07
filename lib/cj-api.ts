@@ -5,6 +5,7 @@
 
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
 import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
+import { buildProductCopy } from '@/lib/product-text';
 
 // Tipos de respuesta de CJ API
 interface CJProduct {
@@ -96,12 +97,25 @@ const categoryMapping: Record<string, PhysicalProductCategory> = {
   'Cases': 'almacenamiento',
 };
 
-function getCategoryFromCJCategory(cjCategoryName: string): PhysicalProductCategory {
+// Si la categoría de CJ no es concluyente, se deduce del nombre del producto
+const NAME_CATEGORY_RULES: [RegExp, PhysicalProductCategory][] = [
+  [/\b(headphones?|headset|earphones?|earbuds?|speaker|soundbar|microphone)\b/i, 'audio'],
+  [/\b(smart\s*watch|smartwatch|fitness\s*tracker|smart\s*band|smart\s*ring)\b/i, 'wearables'],
+  [/\b(webcam|camera|projector|ring\s*light)\b/i, 'video'],
+  [/\b(charger|power\s*bank|charging|cable|adapter)\b/i, 'carga'],
+  [/\b(keyboard|mouse|mice|desk|monitor\s*stand|laptop\s*stand)\b/i, 'escritorio'],
+  [/\b(organizer|storage|bag|case)\b/i, 'almacenamiento'],
+];
+
+function getCategoryFromCJCategory(cjCategoryName: string, productName = ''): PhysicalProductCategory {
   // Buscar coincidencia en el mapping
   for (const [key, value] of Object.entries(categoryMapping)) {
-    if (cjCategoryName.toLowerCase().includes(key.toLowerCase())) {
+    if (value !== 'accesorios' && (cjCategoryName || '').toLowerCase().includes(key.toLowerCase())) {
       return value;
     }
+  }
+  for (const [re, value] of NAME_CATEGORY_RULES) {
+    if (re.test(productName)) return value;
   }
   // Default a accesorios
   return 'accesorios';
@@ -196,9 +210,10 @@ function extractFeatures(description: string, productName: string): string[] {
 
   // Si no encontramos features, agregar genéricos
   if (features.length < 3) {
-    features.push('Alta calidad');
-    features.push('Fácil de usar');
-    features.push('Diseño moderno');
+    // Relleno con datos verificables del servicio, no con afirmaciones genéricas
+    for (const f of ['Envío gratis a Europa', 'Pago seguro con Stripe', 'Seguimiento del pedido']) {
+      if (features.length < 3) features.push(f);
+    }
   }
 
   return features.slice(0, 5);
@@ -347,7 +362,7 @@ export async function fetchProductDetails(pid: string): Promise<CJProductDetailR
 export function transformCJProduct(cjProduct: CJProduct, index: number): PhysicalProduct {
   const costPrice = parseCJPrice(cjProduct.sellPrice) || parseCJPrice(cjProduct.sourcePrice) || 10;
   const sellingPrice = calculateSellingPrice(costPrice);
-  const category = getCategoryFromCJCategory(cjProduct.categoryName);
+  const category = getCategoryFromCJCategory(cjProduct.categoryName, cjProduct.productNameEn);
   const translatedName = translateProductName(cjProduct.productNameEn);
   const slug = slugify(translatedName);
   const features = extractFeatures(cjProduct.description || cjProduct.productNameEn, cjProduct.productNameEn);
@@ -367,20 +382,15 @@ export function transformCJProduct(cjProduct: CJProduct, index: number): Physica
     images.push('https://placehold.co/400x400/EEE/31343C?text=Producto');
   }
 
-  // Crear descripción corta si no existe
-  const shortDescription = cjProduct.remark ||
-    `${translatedName} - Producto de alta calidad para potenciar tu productividad`;
-
-  // Descripción larga
-  const description = cjProduct.description ||
-    `${translatedName}. Producto seleccionado por su calidad y relación calidad-precio. ` +
-    `Perfecto para usuarios que buscan mejorar su setup de trabajo o gaming. ` +
-    `Envío incluido a Europa con seguimiento.`;
-
-  // Generar rating pseudo-aleatorio pero consistente basado en el pid
-  const ratingBase = parseInt(cjProduct.pid.slice(-2), 16) % 10;
-  const rating = 4.3 + (ratingBase / 20); // Entre 4.3 y 4.8
-  const reviewCount = 50 + (parseInt(cjProduct.pid.slice(-3), 16) % 150); // Entre 50 y 200
+  // Textos limpios (CJ envía HTML con imágenes y textos en inglés)
+  const { shortDescription, description } = buildProductCopy({
+    name: translatedName,
+    nameEn: cjProduct.productNameEn,
+    category,
+    features,
+    rawShort: cjProduct.remark,
+    rawDescription: cjProduct.description,
+  });
 
   return {
     id: `cj-${cjProduct.pid}`,
@@ -406,8 +416,6 @@ export function transformCJProduct(cjProduct: CJProduct, index: number): Physica
     shippingDays: '7-15 días',
     stock: 'in_stock',
     badge,
-    rating: Math.round(rating * 10) / 10,
-    reviewCount,
   };
 }
 

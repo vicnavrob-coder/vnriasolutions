@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PhysicalProduct } from '@/types/physical-product';
+import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
+import { buildProductCopy } from '@/lib/product-text';
 import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
 
 // Tipos de CJ API
@@ -64,18 +65,23 @@ function transformProduct(cjProduct: CJProduct): PhysicalProduct {
   if (cjProduct.productImage) images.push(cjProduct.productImage);
   if (cjProduct.productImageSet) images.push(...cjProduct.productImageSet.slice(0, 3));
 
-  // Rating pseudo-aleatorio basado en pid
-  const ratingBase = parseInt(cjProduct.pid.slice(-2), 16) % 10;
-  const rating = 4.3 + (ratingBase / 20);
-  const reviewCount = 50 + (parseInt(cjProduct.pid.slice(-3), 16) % 150);
+  const features = ['Envío gratis a Europa', 'Pago seguro con Stripe', 'Seguimiento del pedido'];
+  const { shortDescription, description } = buildProductCopy({
+    name: cjProduct.productNameEn,
+    nameEn: cjProduct.productNameEn,
+    category: category as PhysicalProductCategory,
+    features,
+    rawShort: (cjProduct as { remark?: string }).remark,
+    rawDescription: (cjProduct as { description?: string }).description,
+  });
 
   return {
     id: `cj-search-${cjProduct.pid}`,
     slug: `${slug}-${cjProduct.pid.slice(-6)}`,
     name: cjProduct.productNameEn,
     nameEn: cjProduct.productNameEn,
-    description: `${cjProduct.productNameEn}. Producto de alta calidad seleccionado de nuestro catálogo. Envío a Europa incluido.`,
-    shortDescription: cjProduct.productNameEn.substring(0, 100),
+    description,
+    shortDescription,
     price: sellingPrice,
     costPrice,
     currency: 'EUR',
@@ -83,11 +89,7 @@ function transformProduct(cjProduct: CJProduct): PhysicalProduct {
     cjPid: cjProduct.pid,
     images: images.length > 0 ? images : ['https://placehold.co/400x400/EEE/31343C?text=Producto'],
     category: category as any,
-    features: [
-      'Envío a Europa incluido',
-      'Garantía de calidad',
-      'Pago seguro con Stripe',
-    ],
+    features,
     specs: [
       { label: 'SKU', value: cjProduct.productSku },
       { label: 'Peso', value: `${cjProduct.productWeight || 'N/A'}g` },
@@ -95,8 +97,6 @@ function transformProduct(cjProduct: CJProduct): PhysicalProduct {
     weight: cjProduct.productWeight || 200,
     shippingDays: '7-15 días',
     stock: 'in_stock',
-    rating: Math.round(rating * 10) / 10,
-    reviewCount,
   };
 }
 
