@@ -270,18 +270,22 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords para buscar productos tech - más genéricos para más resultados
+// Keywords para buscar productos TECH - solo electrónica
 const TECH_SEARCH_KEYWORDS = [
-  'bluetooth',
-  'wireless',
-  'usb',
-  'led',
-  'gaming',
-  'smart',
-  'portable',
-  'mini',
-  'digital',
-  'electronic',
+  'bluetooth earbuds',
+  'wireless headphones',
+  'webcam',
+  'mechanical keyboard',
+  'gaming mouse',
+  'usb charger',
+  'phone holder',
+  'smartwatch',
+  'microphone',
+  'led lamp desk',
+  'power bank',
+  'speaker bluetooth',
+  'ring light',
+  'tripod phone',
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -292,74 +296,41 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
   }
 
   const allProducts: CJProduct[] = [];
+  const productsPerKeyword = Math.ceil((limit * 2) / TECH_SEARCH_KEYWORDS.length);
 
-  // Estrategia 1: Traer productos generales (sin filtro) - esto da más resultados
-  try {
-    const params = new URLSearchParams({
-      pageNum: '1',
-      pageSize: '50',
-    });
+  // Buscar SOLO por keywords tech - no productos generales
+  for (const keyword of TECH_SEARCH_KEYWORDS) {
+    if (allProducts.length >= limit * 3) break; // Traer más para filtrar después
 
-    const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
+    try {
+      const params = new URLSearchParams({
+        pageNum: '1',
+        pageSize: String(productsPerKeyword),
+        productNameEn: keyword,
+      });
 
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'CJ-Access-Token': accessToken,
-      },
-    });
+      const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
 
-    if (response.ok) {
-      const data: CJProductListResponse = await response.json();
-      if (data.result && data.code === 200 && data.data.list) {
-        const validProducts = data.data.list.filter(p => {
-          const price = parseCJPrice(p.sellPrice);
-          return price > 0 && price < 100; // Rango de precio razonable
-        });
-        allProducts.push(...validProducts);
-      }
-    }
-  } catch (error) {
-    console.error('Error fetching general products:', error);
-  }
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'CJ-Access-Token': accessToken,
+        },
+      });
 
-  // Estrategia 2: Si no tenemos suficientes, buscar por keywords
-  if (allProducts.length < limit) {
-    for (const keyword of TECH_SEARCH_KEYWORDS) {
-      if (allProducts.length >= limit * 2) break;
-
-      try {
-        const params = new URLSearchParams({
-          pageNum: '1',
-          pageSize: '10',
-          productNameEn: keyword,
-        });
-
-        const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
-
-        const response = await fetch(url, {
-          method: 'GET',
-          headers: {
-            'CJ-Access-Token': accessToken,
-          },
-        });
-
-        if (response.ok) {
-          const data: CJProductListResponse = await response.json();
-          if (data.result && data.code === 200 && data.data.list) {
-            const validProducts = data.data.list.filter(p => {
-              const price = parseCJPrice(p.sellPrice);
-              return price > 0 && price < 100;
-            });
-            allProducts.push(...validProducts);
-          }
+      if (response.ok) {
+        const data: CJProductListResponse = await response.json();
+        if (data.result && data.code === 200 && data.data.list) {
+          const validProducts = data.data.list.filter(p => {
+            const price = parseCJPrice(p.sellPrice);
+            // Filtrar por precio razonable para tech
+            return price > 1 && price < 80;
+          });
+          allProducts.push(...validProducts);
         }
-
-        // Pequeña pausa para no saturar la API
-        await new Promise(resolve => setTimeout(resolve, 100));
-      } catch (error) {
-        console.error(`Error searching for ${keyword}:`, error);
       }
+    } catch (error) {
+      console.error(`Error searching for ${keyword}:`, error);
     }
   }
 
