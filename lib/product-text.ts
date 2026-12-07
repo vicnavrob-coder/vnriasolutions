@@ -45,7 +45,13 @@ const CATEGORY_PITCH: Record<PhysicalProductCategory, string> = {
 
 // Datos concretos detectados en el nombre/descripción original (inglés) → español
 const SPEC_PATTERNS: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
-  [/(\d+(?:\.\d+)?)\s*(?:inch|")/i, (m) => `pantalla de ${m[1]}"`],
+  [
+    /(\d+(?:\.\d+)?)\s*(?:inch|")/i,
+    (m) =>
+      /screen|display|monitor|watch|tablet|lcd|amoled/i.test(m.input ?? '')
+        ? `pantalla de ${m[1]}"`
+        : `tamaño de ${m[1]}"`,
+  ],
   [/(\d{3,6})\s*mah/i, (m) => `batería de ${m[1]} mAh`],
   [/\b(\d{1,3})\s*w\b/i, (m) => `${m[1]} W de potencia`],
   [/\b(4k|2k|1080p|720p)\b/i, (m) => `resolución ${m[1].toUpperCase()}`],
