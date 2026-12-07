@@ -270,28 +270,28 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords VERIFICADOS que devuelven productos (probados uno a uno)
+// Keywords VERIFICADOS - variados para minimizar duplicados
 const TECH_SEARCH_KEYWORDS = [
-  'bluetooth',    // 10+ productos
-  'headphone',    // 15+ productos
-  'TWS',          // 15+ productos
-  'earbuds',      // 10+ productos
-  'mouse',        // 15+ productos
-  'lamp',         // 15+ productos
-  'light',        // 15+ productos
-  'camera',       // 15+ productos
-  'tripod',       // 15+ productos
-  'hub',          // 15+ productos
-  'monitor',      // 15+ productos
-  'usb',          // 10+ productos
-  'LED',          // 15+ productos
-  'stand',        // 15+ productos
-  'projector',    // 15+ productos
-  'microphone',   // 15+ productos
-  'charger',      // 15+ productos
-  'gaming',       // varios
-  'phone',        // varios
-  'tablet',       // varios
+  'headphone',    // auriculares over-ear
+  'TWS',          // earbuds true wireless
+  'mouse',        // ratones
+  'lamp',         // lámparas
+  'camera',       // cámaras
+  'tripod',       // trípodes
+  'hub',          // USB hubs
+  'monitor',      // monitores
+  'LED',          // luces LED
+  'stand',        // soportes
+  'projector',    // proyectores
+  'microphone',   // micrófonos
+  'charger',      // cargadores
+  'keyboard',     // teclados (nuevo)
+  'webcam',       // webcams (nuevo)
+  'power bank',   // baterías externas (nuevo)
+  'ring light',   // aro de luz (nuevo)
+  'desk',         // accesorios escritorio (nuevo)
+  'portable',     // portátiles (nuevo)
+  'wireless',     // inalámbricos (nuevo)
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -301,12 +301,12 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  // Función para buscar por un keyword - pedir 15 por keyword
+  // Función para buscar por un keyword - pedir 25 por keyword para compensar duplicados
   const searchByKeyword = async (keyword: string): Promise<CJProduct[]> => {
     try {
       const params = new URLSearchParams({
         pageNum: '1',
-        pageSize: '15',
+        pageSize: '25',
         productNameEn: keyword,
       });
 
