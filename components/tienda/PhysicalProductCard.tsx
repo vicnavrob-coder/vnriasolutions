@@ -118,13 +118,6 @@ export default function PhysicalProductCard({ product, variant = 'default' }: Ph
             <span className="text-sm">{categoryInfo?.icon}</span>
             <span className="text-xs text-slate-500 hidden sm:inline">{categoryInfo?.name}</span>
           </div>
-          {product.rating && (
-            <div className="flex items-center gap-1 text-xs">
-              <span className="text-amber-500">★</span>
-              <span className="text-slate-900 font-medium">{product.rating}</span>
-              <span className="text-slate-400 hidden sm:inline">({product.reviewCount})</span>
-            </div>
-          )}
         </div>
 
         {/* Title */}

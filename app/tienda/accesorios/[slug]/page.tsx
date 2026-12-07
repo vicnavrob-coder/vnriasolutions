@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${product.name} | VNR IA Solutions`,
+    title: product.name,
     description: product.shortDescription,
     openGraph: {
       title: product.name,
@@ -55,7 +55,7 @@ export default async function PhysicalProductPage({ params }: Props) {
     : 0;
 
   return (
-    <div className="pt-20 pb-12">
+    <div className="bg-gray-950 min-h-screen pt-6 pb-16">
       <Breadcrumb
         items={[
           { label: 'Tienda', href: '/tienda' },
@@ -80,13 +80,6 @@ export default async function PhysicalProductPage({ params }: Props) {
             <div className="flex items-center gap-2 mb-4">
               <span className="text-2xl">{categoryInfo?.icon}</span>
               <span className="text-gray-400">{categoryInfo?.name}</span>
-              {product.rating && (
-                <div className="ml-auto flex items-center gap-1">
-                  <span className="text-amber-400">&#9733;</span>
-                  <span className="text-white font-medium">{product.rating}</span>
-                  <span className="text-gray-500">({product.reviewCount} resenas)</span>
-                </div>
-              )}
             </div>
 
             {/* Title */}

@@ -1,54 +1,16 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { getSortedArticles, categoryColors, formatDate } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog de IA | VNR IA Solutions',
+  title: 'Blog de IA: tutoriales, comparativas y guías en español',
   description: 'Artículos, tutoriales y guías sobre inteligencia artificial, ChatGPT, Claude y las mejores herramientas de IA en español.',
-  keywords: 'blog ia, inteligencia artificial, chatgpt, claude, tutoriales ia, herramientas ia',
-};
-
-const articles = [
-  {
-    slug: 'chatgpt-vs-claude-comparativa-2026',
-    title: 'ChatGPT vs Claude: Comparativa Completa 2026',
-    description: 'Análisis detallado comparando ChatGPT y Claude. Descubre cuál es mejor para programación, escritura, análisis y más.',
-    date: '2026-11-08',
-    readTime: '12 min',
-    category: 'Comparativas',
-  },
-  {
-    slug: 'claude-programacion-tutorial-2026',
-    title: 'Cómo Usar Claude para Programación: Tutorial Paso a Paso',
-    description: 'Guía completa para usar Claude en programación. Ejemplos prácticos, prompts optimizados y trucos de expertos.',
-    date: '2026-11-23',
-    readTime: '10 min',
-    category: 'Tutoriales',
-  },
-  {
-    slug: 'mejores-herramientas-ia-gratis-2026',
-    title: 'Mejores Herramientas IA Gratis 2026 (Top 50)',
-    description: 'Las 50 mejores herramientas de inteligencia artificial gratuitas. Categorizado por uso: texto, imagen, video, productividad y más.',
-    date: '2026-11-23',
-    readTime: '15 min',
-    category: 'Recursos',
-  },
-  {
-    slug: 'tutorial-claude-espanol-guia-completa-2026',
-    title: 'Tutorial Claude en Español: Guía Completa 2026',
-    description: 'Todo lo que necesitas saber sobre Claude de Anthropic. Desde principiante hasta avanzado, con ejemplos prácticos.',
-    date: '2026-11-08',
-    readTime: '14 min',
-    category: 'Tutoriales',
-  },
-];
-
-const categoryColors: Record<string, string> = {
-  Comparativas: 'bg-blue-50 text-blue-700',
-  Tutoriales: 'bg-emerald-50 text-emerald-700',
-  Recursos: 'bg-purple-50 text-purple-700',
+  keywords: ['blog ia', 'inteligencia artificial', 'chatgpt', 'claude', 'tutoriales ia', 'herramientas ia'],
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogPage() {
+  const articles = getSortedArticles();
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
@@ -77,7 +39,7 @@ export default function BlogPage() {
                 className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg hover:border-slate-300 transition-all group"
               >
                 <div className="flex justify-between items-start mb-4">
-                  <span className={`text-xs font-semibold px-3 py-1 rounded ${categoryColors[article.category] || 'bg-slate-100 text-slate-600'}`}>
+                  <span className={`text-xs font-semibold px-3 py-1 rounded ${categoryColors[article.category]}`}>
                     {article.category}
                   </span>
                   <span className="text-sm text-slate-500">
@@ -94,11 +56,7 @@ export default function BlogPage() {
 
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-slate-500">
-                    {new Date(article.date).toLocaleDateString('es-ES', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
+                    {formatDate(article.date)}
                   </span>
                   <span className="text-blue-600 font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                     Leer artículo

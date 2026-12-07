@@ -36,7 +36,13 @@ export default function Footer() {
                 Blog
               </Link>
               <Link href="/noticias" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                Noticias
+                Actualidad IA
+              </Link>
+              <Link href="/blog/chatgpt-vs-claude-comparativa-2026" className="block text-slate-500 hover:text-slate-900 text-sm transition">
+                ChatGPT vs Claude
+              </Link>
+              <Link href="/blog/mejores-herramientas-ia-gratis-2026" className="block text-slate-500 hover:text-slate-900 text-sm transition">
+                Herramientas IA gratis
               </Link>
             </div>
           </div>
@@ -65,9 +71,14 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-slate-200 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-slate-400 text-xs sm:text-sm text-center sm:text-left">
-            © 2026 VNR IA Solutions. Todos los derechos reservados.
+          <p className="text-slate-500 text-xs sm:text-sm text-center sm:text-left">
+            © {new Date().getFullYear()} VNR IA Solutions. Todos los derechos reservados.
           </p>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+            <a href="/privacy-policy.html" className="text-slate-500 hover:text-slate-800 transition">Privacidad</a>
+            <a href="/affiliate-disclosure.html" className="text-slate-500 hover:text-slate-800 transition">Afiliados</a>
+            <a href="/faq.html" className="text-slate-500 hover:text-slate-800 transition">FAQ</a>
+          </nav>
         </div>
       </div>
 
@@ -76,7 +87,7 @@ export default function Footer() {
         href="https://wa.me/41799456000?text=Hola!%20Tengo%20una%20pregunta"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 active:scale-95 transition-all z-50"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:bg-green-700 active:scale-95 transition-all z-50"
         aria-label="Contactar por WhatsApp"
       >
         <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 24 24" fill="currentColor">

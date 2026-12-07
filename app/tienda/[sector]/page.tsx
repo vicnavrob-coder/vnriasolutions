@@ -47,7 +47,7 @@ export default async function SectorPage({ params }: Props) {
     .filter((group) => group.products.length > 0);
 
   return (
-    <div className="pt-20">
+    <div className="bg-gray-950 min-h-screen pt-6 pb-16">
       <Breadcrumb
         items={[
           { label: 'Tienda', href: '/tienda' },

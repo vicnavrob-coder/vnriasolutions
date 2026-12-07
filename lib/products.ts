@@ -28,7 +28,7 @@ export const products: Product[] = [
     createdAt: '2024-01-01',
     updatedAt: '2024-11-30',
     seo: {
-      title: '50 Prompts ChatGPT Profesionales | VNR IA Solutions',
+      title: '50 Prompts ChatGPT Profesionales',
       description: 'Pack de 50 prompts optimizados para ChatGPT. Marketing, ventas y productividad profesional.',
       keywords: ['prompts chatgpt', 'prompts profesionales', 'chatgpt marketing', 'chatgpt ventas'],
     }
@@ -58,7 +58,7 @@ export const products: Product[] = [
     createdAt: '2024-01-01',
     updatedAt: '2024-11-30',
     seo: {
-      title: 'Bundle Premium 150 Prompts | VNR IA Solutions',
+      title: 'Bundle Premium 150 Prompts',
       description: '150 prompts profesionales para ChatGPT y Claude. La coleccion mas completa del mercado.',
       keywords: ['prompts premium', 'bundle prompts', 'chatgpt profesional', 'prompts marketing'],
     }
@@ -87,7 +87,7 @@ export const products: Product[] = [
     createdAt: '2024-06-01',
     updatedAt: '2024-11-30',
     seo: {
-      title: 'Mini-Curso ChatGPT 7 Dias | VNR IA Solutions',
+      title: 'Mini-Curso ChatGPT 7 Dias',
       description: 'Aprende ChatGPT en 7 dias con nuestro curso estructurado. De principiante a experto.',
       keywords: ['curso chatgpt', 'aprender chatgpt', 'tutorial chatgpt', 'formacion ia'],
     }
@@ -118,7 +118,7 @@ export const products: Product[] = [
     createdAt: '2024-10-01',
     updatedAt: '2024-11-30',
     seo: {
-      title: 'MEGA BUNDLE Todo Incluido | VNR IA Solutions',
+      title: 'MEGA BUNDLE Todo Incluido',
       description: 'Pack completo: Curso + 150 Prompts + Bonuses. Ahorra 97€ con este bundle.',
       keywords: ['mega bundle', 'pack completo chatgpt', 'curso prompts', 'oferta ia'],
     }
@@ -151,7 +151,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: '50 Prompts para Profesores | VNR IA Solutions',
+      title: '50 Prompts para Profesores',
       description: 'Prompts de IA disenados para educadores. Crea material y evalua mejor con ChatGPT.',
       keywords: ['prompts profesores', 'ia educacion', 'chatgpt profesores', 'prompts educativos'],
     }
@@ -179,7 +179,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Guia IA en el Aula | VNR IA Solutions',
+      title: 'Guia IA en el Aula',
       description: 'Como integrar la IA en tu practica docente. Guia completa para profesores.',
       keywords: ['ia educacion', 'chatgpt aula', 'profesores ia', 'inteligencia artificial educacion'],
     }
@@ -211,7 +211,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Prompts Cuentos Infantiles | VNR IA Solutions',
+      title: 'Prompts Cuentos Infantiles',
       description: 'Crea cuentos personalizados para ninos con ChatGPT. Historias magicas educativas.',
       keywords: ['cuentos ia', 'chatgpt ninos', 'historias personalizadas', 'cuentos infantiles'],
     }
@@ -239,7 +239,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Actividades Educativas con IA | VNR IA Solutions',
+      title: 'Actividades Educativas con IA',
       description: 'Plantillas y actividades educativas para ninos creadas con IA. Aprendizaje divertido.',
       keywords: ['actividades ninos', 'educacion ia', 'plantillas educativas', 'aprendizaje infantil'],
     }
@@ -272,7 +272,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: '100 Prompts Midjourney | VNR IA Solutions',
+      title: '100 Prompts Midjourney',
       description: 'Prompts optimizados para Midjourney. Crea imagenes impresionantes con IA.',
       keywords: ['prompts midjourney', 'midjourney espanol', 'ia imagenes', 'arte ia'],
     }
@@ -300,7 +300,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Curso Diseno con IA | VNR IA Solutions',
+      title: 'Curso Diseno con IA',
       description: 'Aprende a usar Midjourney, DALL-E y mas en tu flujo de diseno.',
       keywords: ['curso diseno ia', 'midjourney curso', 'dalle tutorial', 'diseno inteligencia artificial'],
     }
@@ -332,7 +332,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: '50 Prompts para Estudiantes | VNR IA Solutions',
+      title: '50 Prompts para Estudiantes',
       description: 'Prompts de ChatGPT para estudiantes. Mejora tu estudio y rendimiento academico.',
       keywords: ['prompts estudiantes', 'chatgpt universidad', 'estudiar con ia', 'prompts academicos'],
     }
@@ -360,7 +360,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Guia TFG TFM con IA | VNR IA Solutions',
+      title: 'Guia TFG TFM con IA',
       description: 'Como usar ChatGPT para tu TFG o TFM de forma etica. Guia completa.',
       keywords: ['tfg ia', 'tfm chatgpt', 'trabajo fin grado', 'ia universidad'],
     }
@@ -392,7 +392,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Prompts Bienestar Mental | VNR IA Solutions',
+      title: 'Prompts Bienestar Mental',
       description: 'Prompts de IA para journaling y bienestar mental. Complemento a terapia.',
       keywords: ['bienestar mental ia', 'journaling chatgpt', 'salud mental', 'prompts reflexion'],
     }
@@ -420,7 +420,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Plantillas Fitness Nutricion | VNR IA Solutions',
+      title: 'Plantillas Fitness Nutricion',
       description: 'Crea rutinas y planes de alimentacion con IA. Plantillas personalizables.',
       keywords: ['fitness ia', 'nutricion chatgpt', 'rutinas ejercicio', 'plan alimentacion'],
     }
@@ -452,7 +452,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: '30 Prompts para el Hogar | VNR IA Solutions',
+      title: '30 Prompts para el Hogar',
       description: 'Prompts de ChatGPT para organizar tu hogar y vida diaria.',
       keywords: ['prompts hogar', 'organizacion ia', 'chatgpt vida diaria', 'productividad personal'],
     }
@@ -480,7 +480,7 @@ export const products: Product[] = [
     createdAt: '2024-12-01',
     updatedAt: '2024-12-01',
     seo: {
-      title: 'Finanzas Personales con IA | VNR IA Solutions',
+      title: 'Finanzas Personales con IA',
       description: 'Gestiona tus finanzas con ayuda de ChatGPT. Guia practica.',
       keywords: ['finanzas ia', 'presupuesto chatgpt', 'ahorro inteligente', 'dinero ia'],
     }

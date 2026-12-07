@@ -14,37 +14,6 @@ interface SearchResult {
   error?: string;
 }
 
-// Componente de estrellas estilo Amazon
-function StarRating({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'lg' }) {
-  const fullStars = Math.floor(rating);
-  const hasHalf = rating % 1 >= 0.5;
-  const starSize = size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
-
-  return (
-    <div className="flex items-center">
-      {[...Array(5)].map((_, i) => (
-        <svg
-          key={i}
-          className={`${starSize} ${
-            i < fullStars
-              ? 'text-[#FFA41C]'
-              : i === fullStars && hasHalf
-              ? 'text-[#FFA41C]'
-              : 'text-gray-300'
-          }`}
-          fill="currentColor"
-          viewBox="0 0 20 20"
-        >
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
-      ))}
-      <span className={`ml-1 text-[#007185] ${size === 'lg' ? 'text-base' : 'text-sm'}`}>
-        {rating.toFixed(1)}
-      </span>
-    </div>
-  );
-}
-
 // Modal de detalle de producto
 function ProductModal({
   product,
@@ -160,12 +129,6 @@ function ProductModal({
               <h1 className="text-xl md:text-2xl font-medium text-[#0F1111] leading-tight">
                 {product.name}
               </h1>
-
-              {/* Rating */}
-              <div className="flex items-center gap-2">
-                <StarRating rating={product.rating || 4.5} size="lg" />
-                <span className="text-sm text-[#007185]">({product.reviewCount || 0} valoraciones)</span>
-              </div>
 
               {/* Precio */}
               <div className="border-t border-b border-gray-200 py-4">
@@ -309,12 +272,6 @@ function ProductCard({ product, onClick }: { product: PhysicalProduct; onClick: 
         <h3 className="text-sm text-[#0F1111] line-clamp-2 leading-tight group-hover:text-[#C7511F] transition-colors min-h-[2.5rem]">
           {product.name}
         </h3>
-
-        {/* Rating */}
-        <div className="flex items-center gap-1">
-          <StarRating rating={product.rating || 4.5} />
-          <span className="text-xs text-[#007185]">({product.reviewCount || 0})</span>
-        </div>
 
         {/* Precio */}
         <div className="pt-1">

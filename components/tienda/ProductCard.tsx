@@ -41,13 +41,6 @@ export default function ProductCard({ product, variant = 'default' }: ProductCar
       <div className="p-6">
         <div className="flex justify-between items-start mb-4">
           <CategoryBadge category={product.category} />
-          {product.rating && (
-            <div className="flex items-center gap-1 text-sm">
-              <span className="text-amber-400">&#9733;</span>
-              <span className="text-white font-medium">{product.rating}</span>
-              <span className="text-gray-500">({product.reviewCount})</span>
-            </div>
-          )}
         </div>
 
         <Link href={`/tienda/producto/${product.slug}`}>

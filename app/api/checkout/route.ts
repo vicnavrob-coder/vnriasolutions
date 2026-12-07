@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getPhysicalProductBySlug } from '@/lib/cj-products';
 import { getProductBySlug } from '@/lib/products';
+import { fetchProductDetails } from '@/lib/cj-api';
+import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -17,7 +19,10 @@ interface DynamicProduct {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { productSlug, productType, quantity = 1, dynamicProduct } = body;
+    const { productSlug, productType, dynamicProduct } = body;
+
+    // Cantidad: entero entre 1 y 10
+    const quantity = Math.min(10, Math.max(1, Math.floor(Number(body.quantity) || 1)));
 
     // Intentar encontrar el producto en base de datos
     const physicalProduct = getPhysicalProductBySlug(productSlug);
@@ -43,9 +48,35 @@ export async function POST(request: NextRequest) {
       // Requiere dirección de envío completa, teléfono, email, etc.
 
       // Determinar datos del producto (de base de datos o dinámico)
-      const productName = physicalProduct?.name || dynamicProduct.name;
-      const productPrice = physicalProduct?.price || dynamicProduct.price;
-      const productImages = physicalProduct?.images || [dynamicProduct.image];
+      // El precio NUNCA se toma del navegador sin validar: para productos
+      // dinámicos se recalcula en el servidor con el coste real de CJ.
+      let productPrice: number;
+      if (physicalProduct) {
+        productPrice = physicalProduct.price;
+      } else {
+        const pid = typeof dynamicProduct?.cjPid === 'string' ? dynamicProduct.cjPid : '';
+        if (!/^[A-Za-z0-9-]{6,64}$/.test(pid)) {
+          return NextResponse.json({ error: 'Producto no válido' }, { status: 400 });
+        }
+        const details = await fetchProductDetails(pid);
+        const cost = details ? parseCJPrice(details.sellPrice) || parseCJPrice(details.sourcePrice) : 0;
+        if (!details || cost <= 0) {
+          return NextResponse.json(
+            { error: 'No hemos podido verificar el precio. Inténtalo de nuevo en unos minutos.' },
+            { status: 503 }
+          );
+        }
+        const serverPrice = calculateSellingPrice(cost);
+        const clientPrice = Number(dynamicProduct?.price);
+        // Se respeta el precio mostrado solo si no es inferior al calculado
+        productPrice = Number.isFinite(clientPrice) && clientPrice >= serverPrice && clientPrice <= serverPrice * 1.5
+          ? clientPrice
+          : serverPrice;
+      }
+      const productName = String(physicalProduct?.name || dynamicProduct.name || 'Producto').slice(0, 200);
+      const productImages = (physicalProduct?.images || [dynamicProduct.image]).filter(
+        (img: unknown): img is string => typeof img === 'string' && img.startsWith('https://')
+      );
       const productDescription = physicalProduct?.shortDescription ||
         physicalProduct?.description?.slice(0, 500) ||
         `${dynamicProduct?.name} - Envío a Europa incluido`;
@@ -246,7 +277,6 @@ export async function POST(request: NextRequest) {
 
   } catch (error) {
     console.error('Checkout error:', error);
-    const message = error instanceof Error ? error.message : 'Error desconocido';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: 'No se pudo iniciar el pago. Inténtalo de nuevo.' }, { status: 500 });
   }
 }

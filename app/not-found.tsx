@@ -1,4 +1,10 @@
 import Link from 'next/link';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Página no encontrada',
+  robots: { index: false },
+};
 
 export default function NotFound() {
   return (
@@ -13,7 +19,7 @@ export default function NotFound() {
 
         {/* Message */}
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
-          Ups, esta pagina no existe
+          Ups, esta página no existe
         </h1>
         <p className="text-slate-600 mb-8 max-w-md mx-auto">
           Parece que el enlace esta roto o la pagina se ha movido.

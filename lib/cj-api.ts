@@ -4,6 +4,7 @@
  */
 
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
+import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
 
 // Tipos de respuesta de CJ API
 interface CJProduct {
@@ -25,14 +26,6 @@ interface CJProduct {
   listingCount?: number;
 }
 
-// Helper to parse CJ price (can be "0.66 -- 0.71" or number)
-function parseCJPrice(price: number | string | undefined): number {
-  if (!price) return 0;
-  if (typeof price === 'number') return price;
-  // Handle range format "0.66 -- 0.71" - take the higher value
-  const parts = price.split('--').map(p => parseFloat(p.trim()));
-  return Math.max(...parts.filter(p => !isNaN(p))) || 0;
-}
 
 interface CJProductListResponse {
   code: number;
@@ -211,22 +204,6 @@ function extractFeatures(description: string, productName: string): string[] {
   return features.slice(0, 5);
 }
 
-function calculateSellingPrice(costPrice: number): number {
-  // Margen de beneficio: mínimo 2.5x para cubrir gastos y tener margen
-  const margin = 2.5 + (Math.random() * 0.5); // Entre 2.5x y 3x
-  let price = costPrice * margin;
-
-  // Redondear a .99
-  price = Math.ceil(price) - 0.01;
-
-  // Mínimo 14.99€
-  if (price < 14.99) price = 14.99;
-
-  // Máximo 149.99€ para productos normales
-  if (price > 149.99) price = 149.99;
-
-  return Math.round(price * 100) / 100;
-}
 
 function determineBadge(listingCount?: number, createTime?: string): 'nuevo' | 'popular' | 'bestseller' | 'oferta' | undefined {
   if (!listingCount) return undefined;

@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: Props) {
     : 0;
 
   return (
-    <div className="pt-20">
+    <div className="bg-gray-950 min-h-screen pt-6 pb-16">
       {/* Schema.org Product */}
       <script
         type="application/ld+json"
@@ -83,13 +83,6 @@ export default async function ProductPage({ params }: Props) {
               priceCurrency: product.currency,
               availability: 'https://schema.org/InStock',
             },
-            aggregateRating: product.rating
-              ? {
-                  '@type': 'AggregateRating',
-                  ratingValue: product.rating,
-                  reviewCount: product.reviewCount,
-                }
-              : undefined,
           }),
         }}
       />
@@ -117,18 +110,6 @@ export default async function ProductPage({ params }: Props) {
               )}
 
               <h1 className="text-3xl md:text-4xl font-black text-white mb-4">{product.name}</h1>
-
-              {product.rating && (
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="flex text-amber-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <span key={i}>{i < Math.floor(product.rating!) ? '\u2605' : '\u2606'}</span>
-                    ))}
-                  </div>
-                  <span className="text-white font-medium">{product.rating}</span>
-                  <span className="text-gray-500">({product.reviewCount} resenas)</span>
-                </div>
-              )}
 
               <p className="text-lg text-gray-400 mb-8">{product.description}</p>
 

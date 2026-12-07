@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PhysicalProduct } from '@/types/physical-product';
+import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
 
 // Tipos de CJ API
 interface CJProduct {
@@ -27,23 +28,7 @@ interface CJSearchResponse {
   };
 }
 
-// Helper para parsear precios de CJ (pueden ser "0.66 -- 0.71" o número)
-function parseCJPrice(price: number | string | undefined): number {
-  if (!price) return 0;
-  if (typeof price === 'number') return price;
-  const parts = price.split('--').map(p => parseFloat(p.trim()));
-  return Math.max(...parts.filter(p => !isNaN(p))) || 0;
-}
 
-// Calcular precio de venta con margen
-function calculateSellingPrice(costPrice: number): number {
-  const margin = 2.5 + (Math.random() * 0.5); // 2.5x - 3x
-  let price = costPrice * margin;
-  price = Math.ceil(price) - 0.01; // Redondear a .99
-  if (price < 14.99) price = 14.99;
-  if (price > 199.99) price = 199.99;
-  return Math.round(price * 100) / 100;
-}
 
 // Slugify para URLs
 function slugify(text: string): string {

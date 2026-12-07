@@ -1,88 +1,47 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { getSortedArticles } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Noticias de IA | VNR IA Solutions',
-  description: 'Las últimas noticias y tendencias en inteligencia artificial. Mantente al día con ChatGPT, Claude, Midjourney y más.',
+  title: 'Actualidad IA: guías y novedades',
+  description: 'Temas clave y guías prácticas de inteligencia artificial: ChatGPT, Claude, herramientas gratis y programación con IA.',
+  alternates: { canonical: '/noticias' },
   openGraph: {
-    title: 'Noticias de IA | VNR IA Solutions',
-    description: 'Las últimas noticias en inteligencia artificial',
+    title: 'Actualidad IA | VNR IA Solutions',
+    description: 'Guías y temas clave de inteligencia artificial en español',
     type: 'website',
   },
 };
 
-const trendingNews = [
+// Temas clave (sin fechas ni titulares inventados: enlazan a nuestras guías)
+const keyTopics = [
   {
     id: 1,
-    title: 'GPT-5 se filtra: OpenAI prepara el modelo más potente de la historia',
-    category: 'OpenAI',
-    hot: true,
-    time: 'Hace 2 horas',
+    title: 'ChatGPT o Claude: qué asistente elegir según tu uso',
+    category: 'Comparativas',
+    summary: 'Diferencias reales en programación, escritura, documentos largos y precio.',
     link: '/blog/chatgpt-vs-claude-comparativa-2026',
   },
   {
     id: 2,
-    title: 'Claude 4 supera a GPT-4 en razonamiento matemático',
+    title: 'Primeros pasos con Claude de Anthropic',
     category: 'Anthropic',
-    hot: true,
-    time: 'Hace 4 horas',
+    summary: 'Cómo crear cuenta, escribir buenos prompts y sacarle partido desde el primer día.',
     link: '/blog/tutorial-claude-espanol-guia-completa-2026',
   },
   {
     id: 3,
-    title: 'Midjourney V7: imágenes fotorrealistas indistinguibles de fotos reales',
-    category: 'Imágenes IA',
-    hot: false,
-    time: 'Hace 6 horas',
-    link: '/blog/mejores-herramientas-ia-gratis-2026',
+    title: 'Programar más rápido con IA',
+    category: 'Tutoriales',
+    summary: 'Flujos de trabajo y prompts para depurar, refactorizar y documentar código.',
+    link: '/blog/claude-programacion-tutorial-2026',
   },
   {
     id: 4,
-    title: 'Google Gemini 2.0 ya disponible gratis para todos',
-    category: 'Google',
-    hot: true,
-    time: 'Hace 8 horas',
-    link: '/blog/mejores-herramientas-ia-gratis-2026',
-  },
-  {
-    id: 5,
-    title: 'Sora de OpenAI genera videos de 1 minuto en calidad 4K',
-    category: 'Video IA',
-    hot: false,
-    time: 'Hace 10 horas',
-    link: '/blog/mejores-herramientas-ia-gratis-2026',
-  },
-  {
-    id: 6,
-    title: 'Europa aprueba regulación IA: lo que cambia para usuarios',
-    category: 'Regulación',
-    hot: false,
-    time: 'Hace 12 horas',
-    link: '/blog/mejores-herramientas-ia-gratis-2026',
-  },
-];
-
-const articles = [
-  {
-    slug: 'chatgpt-vs-claude-comparativa-2026',
-    title: 'ChatGPT vs Claude 2026: ¿Cuál elegir?',
-    excerpt: 'Comparativa completa actualizada de los dos gigantes de la IA',
-    category: 'Comparativas',
-    readTime: '8 min',
-  },
-  {
-    slug: 'mejores-herramientas-ia-gratis-2026',
-    title: 'Top 50 Herramientas IA Gratis',
-    excerpt: 'Las mejores herramientas de IA sin pagar un euro',
+    title: 'Las mejores herramientas de IA que puedes usar gratis',
     category: 'Recursos',
-    readTime: '12 min',
-  },
-  {
-    slug: 'claude-programacion-tutorial-2026',
-    title: 'Programar con Claude: Guía Completa',
-    excerpt: 'Aprende a usar Claude para código como un pro',
-    category: 'Tutoriales',
-    readTime: '10 min',
+    summary: 'Texto, imagen, vídeo y productividad sin pagar un euro.',
+    link: '/blog/mejores-herramientas-ia-gratis-2026',
   },
 ];
 
@@ -99,6 +58,7 @@ const categoryColors: Record<string, string> = {
 };
 
 export default function NoticiasPage() {
+  const articles = getSortedArticles().slice(0, 3);
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
@@ -111,7 +71,7 @@ export default function NoticiasPage() {
                 Actualidad IA
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 leading-tight">
-                La IA revoluciona 2026
+                Actualidad y guías de IA en español
               </h1>
               <p className="text-lg text-slate-600 mb-6">
                 Las últimas novedades en inteligencia artificial, herramientas gratis y tutoriales para aprovechar la tecnología que está cambiando el mundo.
@@ -165,37 +125,24 @@ export default function NoticiasPage() {
         </div>
       </section>
 
-      {/* Trending News */}
+      {/* Temas clave */}
       <section className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold text-slate-900">
-              Trending en IA
-            </h2>
-            <span className="text-sm text-slate-500">Actualizado cada hora</span>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {trendingNews.map((news) => (
+          <h2 className="text-2xl font-bold text-slate-900 mb-8">Temas clave en IA</h2>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {keyTopics.map((topic) => (
               <Link
-                key={news.id}
-                href={news.link}
+                key={topic.id}
+                href={topic.link}
                 className="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-lg hover:border-slate-300 transition-all group"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <span className={`text-xs font-semibold px-2.5 py-1 rounded ${categoryColors[news.category] || 'bg-slate-100 text-slate-600'}`}>
-                    {news.category}
-                  </span>
-                  {news.hot && (
-                    <span className="text-xs font-semibold text-red-600 bg-red-50 px-2.5 py-1 rounded">
-                      HOT
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition mb-3 line-clamp-2">
-                  {news.title}
+                <span className={`text-xs font-semibold px-2.5 py-1 rounded ${categoryColors[topic.category] || 'bg-slate-100 text-slate-600'}`}>
+                  {topic.category}
+                </span>
+                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition mt-3 mb-2">
+                  {topic.title}
                 </h3>
-                <span className="text-sm text-slate-500">{news.time}</span>
+                <p className="text-sm text-slate-600">{topic.summary}</p>
               </Link>
             ))}
           </div>
@@ -230,7 +177,7 @@ export default function NoticiasPage() {
                 <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition mb-2">
                   {article.title}
                 </h3>
-                <p className="text-slate-600 mb-4">{article.excerpt}</p>
+                <p className="text-slate-600 mb-4">{article.description}</p>
                 <span className="text-blue-600 font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all text-sm">
                   Leer artículo
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

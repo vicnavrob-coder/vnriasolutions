@@ -3,21 +3,52 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { SITE_URL } from "@/lib/blog";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: "VNR IA Solutions - Domina la Inteligencia Artificial",
-  description: "Aprende a usar ChatGPT y Claude como un profesional. Tutoriales, prompts, tienda de productos digitales y accesorios tech.",
-  keywords: "ChatGPT, Claude, IA, inteligencia artificial, prompts, tutoriales, tienda",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "VNR IA Solutions - Domina la Inteligencia Artificial",
+    template: "%s | VNR IA Solutions",
+  },
+  description:
+    "Aprende a usar ChatGPT, Claude y las mejores herramientas de IA. Tutoriales y comparativas en español, prompts profesionales y accesorios tech.",
+  keywords: ["ChatGPT", "Claude", "IA", "inteligencia artificial", "prompts", "tutoriales IA", "herramientas IA"],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "VNR IA Solutions",
-    description: "Prompts profesionales, cursos y herramientas de IA",
+    title: "VNR IA Solutions - Domina la Inteligencia Artificial",
+    description: "Tutoriales, comparativas y prompts profesionales de IA en español.",
     type: "website",
     locale: "es_ES",
-    url: "https://vnriasolutions.com",
+    url: SITE_URL,
+    siteName: "VNR IA Solutions",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "VNR IA Solutions",
+    description: "Tutoriales, comparativas y prompts profesionales de IA en español.",
+  },
+  robots: { index: true, follow: true },
 };
+
+const siteSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "VNR IA Solutions",
+    url: SITE_URL,
+    email: "VNR.IAsolutions@gmail.com",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "VNR IA Solutions",
+    url: SITE_URL,
+    inLanguage: "es-ES",
+  },
+];
 
 export default function RootLayout({
   children,
@@ -28,6 +59,10 @@ export default function RootLayout({
     <html lang="es">
       <head>
         <GoogleAnalytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+        />
       </head>
       <body className="antialiased bg-white text-slate-900">
         <Navbar />

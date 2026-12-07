@@ -13,10 +13,17 @@ export default function Navbar() {
     { href: '/tienda', label: 'Tienda' },
     { href: '/tienda/accesorios', label: 'Accesorios' },
     { href: '/blog', label: 'Blog' },
-    { href: '/noticias', label: 'Noticias' },
+    { href: '/noticias', label: 'Actualidad' },
   ];
 
   const closeMenu = () => setIsOpen(false);
+
+  // Activo también en subpáginas (/blog/slug), salvo "Tienda" frente a "Accesorios"
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href === '/tienda') return pathname === '/tienda' || (pathname.startsWith('/tienda/') && !pathname.startsWith('/tienda/accesorios'));
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] bg-white/95 backdrop-blur-sm border-b border-slate-200">
@@ -36,7 +43,7 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
-                  pathname === link.href
+                  isActive(link.href)
                     ? 'text-blue-600'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
@@ -59,6 +66,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
             className="md:hidden text-slate-600 p-2 -mr-2"
             aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
@@ -88,7 +96,7 @@ export default function Navbar() {
               href={link.href}
               onClick={closeMenu}
               className={`block py-3 text-base font-medium border-b border-slate-100 last:border-0 ${
-                pathname === link.href ? 'text-blue-600' : 'text-slate-600'
+                isActive(link.href) ? 'text-blue-600' : 'text-slate-600'
               }`}
             >
               {link.label}

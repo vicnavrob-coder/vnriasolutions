@@ -6,7 +6,7 @@ import { categories } from '@/lib/categories';
 import BuyButton from '@/components/BuyButton';
 
 export const metadata: Metadata = {
-  title: 'Tienda - Productos de IA | VNR IA Solutions',
+  title: 'Tienda de productos de IA: prompts, cursos y plantillas',
   description: 'Explora nuestra colección de prompts, cursos, ebooks y herramientas de IA para profesionales y empresas.',
   openGraph: {
     title: 'Tienda | VNR IA Solutions',
