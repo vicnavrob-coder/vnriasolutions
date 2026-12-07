@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://vnriasolutions.vercel.app/sitemap.xml
+Sitemap: https://vnriasolutions.com/sitemap.xml
 
 # Bloquear rutas internas
 Disallow: /api/
