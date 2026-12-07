@@ -270,22 +270,28 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords para buscar productos TECH - solo electrónica
+// Keywords para buscar productos TECH - más variedad y más genéricos
 const TECH_SEARCH_KEYWORDS = [
-  'bluetooth earbuds',
-  'wireless headphones',
-  'webcam',
-  'mechanical keyboard',
-  'gaming mouse',
-  'usb charger',
+  'bluetooth',
+  'wireless',
+  'earbuds',
+  'headphones',
+  'speaker',
+  'charger',
+  'usb',
+  'phone stand',
   'phone holder',
   'smartwatch',
-  'microphone',
-  'led lamp desk',
+  'watch band',
+  'keyboard',
+  'mouse pad',
+  'led light',
+  'desk lamp',
   'power bank',
-  'speaker bluetooth',
-  'ring light',
-  'tripod phone',
+  'cable',
+  'adapter',
+  'case phone',
+  'screen protector',
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -296,16 +302,15 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
   }
 
   const allProducts: CJProduct[] = [];
-  const productsPerKeyword = Math.ceil((limit * 2) / TECH_SEARCH_KEYWORDS.length);
 
-  // Buscar SOLO por keywords tech - no productos generales
+  // Buscar por cada keyword con más productos
   for (const keyword of TECH_SEARCH_KEYWORDS) {
-    if (allProducts.length >= limit * 3) break; // Traer más para filtrar después
+    if (allProducts.length >= limit * 4) break; // Traer bastantes más para filtrar
 
     try {
       const params = new URLSearchParams({
         pageNum: '1',
-        pageSize: String(productsPerKeyword),
+        pageSize: '10', // 10 por keyword
         productNameEn: keyword,
       });
 
@@ -323,8 +328,8 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
         if (data.result && data.code === 200 && data.data.list) {
           const validProducts = data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            // Filtrar por precio razonable para tech
-            return price > 1 && price < 80;
+            // Filtrar por precio razonable
+            return price > 0.5 && price < 100;
           });
           allProducts.push(...validProducts);
         }
@@ -339,8 +344,22 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     new Map(allProducts.map(p => [p.pid, p])).values()
   );
 
+  // Filtrar solo productos que parecen tech por categoría o nombre
+  const techProducts = uniqueProducts.filter(p => {
+    const name = (p.productNameEn || '').toLowerCase();
+    const cat = (p.categoryName || '').toLowerCase();
+    // Keywords que indican producto tech
+    const techIndicators = ['bluetooth', 'wireless', 'usb', 'phone', 'charger', 'speaker',
+      'earbuds', 'headphone', 'keyboard', 'mouse', 'led', 'light', 'cable', 'adapter',
+      'power', 'stand', 'holder', 'watch', 'screen', 'case', 'electronics', 'audio'];
+    return techIndicators.some(ind => name.includes(ind) || cat.includes(ind));
+  });
+
+  // Si hay suficientes tech, usar esos; si no, usar todos
+  const finalProducts = techProducts.length >= limit ? techProducts : uniqueProducts;
+
   // Ordenar por listingCount (popularidad) y limitar
-  return uniqueProducts
+  return finalProducts
     .sort((a, b) => (b.listingCount || 0) - (a.listingCount || 0))
     .slice(0, limit);
 }
