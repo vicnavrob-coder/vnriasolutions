@@ -270,23 +270,28 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords PROBADOS que devuelven productos de CJ (20 cada uno)
+// Keywords PROBADOS que devuelven productos de CJ
 const TECH_SEARCH_KEYWORDS = [
   'bluetooth',    // auriculares, speakers
   'headphone',    // auriculares
   'TWS',          // earbuds true wireless
   'earbuds',      // auriculares
-  'mouse',        // ratones gaming
-  'lamp',         // lámparas LED
-  'light',        // luces, ring lights
-  'camera',       // webcams, cámaras
+  'mouse',        // ratones
+  'lamp',         // lámparas
+  'light',        // luces
+  'camera',       // cámaras
   'tripod',       // trípodes
-  'hub',          // USB hubs
-  'monitor',      // monitores, soportes
-  'usb',          // cables, cargadores
-  'gaming',       // accesorios gaming
-  'phone',        // accesorios teléfono
-  'tablet',       // accesorios tablet
+  'hub',          // hubs USB
+  'monitor',      // monitores
+  'usb',          // cables
+  'gaming',       // gaming
+  'phone',        // teléfono
+  'tablet',       // tablet
+  'LED',          // luces LED
+  'ring',         // ring lights
+  'stand',        // soportes
+  'holder',       // soportes
+  'projector',    // proyectores
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
