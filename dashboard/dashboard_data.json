@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-06 11:00:48",
+  "updated_at": "2026-12-07 02:46:59",
   "site_status": [
     {
       "url": "https://vnriasolutions.vercel.app",
       "status": 200,
       "ok": true,
-      "time_ms": 636
+      "time_ms": 79
     },
     {
       "url": "https://vnriasolutions.vercel.app/tienda",
       "status": 200,
       "ok": true,
-      "time_ms": 364
+      "time_ms": 85
     },
     {
       "url": "https://vnriasolutions.vercel.app/tienda/accesorios",
       "status": 200,
       "ok": true,
-      "time_ms": 208
+      "time_ms": 98
     },
     {
       "url": "https://vnriasolutions.vercel.app/blog",
       "status": 200,
       "ok": true,
-      "time_ms": 306
+      "time_ms": 88
     }
   ],
   "stripe": {
@@ -51,10 +51,11 @@
       "blog": "/blog"
     },
     "products_digital": 16,
-    "products_physical": 19
+    "products_physical_cj": 20,
+    "cj_api_ok": true
   },
   "health": {
     "site_ok": true,
-    "avg_response_ms": 378
+    "avg_response_ms": 88
   }
 }

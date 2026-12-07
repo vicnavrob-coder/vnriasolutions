@@ -1,0 +1,11 @@
+# VNR IA Solutions - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://vnriasolutions.vercel.app/sitemap.xml
+
+# Bloquear rutas internas
+Disallow: /api/
+Disallow: /_next/
+Disallow: /checkout/cancel

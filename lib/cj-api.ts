@@ -270,6 +270,20 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
+// Keywords para buscar productos tech directamente
+const TECH_SEARCH_KEYWORDS = [
+  'bluetooth earbuds',
+  'wireless headphones',
+  'webcam hd',
+  'mechanical keyboard',
+  'gaming mouse',
+  'usb charger',
+  'led desk lamp',
+  'phone holder',
+  'smartwatch',
+  'microphone usb',
+];
+
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
   const accessToken = process.env.CJ_ACCESS_TOKEN;
 
@@ -277,40 +291,49 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  // Buscar más productos para tener suficientes después del filtro
-  const pageSize = Math.min(100, limit * 5);
-  const params = new URLSearchParams({
-    pageNum: '1',
-    pageSize: pageSize.toString(),
-  });
+  const allProducts: CJProduct[] = [];
+  const productsPerKeyword = Math.ceil(limit / TECH_SEARCH_KEYWORDS.length) + 2;
 
-  const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
+  // Buscar productos por cada keyword tech
+  for (const keyword of TECH_SEARCH_KEYWORDS) {
+    if (allProducts.length >= limit * 2) break; // Ya tenemos suficientes
 
-  const response = await fetch(url, {
-    method: 'GET',
-    headers: {
-      'CJ-Access-Token': accessToken,
-    },
-  });
+    try {
+      const params = new URLSearchParams({
+        pageNum: '1',
+        pageSize: productsPerKeyword.toString(),
+        productNameEn: keyword,
+      });
 
-  if (!response.ok) {
-    throw new Error(`CJ API error: ${response.status} ${response.statusText}`);
+      const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
+
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'CJ-Access-Token': accessToken,
+        },
+      });
+
+      if (response.ok) {
+        const data: CJProductListResponse = await response.json();
+        if (data.result && data.code === 200 && data.data.list) {
+          // Filtrar solo productos con precio válido
+          const validProducts = data.data.list.filter(p => parseCJPrice(p.sellPrice) > 0);
+          allProducts.push(...validProducts);
+        }
+      }
+    } catch (error) {
+      console.error(`Error searching for ${keyword}:`, error);
+    }
   }
 
-  const data: CJProductListResponse = await response.json();
-
-  if (!data.result || data.code !== 200) {
-    throw new Error(`CJ API error: ${data.message}`);
-  }
-
-  // Filtrar productos tech con precio válido
-  const techProducts = data.data.list.filter(product => {
-    const price = parseCJPrice(product.sellPrice);
-    return price > 0 && isTechProduct(product);
-  });
+  // Eliminar duplicados por pid
+  const uniqueProducts = Array.from(
+    new Map(allProducts.map(p => [p.pid, p])).values()
+  );
 
   // Ordenar por listingCount (popularidad) y limitar
-  return techProducts
+  return uniqueProducts
     .sort((a, b) => (b.listingCount || 0) - (a.listingCount || 0))
     .slice(0, limit);
 }

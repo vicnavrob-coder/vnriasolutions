@@ -220,8 +220,25 @@ def get_customers_and_orders(api_key):
         "total_orders": len(orders),
     }
 
+def get_cj_data():
+    """Obtener datos de CJ Dropshipping API"""
+    try:
+        # Trending products
+        r = requests.get("https://vnriasolutions.vercel.app/api/cj/trending", timeout=15)
+        if r.status_code == 200:
+            data = r.json()
+            return {
+                "trending_count": data.get("count", 0),
+                "trending_cached": data.get("cached", False),
+                "api_ok": data.get("success", False),
+            }
+    except Exception as e:
+        return {"error": str(e), "api_ok": False}
+    return {"api_ok": False}
+
 def get_site_summary():
     """Resumen del sitio"""
+    cj_data = get_cj_data()
     return {
         "domain": "vnriasolutions.vercel.app",
         "hosting": "Vercel",
@@ -231,7 +248,8 @@ def get_site_summary():
             "blog": "/blog",
         },
         "products_digital": 16,
-        "products_physical": 19,
+        "products_physical_cj": cj_data.get("trending_count", 0),
+        "cj_api_ok": cj_data.get("api_ok", False),
     }
 
 def main():
@@ -289,6 +307,8 @@ def main():
     print(f"   💵 Revenue mes: €{stripe_data.get('total_revenue', 0):.2f}")
     print(f"   👥 Total clientes: {customers_data.get('total_customers', 0)}")
     print(f"   🛒 Total pedidos: {customers_data.get('total_orders', 0)}")
+    print(f"   📦 Productos CJ: {data['summary'].get('products_physical_cj', 0)}")
+    print(f"   🔗 API CJ: {'✅ OK' if data['summary'].get('cj_api_ok') else '❌ Error'}")
 
 if __name__ == "__main__":
     main()
