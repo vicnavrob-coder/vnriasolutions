@@ -270,28 +270,16 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords VERIFICADOS - variados para minimizar duplicados
+// Keywords principales (pocos pero efectivos)
 const TECH_SEARCH_KEYWORDS = [
-  'headphone',    // auriculares over-ear
-  'TWS',          // earbuds true wireless
-  'mouse',        // ratones
-  'lamp',         // lámparas
-  'camera',       // cámaras
-  'tripod',       // trípodes
-  'hub',          // USB hubs
-  'monitor',      // monitores
-  'LED',          // luces LED
-  'stand',        // soportes
-  'projector',    // proyectores
-  'microphone',   // micrófonos
-  'charger',      // cargadores
-  'keyboard',     // teclados (nuevo)
-  'webcam',       // webcams (nuevo)
-  'power bank',   // baterías externas (nuevo)
-  'ring light',   // aro de luz (nuevo)
-  'desk',         // accesorios escritorio (nuevo)
-  'portable',     // portátiles (nuevo)
-  'wireless',     // inalámbricos (nuevo)
+  'bluetooth',
+  'headphone',
+  'mouse',
+  'lamp',
+  'camera',
+  'usb',
+  'LED',
+  'charger',
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -301,12 +289,14 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
     throw new Error('CJ API credentials not configured');
   }
 
-  // Función para buscar por un keyword - pedir 25 por keyword para compensar duplicados
-  const searchByKeyword = async (keyword: string): Promise<CJProduct[]> => {
+  const allProducts: CJProduct[] = [];
+
+  // Buscar secuencialmente (evita rate limiting de CJ)
+  for (const keyword of TECH_SEARCH_KEYWORDS) {
     try {
       const params = new URLSearchParams({
         pageNum: '1',
-        pageSize: '25',
+        pageSize: '30', // Más productos por keyword
         productNameEn: keyword,
       });
 
@@ -322,44 +312,30 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
       if (response.ok) {
         const data: CJProductListResponse = await response.json();
         if (data.result && data.code === 200 && data.data.list) {
-          return data.data.list.filter(p => {
+          const validProducts = data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            // Productos con precio válido entre 1€ y 150€
             return price >= 1 && price <= 150;
           });
+          allProducts.push(...validProducts);
         }
       }
     } catch (error) {
       console.error(`Error searching for ${keyword}:`, error);
     }
-    return [];
-  };
 
-  // Ejecutar TODAS las búsquedas en paralelo
-  const results = await Promise.all(
-    TECH_SEARCH_KEYWORDS.map(kw => searchByKeyword(kw))
-  );
-
-  // Combinar todos los resultados
-  const allProducts = results.flat();
-
-  console.log(`CJ API: Total productos antes de filtrar: ${allProducts.length}`);
+    // Si ya tenemos suficientes, parar
+    if (allProducts.length >= limit * 3) break;
+  }
 
   // Eliminar duplicados por pid
   const uniqueProducts = Array.from(
     new Map(allProducts.map(p => [p.pid, p])).values()
   );
 
-  console.log(`CJ API: Productos únicos: ${uniqueProducts.length}`);
-
   // Ordenar por listingCount (popularidad) y limitar
-  const sorted = uniqueProducts
+  return uniqueProducts
     .sort((a, b) => (b.listingCount || 0) - (a.listingCount || 0))
     .slice(0, limit);
-
-  console.log(`CJ API: Devolviendo ${sorted.length} productos`);
-
-  return sorted;
 }
 
 export async function fetchProductDetails(pid: string): Promise<CJProductDetailResponse['data'] | null> {
