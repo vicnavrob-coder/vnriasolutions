@@ -4,7 +4,8 @@ import { fetchAndTransformTrendingProducts } from '@/lib/cj-api';
 // Cache de productos para evitar llamadas excesivas a CJ API
 let cachedProducts: any = null;
 let cacheTimestamp: number = 0;
-const CACHE_DURATION = 1000 * 60 * 60; // 1 hora
+const CACHE_DURATION = 1000 * 60 * 30; // 30 minutos (reducido para refrescar más)
+const CACHE_VERSION = 2; // Incrementar para invalidar cache antiguo
 
 export async function GET() {
   try {

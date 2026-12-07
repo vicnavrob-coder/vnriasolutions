@@ -270,18 +270,18 @@ function isTechProduct(product: CJProduct): boolean {
   );
 }
 
-// Keywords para buscar productos tech directamente
+// Keywords para buscar productos tech - más genéricos para más resultados
 const TECH_SEARCH_KEYWORDS = [
-  'bluetooth earbuds',
-  'wireless headphones',
-  'webcam hd',
-  'mechanical keyboard',
-  'gaming mouse',
-  'usb charger',
-  'led desk lamp',
-  'phone holder',
-  'smartwatch',
-  'microphone usb',
+  'bluetooth',
+  'wireless',
+  'usb',
+  'led',
+  'gaming',
+  'smart',
+  'portable',
+  'mini',
+  'digital',
+  'electronic',
 ];
 
 export async function fetchTrendingProducts(limit: number = 20): Promise<CJProduct[]> {
@@ -292,38 +292,74 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
   }
 
   const allProducts: CJProduct[] = [];
-  const productsPerKeyword = Math.ceil(limit / TECH_SEARCH_KEYWORDS.length) + 2;
 
-  // Buscar productos por cada keyword tech
-  for (const keyword of TECH_SEARCH_KEYWORDS) {
-    if (allProducts.length >= limit * 2) break; // Ya tenemos suficientes
+  // Estrategia 1: Traer productos generales (sin filtro) - esto da más resultados
+  try {
+    const params = new URLSearchParams({
+      pageNum: '1',
+      pageSize: '50',
+    });
 
-    try {
-      const params = new URLSearchParams({
-        pageNum: '1',
-        pageSize: productsPerKeyword.toString(),
-        productNameEn: keyword,
-      });
+    const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
 
-      const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'CJ-Access-Token': accessToken,
+      },
+    });
 
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'CJ-Access-Token': accessToken,
-        },
-      });
-
-      if (response.ok) {
-        const data: CJProductListResponse = await response.json();
-        if (data.result && data.code === 200 && data.data.list) {
-          // Filtrar solo productos con precio válido
-          const validProducts = data.data.list.filter(p => parseCJPrice(p.sellPrice) > 0);
-          allProducts.push(...validProducts);
-        }
+    if (response.ok) {
+      const data: CJProductListResponse = await response.json();
+      if (data.result && data.code === 200 && data.data.list) {
+        const validProducts = data.data.list.filter(p => {
+          const price = parseCJPrice(p.sellPrice);
+          return price > 0 && price < 100; // Rango de precio razonable
+        });
+        allProducts.push(...validProducts);
       }
-    } catch (error) {
-      console.error(`Error searching for ${keyword}:`, error);
+    }
+  } catch (error) {
+    console.error('Error fetching general products:', error);
+  }
+
+  // Estrategia 2: Si no tenemos suficientes, buscar por keywords
+  if (allProducts.length < limit) {
+    for (const keyword of TECH_SEARCH_KEYWORDS) {
+      if (allProducts.length >= limit * 2) break;
+
+      try {
+        const params = new URLSearchParams({
+          pageNum: '1',
+          pageSize: '10',
+          productNameEn: keyword,
+        });
+
+        const url = `https://developers.cjdropshipping.com/api2.0/v1/product/list?${params}`;
+
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'CJ-Access-Token': accessToken,
+          },
+        });
+
+        if (response.ok) {
+          const data: CJProductListResponse = await response.json();
+          if (data.result && data.code === 200 && data.data.list) {
+            const validProducts = data.data.list.filter(p => {
+              const price = parseCJPrice(p.sellPrice);
+              return price > 0 && price < 100;
+            });
+            allProducts.push(...validProducts);
+          }
+        }
+
+        // Pequeña pausa para no saturar la API
+        await new Promise(resolve => setTimeout(resolve, 100));
+      } catch (error) {
+        console.error(`Error searching for ${keyword}:`, error);
+      }
     }
   }
 
