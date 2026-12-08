@@ -253,9 +253,16 @@ const TECH_CATEGORY_KEYWORDS = [
   'storage', 'holder', 'stand',
 ];
 
+// Productos que entran por palabras como "usb" o "led" pero no encajan en una
+// tienda de accesorios tech (ropa calefactable, muebles, mascotas, belleza...)
+const NON_TECH_PATTERN =
+  /\b(shawl|blanket|scarf|vest|jacket|coat|sweater|hoodie|shirt|dress|pants|socks?|gloves?|hat|cap|shoes?|slippers?|underwear|bra|clothing|apparel|gaming\s*desk|computer\s*desk|standing\s*desk|dining\s*table|coffee\s*table|chair|sofa|bed|mattress|cabinet|shelf|wardrobe|curtain|carpet|rug|pet|dog|cat|bird|aquarium|fish\s*tank|makeup|cosmetic|nail|hair|wig|eyelash|jewelry|necklace|earrings?|pendant|toy|doll|costume|christmas\s*tree|wedding|sex|adult|massager?|e-?cigarette|vape|knife|weapon|car\s*seat|uk\s*plug|us\s*plug|electric\s*vehicle|ev\s*charg\w*|jump\s*starter|j\s*ump\s*starter)\b/i;
+
 function isTechProduct(product: CJProduct): boolean {
   const categoryLower = (product.categoryName || '').toLowerCase();
   const nameLower = (product.productNameEn || '').toLowerCase();
+
+  if (NON_TECH_PATTERN.test(nameLower) || NON_TECH_PATTERN.test(categoryLower)) return false;
 
   return TECH_CATEGORY_KEYWORDS.some(keyword =>
     categoryLower.includes(keyword) || nameLower.includes(keyword)
@@ -306,7 +313,7 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
         if (data.result && data.code === 200 && data.data.list) {
           const validProducts = data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            return price >= 1 && price <= 150;
+            return price >= 1 && price <= 150 && isTechProduct(p);
           });
           allProducts.push(...validProducts);
         }
