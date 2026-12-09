@@ -25,6 +25,18 @@ const nextConfig = {
       { source: '/gracias-bundle.html', destination: '/tienda', permanent: true },
       { source: '/gracias-curso.html', destination: '/tienda', permanent: true },
       { source: '/gracias-megabundle.html', destination: '/tienda', permanent: true },
+      { source: '/casos-exito.html', destination: '/tienda', permanent: true },
+      { source: '/referidos.html', destination: '/tienda', permanent: true },
+      { source: '/sobre-nosotros.html', destination: '/', permanent: true },
+      // Enlaces internos rotos de las páginas antiguas
+      { source: '/affiliate-disclosure', destination: '/affiliate-disclosure.html', permanent: true },
+      { source: '/privacy-policy', destination: '/legal/privacidad', permanent: true },
+      { source: '/terminos', destination: '/legal/condiciones', permanent: true },
+      { source: '/comparadores', destination: '/blog', permanent: true },
+      { source: '/herramientas', destination: '/blog', permanent: true },
+      { source: '/tutoriales', destination: '/blog', permanent: true },
+      { source: '/productos/:slug(50-prompts|50-prompts-chatgpt)', destination: '/tienda/producto/50-prompts-chatgpt-basicos', permanent: true },
+      { source: '/productos/:path*', destination: '/tienda', permanent: true },
     ];
   },
 }

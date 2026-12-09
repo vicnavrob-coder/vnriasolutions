@@ -502,36 +502,12 @@
         </div>
     </section>
 
-    <section class="testimonials">
-        <div class="container">
-            <h2>Lo Que Dicen Nuestros Clientes</h2>
-            <p class="section-subtitle">Empresas que ya usan IA con nosotros</p>
-            <div class="testimonial-grid">
-                <div class="testimonial">
-                    <p class="testimonial-text">"El chatbot que nos implementaron redujo un 60% las consultas repetitivas. El equipo de soporte ahora se enfoca en casos complejos."</p>
-                    <p class="testimonial-author">María García</p>
-                    <p class="testimonial-role">CEO, TechStartup BCN</p>
-                </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"La automatización de reportes nos ahorra 15 horas semanales. ROI recuperado en el primer mes."</p>
-                    <p class="testimonial-author">Carlos Ruiz</p>
-                    <p class="testimonial-role">Director Operaciones, LogiTrans</p>
-                </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"El workshop de IA para el equipo fue revelador. Ahora todos usan ChatGPT de forma productiva."</p>
-                    <p class="testimonial-author">Ana Martínez</p>
-                    <p class="testimonial-role">HR Manager, Consultoría XYZ</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="contact" id="contacto">
         <div class="container">
             <h2>Solicita tu Consulta Gratis</h2>
             <p class="section-subtitle">15 minutos. Sin compromiso. Hablamos de tu negocio.</p>
             <div class="contact-box">
-                <form action="https://formspree.io/f/xpwzgkqd" method="POST">
+                <form id="consulta-form">
                     <div class="form-group">
                         <label for="name">Nombre *</label>
                         <input type="text" id="name" name="name" required>
@@ -561,9 +537,24 @@
                         <label for="message">¿En qué podemos ayudarte?</label>
                         <textarea id="message" name="message" placeholder="Cuéntanos brevemente tu situación..."></textarea>
                     </div>
-                    <input type="hidden" name="_subject" value="[VNR Servicios] Nueva consulta">
                     <button type="submit" class="btn btn-primary btn-submit">Solicitar Consulta Gratis →</button>
                 </form>
+                <p style="margin-top:1rem;font-size:.9rem;color:#64748b">Se abrirá tu programa de correo con la consulta lista para enviar a VNR.IAsolutions@gmail.com. También puedes escribirnos por <a href="https://wa.me/41799456000">WhatsApp</a>.</p>
+                <script>
+                document.getElementById('consulta-form').addEventListener('submit', function (e) {
+                  e.preventDefault();
+                  var f = e.target, v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
+                  var body = 'Nombre: ' + v('name') + '
+Email: ' + v('email') + '
+Empresa: ' + v('company') +
+                    '
+Servicio: ' + v('service') + '
+
+' + v('message');
+                  window.location.href = 'mailto:VNR.IAsolutions@gmail.com?subject=' +
+                    encodeURIComponent('[VNR Servicios] Consulta de ' + v('name')) + '&body=' + encodeURIComponent(body);
+                });
+                </script>
             </div>
         </div>
     </section>

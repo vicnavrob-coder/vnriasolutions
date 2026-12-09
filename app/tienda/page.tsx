@@ -114,7 +114,7 @@ export default function TiendaPage() {
             {Object.values(sectors).map((sector) => (
               <Link
                 key={sector.id}
-                href={`/tienda/${sector.id}`}
+                href={`/tienda/${sector.slug}`}
                 className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md hover:border-slate-300 transition-all group"
               >
                 <span className="text-3xl mb-3 block">{sector.icon}</span>
