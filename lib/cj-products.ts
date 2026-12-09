@@ -55,7 +55,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shortDescription: 'Webcam 4K profesional para streaming',
     price: 108.99,
     costPrice: 39.50,
-    originalPrice: 119.99,
     currency: 'EUR',
     cjSku: 'CJYD3537210',
     cjPid: '2610300358271602700',

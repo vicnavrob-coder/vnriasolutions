@@ -22,9 +22,10 @@ export const articles: BlogArticle[] = [
     slug: 'chatgpt-vs-claude-comparativa-2026',
     title: 'ChatGPT vs Claude: Comparativa Completa 2026',
     description:
-      'Análisis detallado comparando ChatGPT y Claude. Descubre cuál es mejor para programación, escritura, análisis de documentos y más.',
+      'ChatGPT (GPT-6) vs Claude (Opus 5.5, Sonnet 5.5): modelos, precios, contexto, búsqueda web, imágenes, código y privacidad. Comparativa actualizada a diciembre de 2026.',
     date: '2026-11-08',
-    readTime: '12 min',
+    updated: '2026-12-09',
+    readTime: '15 min',
     category: 'Comparativas',
     keywords: ['chatgpt vs claude', 'comparativa chatgpt claude', 'mejor ia 2026', 'claude vs gpt'],
   },

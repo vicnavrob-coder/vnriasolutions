@@ -1,593 +1,541 @@
 # ChatGPT vs Claude: Comparativa Completa 2026
 
-**Última actualización:** Noviembre 2026
+**Última actualización:** Diciembre 2026
 
-La inteligencia artificial conversacional ha evolucionado dramáticamente en 2026. ChatGPT y Claude son las dos herramientas líderes del mercado, pero **¿cuál es mejor para tus necesidades?**
+2026 ha sido un año frenético para la inteligencia artificial conversacional. OpenAI ha lanzado la familia **GPT-6** y Anthropic ha estrenado **Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 y Fable 5.2**. ChatGPT y Claude siguen siendo las dos herramientas de referencia, pero **¿cuál encaja mejor contigo?**
 
-En esta comparativa completa analizamos ambas herramientas en profundidad para ayudarte a tomar la mejor decisión.
+En esta comparativa revisamos modelos, planes, precios, funciones y privacidad con la información oficial disponible a diciembre de 2026, para que puedas decidir con datos y no con opiniones de hace un año.
 
 ## Resumen Ejecutivo: ¿Cuál Elegir?
 
 **Elige ChatGPT si:**
-- Necesitas búsqueda web integrada
-- Quieres generar imágenes con DALL-E
-- Buscas la IA más popular con mayor comunidad
-- Necesitas plugins y extensiones
-- Prefieres mejor soporte en español
+- Quieres **generar y editar imágenes** dentro del propio chat (ChatGPT Images 2.6)
+- Buscas un plan barato intermedio entre gratis y 20 $ (ChatGPT **Go**)
+- Usas mucho el **modo de voz** o quieres funciones como tareas programadas y GPT personalizados
+- Te interesa **Codex**, el agente de programación de OpenAI, incluido en los planes de pago
+- Prefieres la herramienta con mayor comunidad y más tutoriales en español
 
 **Elige Claude si:**
-- Trabajas con documentos largos (hasta 200K tokens)
-- Necesitas análisis profundo y razonamiento complejo
-- Valoras respuestas más precisas y menos "alucinaciones"
-- Programas código complejo
-- Priorizas privacidad (Claude Pro no usa tus datos para entrenamiento)
+- Trabajas con **documentos o proyectos muy largos** (ventana de contexto de hasta 1 millón de tokens, según el modelo)
+- Programas a diario y quieres **Claude Code** incluido desde el plan Pro
+- Necesitas análisis detallado, redacción larga y estructurada o revisión de código
+- Quieres búsqueda web y memoria **también en el plan gratuito**
+- Usas Claude en equipo y te interesa que, por defecto, **no se entrene con los datos** de los planes Team y Enterprise
 
 ## Tabla Comparativa Rápida
 
-| Característica | ChatGPT (GPT-4) | Claude (Opus 4.5) | Ganador |
-|---------------|-----------------|-------------------|---------|
-| **Ventana de contexto** | 128,000 tokens | 200,000 tokens | 🏆 Claude |
-| **Búsqueda web** | ✅ Sí | ❌ No | 🏆 ChatGPT |
-| **Generación imágenes** | ✅ DALL-E 3 | ❌ No | 🏆 ChatGPT |
-| **Análisis documentos** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | 🏆 Claude |
-| **Programación** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | 🤝 Empate |
-| **Precisión** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | 🏆 Claude |
-| **Velocidad respuesta** | Rápido | Muy rápido | 🏆 Claude |
-| **Español** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | 🏆 ChatGPT |
-| **Precio** | $20/mes | $20/mes | 🤝 Empate |
-| **Privacidad** | Media | Alta | 🏆 Claude |
-| **Plugins/Extensiones** | ✅ Muchos | ❌ Limitados | 🏆 ChatGPT |
-| **API disponible** | ✅ Sí | ✅ Sí | 🤝 Empate |
+| Característica | ChatGPT | Claude |
+|---------------|---------|--------|
+| **Modelos disponibles en la app** | GPT-6 (Sol en planes de pago, Luna en Free y Go) | Sonnet 5.5 (también gratis); Opus 5.5 y Fable 5.2 según el plan |
+| **Modelo más potente** | GPT-6 Astra / GPT-6.2 Sol (Plus y Pro) | Fable 5.2 (Max, Team premium, Enterprise; en Pro con créditos de uso) |
+| **Ventana de contexto en la app** | De 27K (Free) a 400K tokens (Pro, modo razonamiento) | Hasta 1M tokens, según el modelo, en todos los planes |
+| **Búsqueda web** | Sí, también gratis | Sí, también gratis |
+| **Generación de imágenes** | Sí (ChatGPT Images 2.6) | No genera imágenes; crea gráficos, diagramas y visuales interactivos |
+| **Voz** | Sí (limitada en Free, ilimitada en Pro) | Sí (apps móviles y Apple Watch) |
+| **Memoria** | Sí (limitada en Free) | Sí, en todos los planes |
+| **Agente de programación** | Codex (limitado en Free/Go) | Claude Code (desde Pro) |
+| **Plan de entrada de pago** | Go: 8 $/mes | Pro: 20 $/mes (17 $/mes anual) |
+| **Plan estándar** | Plus: 20 $/mes | Pro: 20 $/mes |
+| **Planes avanzados** | Pro 100, Pro 200 y Pro 500 ($/mes) | Max 100 $/mes, Ultra 200 $/mes |
+| **Entrenamiento con tus datos (planes personales)** | Activado salvo que lo desactives | Lo eliges tú en la configuración |
+| **Anuncios** | Pueden aparecer en Free y Go | No |
+| **API disponible** | Sí | Sí |
 
-## 1. Capacidad de Contexto: Claude Gana
+*Precios en dólares según las páginas oficiales. En España el importe final se muestra en euros y puede variar por el IVA.*
 
-### ChatGPT (GPT-4)
-- **Contexto:** 128,000 tokens (~96,000 palabras)
-- Suficiente para la mayoría de conversaciones
-- Puede procesar documentos de hasta ~100 páginas
+## 1. Modelos Disponibles en Diciembre de 2026
 
-### Claude (Opus 4.5)
-- **Contexto:** 200,000 tokens (~150,000 palabras)
-- **56% más capacidad** que GPT-4
-- Puede procesar libros enteros, contratos largos, bases de código completas
+### ChatGPT (OpenAI)
+- **GPT-6 Astra** se presentó el 3 de septiembre de 2026 como el modelo más capaz de OpenAI.
+- Desde el 7 de octubre de 2026, **GPT-6 es el modelo de la pestaña de chat**: funciona con **GPT-6 Sol** en Plus, Pro, Business y Enterprise, y con **GPT-6 Luna** en Free y Go.
+- En Plus el selector incluye además GPT-6.2 Sol, GPT-6 Astra y GPT-5.6 Sol/Terra. OpenAI prevé retirar GPT-5.6 Sol del chat el 23 de diciembre de 2026.
+- GPT-4, GPT-4o y GPT-3.5 ya no forman parte de la oferta actual de ChatGPT.
 
-**Ejemplo práctico:**
-- ChatGPT: Analiza un PDF de 80 páginas sin problemas
-- Claude: Analiza un PDF de 150 páginas + mantiene conversación sobre él
+### Claude (Anthropic)
+- **Claude Opus 5.5** (22 de septiembre de 2026): el modelo recomendado para programación agéntica y trabajo profesional complejo.
+- **Claude Sonnet 5.5** (finales de septiembre de 2026): disponible para cualquier usuario en claude.ai, la web y las apps de iOS y Android, también en el plan gratuito.
+- **Claude Haiku 5.5** (7 de octubre de 2026): el modelo pequeño, rápido y económico.
+- **Claude Fable 5.2** (9 de noviembre de 2026): el modelo más capaz de Anthropic para trabajo técnico; según la propia Anthropic, un paso por encima de Opus 5.5 en casi todas las capacidades evaluadas.
 
-**Ganador:** 🏆 **Claude** - Si trabajas con documentos largos o conversaciones extensas, Claude es superior.
+**Conclusión:** los dos fabricantes tienen ahora una gama escalonada (modelo rápido, modelo estándar y modelo tope de gama). Lo importante ya no es "GPT-4 contra Claude", sino **qué modelo te da cada plan**.
 
-## 2. Búsqueda Web e Información Actualizada
+## 2. Capacidad de Contexto
+
+La ventana de contexto es la cantidad de texto (en tokens) que la IA puede tener en cuenta a la vez: tu conversación, los documentos que subes y sus propias respuestas.
 
 ### ChatGPT
-- ✅ **Búsqueda web integrada** (desde 2023)
-- Acceso a noticias recientes
-- Puede verificar información en tiempo real
-- Cita fuentes cuando busca
+Según la página oficial de precios:
+- **Free:** 27K tokens en el modo Instant (unas 12 páginas de entrada)
+- **Go y Plus:** 54K tokens en Instant y **256K tokens** en modo razonamiento (unas 320 páginas)
+- **Pro:** 128K tokens en Instant y **400K tokens** en modo razonamiento (unas 680 páginas)
+
+### Claude
+- **Hasta 1 millón de tokens**, según el modelo, en todos los planes (incluido el gratuito), según la página de precios de Claude.
+- En la práctica esto permite trabajar con contratos largos, informes extensos o bases de código grandes en una sola conversación.
+
+**Ventaja:** **Claude**. Si trabajas con documentos largos o conversaciones extensas, su ventana de contexto es claramente mayor, sobre todo frente a los planes Free, Go y Plus de ChatGPT.
+
+## 3. Búsqueda Web e Información Actualizada
+
+Este es el cambio más importante respecto a versiones anteriores de esta comparativa: **los dos buscan en internet**.
+
+### ChatGPT
+- Búsqueda web incluida en todos los planes, también en el gratuito
+- Con GPT-6, OpenAI afirma que el modelo decide mejor cuándo buscar y que empieza antes las respuestas que necesitan búsqueda
+- **Deep research** (investigación profunda): limitada en Free y Go, ampliada en Plus y al máximo en Pro
+
+### Claude
+- **Búsqueda web incluida en todos los planes**, también en el gratuito
+- Función **Research** (investigación más extensa con varias búsquedas) en Pro y superiores
+- Cita las fuentes que consulta
 
 **Ejemplo:**
 ```
-Tú: ¿Cuál es el precio actual del Bitcoin?
-ChatGPT: [Busca en web] El precio actual del Bitcoin es $67,245 USD...
+Tú: ¿Qué novedades ha presentado OpenAI este mes?
+ChatGPT / Claude: [Buscan en la web] Estas son las novedades publicadas... (con enlaces a las fuentes)
 ```
 
-### Claude
-- ❌ **Sin acceso a internet**
-- Conocimiento hasta: Enero 2025
-- No puede verificar información actual
-- Necesitas darle los datos manualmente
+**Ventaja:** **Empate**. La idea de que "Claude no tiene internet" está desfasada. La diferencia real está en los límites de uso de cada plan.
 
-**Ejemplo:**
-```
-Tú: ¿Cuál es el precio actual del Bitcoin?
-Claude: No tengo acceso a internet. Mi conocimiento llega hasta enero 2025...
-```
+## 4. Programación y Código
 
-**Ganador:** 🏆 **ChatGPT** - Para información actualizada o noticias recientes, ChatGPT es imprescindible.
+**Los dos son herramientas de primer nivel para programar**, y en 2026 la batalla se ha trasladado del chat a los **agentes de programación**.
 
-## 3. Programación y Código
-
-**Ambos son EXCELENTES para programación.** La diferencia está en el estilo:
-
-### ChatGPT
-- Respuestas más rápidas y directas
-- Mejor para snippets pequeños
-- Gran comunidad (más ejemplos en internet)
-- Plugins como "Code Interpreter" para ejecutar código
+### ChatGPT y Codex
+- **Codex** es el agente de programación de OpenAI: uso limitado en Free y Go, incluido en Plus y ampliado en Pro
+- El plan Pro 100 (100 $/mes) nació precisamente para quienes usan Codex de forma intensiva
+- Dentro del chat, los modelos GPT-6 pueden escribir, explicar y depurar código
 
 **Fortalezas:**
-- Debugging rápido
-- Explicaciones paso a paso
-- Integración con GitHub Copilot
+- Ecosistema muy amplio y mucha documentación en internet
+- Codex disponible en varios entornos de desarrollo
+- Buen equilibrio entre chat, imágenes y código en un solo plan
 
-### Claude
-- Respuestas más detalladas y explicativas
-- Mejor para proyectos grandes y complejos
-- Menos propenso a errores sutiles
-- Excelente para refactorización y arquitectura
+### Claude y Claude Code
+- **Claude Code** es el agente de programación de Anthropic: trabaja en tu terminal, editor o app de escritorio, lee el proyecto, edita archivos y ejecuta comandos
+- Incluido desde el plan **Pro**; no está en el plan gratuito
+- Opus 5.5 está orientado a programación agéntica y Fable 5.2 a las tareas técnicas más exigentes
+- La ventana de contexto de hasta 1M tokens ayuda a trabajar con repositorios grandes
 
 **Fortalezas:**
-- Análisis de código complejo
-- Detección de bugs oscuros
-- Revisiones de código (code reviews)
-- Arquitectura de software
+- Proyectos grandes y refactorizaciones
+- Revisión de código y arquitectura
+- Explicaciones detalladas y estructuradas
 
-**Comparativa real:**
+**Ventaja:** **Empate**, según tu caso de uso:
+- **ChatGPT + Codex:** si ya pagas Plus y quieres programación, imágenes y voz en un solo plan
+- **Claude + Claude Code:** si programas a diario con proyectos grandes y valoras el contexto amplio
 
-#### Caso 1: "Escribe una función que calcule factorial"
-- **ChatGPT:** Respuesta en 3 segundos, código funcional
-- **Claude:** Respuesta en 3 segundos, código funcional + explicación + edge cases
+Los rankings de benchmarks cambian cada pocas semanas y muchos datos los publican los propios fabricantes. Lo mejor es probar los dos con tu propio código.
 
-**Resultado:** Empate en calidad, Claude más educativo.
-
-#### Caso 2: "Revisa este código de 500 líneas y encuentra el bug"
-- **ChatGPT:** Encuentra bugs obvios, puede pasar por alto casos edge
-- **Claude:** Encuentra bugs + sugiere mejoras de arquitectura
-
-**Resultado:** Claude ligeramente superior en análisis profundo.
-
-**Ganador:** 🤝 **Empate** - Depende de tu caso de uso:
-- ChatGPT: Desarrollo rápido, snippets, debugging simple
-- Claude: Proyectos complejos, arquitectura, análisis profundo
-
-## 4. Análisis de Documentos
+## 5. Análisis de Documentos
 
 ### ChatGPT
-- Sube PDFs, Word, Excel
-- Analiza bien documentos de hasta 100 páginas
-- Puede perder detalles en documentos muy largos
+- Sube PDF, Word, Excel, imágenes y otros archivos (la subida de archivos está incluida desde el plan Go)
+- Muy útil para resúmenes, tablas y análisis de datos
+- Con documentos muy largos, el límite real depende del contexto de tu plan (de 27K a 400K tokens)
 
 **Ejemplo de uso:**
 ```
-[Subes contrato de 50 páginas]
+[Subes un contrato de 50 páginas]
 Tú: Resume las cláusulas importantes
 
 ChatGPT: Las principales cláusulas son:
-1. Duración: 24 meses...
+1. Duración...
 2. Penalizaciones...
-[Resumen completo]
 ```
 
 ### Claude
-- Analiza documentos de hasta **200 páginas** sin perder detalle
-- Mejor retención de información en documentos largos
-- Más preciso en detalles específicos
+- Sube PDF, documentos y hojas de cálculo; además puede crear archivos (documentos, presentaciones y hojas de cálculo)
+- Con hasta 1M tokens de contexto puede trabajar con documentos muy extensos o varios a la vez
+- Los **Proyectos** (desde Pro) permiten guardar documentos de referencia para reutilizarlos en varias conversaciones
 
 **Ejemplo de uso:**
 ```
-[Subes tesis de 180 páginas]
-Tú: ¿Qué dice específicamente en el capítulo 7 sobre metodología?
+[Subes una tesis de 180 páginas]
+Tú: ¿Qué dice el capítulo 7 sobre la metodología?
 
-Claude: En el capítulo 7, página 127, el autor menciona...
-[Respuesta precisa con referencias exactas]
+Claude: En el capítulo 7, el autor explica que...
 ```
 
-**Ganador:** 🏆 **Claude** - Para análisis de documentos largos y precisión en detalles, Claude es superior.
+**Ventaja:** **Claude** para documentos largos o muchos documentos a la vez, por su mayor ventana de contexto. Para hojas de cálculo y análisis de datos rápidos, los dos funcionan muy bien.
 
-## 5. Creatividad y Generación de Contenido
+## 6. Creatividad, Imágenes y Generación de Contenido
 
 ### ChatGPT
-- Muy creativo para brainstorming
-- Tono más "humano" y casual
-- Mejor para marketing y copywriting
-- Puede generar imágenes con DALL-E 3
+- Muy versátil para lluvia de ideas, marketing y textos cortos
+- **Genera y edita imágenes** con **ChatGPT Images 2.6** (presentado el 4 de noviembre de 2026): uso limitado en Free, más en Go, mayor calidad en Plus e ilimitado en Pro
+- Con GPT-6, las respuestas pueden incluir gráficos, botones, formularios y elementos interactivos ("Intelligent UI")
 
 **Fortalezas:**
-- Emails de ventas
-- Posts de redes sociales
-- Nombres de productos
-- Slogans creativos
+- Emails de ventas y publicaciones para redes sociales
+- Nombres de producto y eslóganes
+- Imágenes para presentaciones, miniaturas y maquetas
 
 ### Claude
-- Creatividad más "controlada" y profesional
-- Mejor para contenido largo y estructurado
-- Excelente para artículos técnicos
-- No genera imágenes
+- Muy sólido en textos largos y estructurados: artículos, informes, documentación
+- **No genera fotos ni ilustraciones**: no tiene un generador de imágenes propio
+- Sí crea **gráficos, diagramas y visualizaciones interactivas** en la conversación, además de Artifacts, presentaciones y documentos (Claude Design)
 
 **Fortalezas:**
 - Artículos de blog largos
 - Documentación técnica
-- Informes profesionales
-- Análisis detallados
+- Informes profesionales y análisis detallados
 
-**Ejemplo comparativo:**
+**Ejemplo de enfoque:**
 
 **Tarea:** "Escribe un email de ventas para un SaaS de productividad"
 
-**ChatGPT:**
-```
-Asunto: 🚀 Triplica tu productividad en 7 días
+Con los dos puedes conseguir un tono cercano o uno formal: depende sobre todo de cómo lo pidas. Indica siempre el público, el tono, la longitud y el objetivo del email.
 
-Hola [Nombre],
+**Ventaja:** **ChatGPT** si necesitas imágenes. Para texto, **depende del contexto**:
+- ChatGPT: marketing B2C, redes sociales, contenido visual
+- Claude: contenido largo, técnico o B2B
 
-¿Cansado de perder tiempo en tareas repetitivas?
+## 7. Español y Multilenguaje
 
-Nuestro SaaS automatiza...
-[Tono casual, emojis, muy "ventas"]
-```
-
-**Claude:**
-```
-Asunto: Optimice su flujo de trabajo con [Producto]
-
-Estimado/a [Nombre],
-
-Como profesional en [industria], comprendo los desafíos...
-[Tono profesional, estructurado, persuasivo pero sobrio]
-```
-
-**Ganador:** 🤝 **Depende del contexto**:
-- ChatGPT: Marketing B2C, redes sociales, contenido casual
-- Claude: Marketing B2B, contenido técnico, profesional
-
-## 6. Español y Multilenguaje
+Los dos entienden y escriben español con soltura, tanto de España como de Latinoamérica.
 
 ### ChatGPT
-- **Español excelente** (5/5)
-- Entiende modismos de España y Latinoamérica
-- Adapta el tono según la región
-- Gran dataset de entrenamiento en español
+- Interfaz en español y una comunidad hispanohablante enorme, con muchos tutoriales
+- Se adapta bien al tono que le pidas
 
 ### Claude
-- **Español muy bueno** (4.5/5)
-- A veces respuestas ligeramente más formales
-- Menos familiarizado con jerga regional
-- Mejorando constantemente
+- Interfaz en español y redacción natural
+- Suele mantener muy bien la estructura y la coherencia en textos largos
 
-**Ejemplo:**
+**Consejo práctico:** si quieres español de España (o de un país concreto), dilo en el prompt: "Escribe en español de España, tuteando al lector".
 
-```
-Tú: Explícame qué es IA como si fuera un niño de 8 años de México
+**Ventaja:** **Empate**. La calidad depende más del prompt que de la herramienta.
 
-ChatGPT: ¡Órale! La IA es como una compu bien chida que aprende...
-[Adapta tono mexicano perfectamente]
-
-Claude: La inteligencia artificial es como una computadora muy inteligente...
-[Español correcto pero más neutral]
-```
-
-**Ganador:** 🏆 **ChatGPT** - Ligeramente mejor en español, especialmente en adaptación regional.
-
-## 7. Velocidad y Rendimiento
+## 8. Voz, Memoria y Funciones Extra
 
 ### ChatGPT
-- Velocidad: ⭐⭐⭐⭐ (Rápido)
-- A veces se satura en horas pico
-- Versión gratuita puede ser lenta
+- **Voz:** limitada en Free, ampliada en Go y Plus, ilimitada en Pro
+- **Memoria:** limitada en Free, más larga en Go y ampliada en Plus
+- **Extras:** proyectos, tareas programadas, GPT personalizados, plugins y, en Pro, ChatGPT Space
+- Los planes Free y Go pueden incluir anuncios; Plus, Pro, Business y Enterprise no
 
 ### Claude
-- Velocidad: ⭐⭐⭐⭐⭐ (Muy rápido)
-- Respuestas consistentemente rápidas
-- Menos saturación
+- **Voz:** conversación por voz en las apps; desde diciembre de 2026 también en Apple Watch, en todos los planes
+- **Memoria:** incluida en todos los planes, también el gratuito
+- **Extras:** Artifacts, Proyectos, conectores con otras aplicaciones, Claude in Chrome y Claude para Microsoft 365 (desde Pro)
 
-**Benchmarks (respuesta típica de 500 palabras):**
-- ChatGPT: 8-12 segundos
-- Claude: 6-10 segundos
+**Ventaja:** **ChatGPT** en voz e imágenes; **Claude** en memoria y búsqueda incluidas en el plan gratuito.
 
-**Ganador:** 🏆 **Claude** - Ligeramente más rápido y consistente.
+## 9. Precisión y "Alucinaciones"
 
-## 8. Precisión y "Alucinaciones"
+**"Alucinaciones"** = cuando la IA inventa información falsa y la presenta como verdadera.
 
-**"Alucinaciones"** = Cuando la IA inventa información falsa pero la presenta como verdad.
+- **Ningún modelo está libre de errores**, ni GPT-6 ni Claude 5.5.
+- La búsqueda web reduce el riesgo en preguntas de actualidad, porque ambos pueden citar fuentes.
+- Los dos fabricantes publican resultados de evaluaciones, pero son datos propios y cambian con cada versión.
+
+**Cómo minimizar errores con cualquiera de los dos:**
+1. Pide que **cite las fuentes** y ábrelas
+2. Activa la búsqueda web para datos recientes
+3. Pide que diga "no lo sé" si no está seguro
+4. Verifica siempre datos legales, médicos o financieros
+
+**Ventaja:** **Sin ganador claro**. No hay datos independientes y estables que permitan afirmar que uno alucina menos que el otro en todos los casos.
+
+## 10. Privacidad y Seguridad de Datos
 
 ### ChatGPT
-- Alucinaciones: ⭐⭐⭐ (Ocasionales)
-- A veces inventa datos o referencias
-- Puede ser demasiado "confiado" en respuestas incorrectas
-
-**Ejemplo real:**
-```
-Tú: ¿Cuándo se fundó la empresa "FakeCompanyXYZ"?
-ChatGPT: FakeCompanyXYZ se fundó en 2015 por John Smith...
-[Inventó todo porque no existe la empresa]
-```
+- **Planes personales (Free, Plus, Pro):** OpenAI puede usar tus conversaciones para entrenar sus modelos. Puedes desactivarlo en *Configuración > Controles de datos > Mejorar el modelo para todos*
+- Ojo: si das "me gusta" o "no me gusta" a una respuesta, esa conversación puede usarse para entrenamiento aunque hayas desactivado la opción
+- **Business, Enterprise y API:** por defecto no se usan tus datos para entrenar
 
 ### Claude
-- Alucinaciones: ⭐⭐⭐⭐⭐ (Muy raras)
-- Más honesto sobre limitaciones
-- Dice "No sé" cuando no tiene información
-
-**Ejemplo real:**
-```
-Tú: ¿Cuándo se fundó la empresa "FakeCompanyXYZ"?
-Claude: No tengo información sobre una empresa llamada "FakeCompanyXYZ" en mi base de conocimiento...
-```
-
-**Ganador:** 🏆 **Claude** - Más preciso y honesto, menos alucinaciones.
-
-## 9. Privacidad y Seguridad de Datos
-
-### ChatGPT
-- **Versión Gratuita:** Conversaciones pueden usarse para entrenar el modelo
-- **ChatGPT Plus ($20/mes):** Opción de opt-out (no usar tus datos)
-- Políticas de OpenAI aplican
-
-### Claude
-- **Versión Gratuita:** Conversaciones pueden usarse para entrenamiento
-- **Claude Pro ($20/mes):** Tus conversaciones NO se usan para entrenamiento (garantizado)
-- Mayor énfasis en privacidad
+- **Planes personales (Free, Pro, Max):** desde la actualización de sus condiciones en 2025, **eres tú quien decide** si tus chats y sesiones de Claude Code se usan para entrenar. Si aceptas, Anthropic puede conservar esos datos (desidentificados) hasta 5 años; si no, se aplica el plazo habitual de 30 días
+- **Team y Enterprise:** sin entrenamiento con tus datos por defecto
 
 **Recomendación:**
-- **Datos sensibles:** Claude Pro (mayor garantía de privacidad)
-- **Datos públicos:** Cualquiera de los dos
+- **Datos sensibles de empresa:** usa un plan de empresa (ChatGPT Business/Enterprise o Claude Team/Enterprise)
+- **Uso personal:** revisa la configuración de privacidad nada más crear la cuenta, en cualquiera de los dos
 
-**Ganador:** 🏆 **Claude** - Políticas de privacidad más claras y estrictas.
+**Ventaja:** **Empate** en planes de empresa. En planes personales, los dos te dejan desactivar el entrenamiento; la diferencia está en cómo se presenta la opción.
 
-## 10. Precio y Planes
+## 11. Precio y Planes
 
 ### ChatGPT
 
-**Gratis:**
-- Acceso a GPT-3.5 (modelo antiguo)
-- Límites de uso
-- Sin acceso a GPT-4
-- Búsqueda web limitada
+**Gratis (0 $):**
+- GPT-6 Luna
+- Búsqueda web, proyectos y plugins
+- Imágenes, voz, memoria, deep research y Codex con límites
+- Puede incluir anuncios
 
-**Plus ($20/mes):**
-- Acceso a GPT-4
-- Acceso a GPT-4o (más rápido)
-- DALL-E 3 (generar imágenes)
-- Prioridad en horas pico
-- Plugins y extensiones
+**Go (8 $/mes; en España en torno a 8 €):**
+- GPT-6 Luna con más uso
+- Más imágenes, voz ampliada y memoria más larga
+- Subida de archivos y tareas programadas
+- Puede incluir anuncios
 
-**Team ($25/usuario/mes):**
-- Todo de Plus
-- Espacio de trabajo colaborativo
-- Admin controls
+**Plus (20 $/mes; en España en torno a 23 €):**
+- GPT-6 Sol, GPT-6 Astra y GPT-6.2 Sol
+- Contexto de hasta 256K tokens en modo razonamiento
+- Imágenes de mayor calidad, Codex y deep research ampliados
+- GPT personalizados y acceso anticipado a novedades
 
-**Enterprise (Precio personalizado):**
-- Todo de Team
-- Contratos personalizados
-- Soporte prioritario
+**Pro (100 $, 200 $ o 500 $/mes, solo pago mensual):**
+- Tres niveles: Pro 100, Pro 200 y Pro 500, con más uso de Codex y modelos a cada nivel
+- Razonamiento Pro con GPT-6 Astra, imágenes y voz ilimitadas
+- Contexto de hasta 400K tokens en modo razonamiento
+
+**Business (precio por usuario y mes):**
+- De 1 a 200 usuarios, espacio de trabajo compartido
+- Sin entrenamiento con tus datos por defecto
+
+**Enterprise (precio a medida):**
+- Contrato personalizado, facturación por factura y controles avanzados
 
 ### Claude
 
-**Gratis:**
-- Acceso limitado a Claude 3.5 Sonnet
-- Límite de mensajes (varía según demanda)
-- Sin prioridad
+**Gratis (0 $):**
+- Sonnet 5.5 y Haiku
+- Búsqueda web, memoria, Artifacts y creación de archivos
+- Límites de uso cada 5 horas y semanales
+- Sin Claude Code
 
-**Pro ($20/mes):**
-- **5x más uso** que versión gratuita
-- Acceso a Claude Opus 4.5 (modelo más avanzado)
-- Prioridad en respuestas
-- Privacidad mejorada (no se usan tus datos)
+**Pro (20 $/mes o 17 $/mes con pago anual de 200 $):**
+- Más uso que el plan gratuito
+- Opus 5.5, Sonnet y Haiku; Fable con créditos de uso
+- **Claude Code**, Research, Proyectos, Claude in Chrome y Claude para Microsoft 365
 
-**Team ($25/usuario/mes):**
-- Todo de Pro
-- Colaboración
-- Mayor límite de uso
+**Max (100 $/mes):**
+- 5 veces el uso de Pro
+- Fable incluido (hasta el 50 % del límite semanal)
+- 100 $ al mes en créditos de API y prioridad en horas punta
 
-**Enterprise (Precio personalizado):**
-- Contratos personalizados
-- SSO, admin controls
-- Soporte dedicado
+**Ultra (200 $/mes):**
+- El plan individual de más uso
 
-**Ganador:** 🤝 **Empate** - Ambos $20/mes para plan individual. ChatGPT ofrece más features (imágenes, plugins), Claude ofrece más uso y privacidad.
+**Team (de 2 a 150 usuarios):**
+- Asiento estándar: 25 $/mes (20 $/mes con pago anual)
+- Asiento premium: 125 $/mes (100 $/mes con pago anual), con 5 veces el uso del estándar
+- SSO, facturación centralizada y sin entrenamiento con tus datos por defecto
 
-## 11. Casos de Uso: ¿Cuál para Qué?
+**Enterprise:**
+- 20 $ por asiento y mes (pago anual, mínimo 20 asientos) más el uso a precio de API
+- Fable incluido, SCIM, registros de auditoría y controles de retención
+
+**Conclusión:** a 20 $/mes, **ChatGPT Plus** te da más funciones multimedia (imágenes, voz) y **Claude Pro** te da Claude Code, más contexto y Opus 5.5. Si tu presupuesto es muy ajustado, **ChatGPT Go** (8 $) no tiene equivalente directo en Claude.
+
+## 12. Casos de Uso: ¿Cuál para Qué?
 
 ### Usa ChatGPT para:
 
-✅ **Investigación y búsquedas**
-- "¿Cuál es la mejor laptop 2026 según reviews?"
-- "Dame las noticias de tecnología de hoy"
+✅ **Contenido visual**
+- Imágenes para redes, presentaciones o miniaturas
+- Edición de imágenes existentes
 
 ✅ **Marketing y redes sociales**
 - Posts de Instagram/LinkedIn
 - Emails de ventas B2C
-- Brainstorming de campañas
+- Lluvia de ideas para campañas
 
-✅ **Generación de imágenes**
-- Logos, ilustraciones, mockups
-- Imágenes para presentaciones
+✅ **Uso diario con voz**
+- Consultas rápidas hablando
+- Practicar idiomas
 
-✅ **Aprendizaje interactivo**
-- Explicaciones con ejemplos actuales
-- Tutoriales paso a paso
+✅ **Aprendizaje y productividad personal**
+- Explicaciones paso a paso
+- Tareas programadas y recordatorios
 
-✅ **Extensiones y automatización**
-- Integrar con Zapier, Make
-- Plugins de terceros
+✅ **Programación con Codex**
+- Si ya pagas Plus y quieres un agente de código incluido
 
 ### Usa Claude para:
 
 ✅ **Análisis de documentos largos**
 - Contratos legales
 - Tesis y papers académicos
-- Libros técnicos completos
+- Varios informes a la vez
 
-✅ **Programación compleja**
-- Arquitectura de software
-- Code reviews exhaustivos
-- Refactorización de proyectos grandes
+✅ **Programación con Claude Code**
+- Proyectos grandes y refactorizaciones
+- Revisiones de código
+- Automatización de tareas en tu repositorio
 
 ✅ **Contenido profesional largo**
 - Artículos técnicos detallados
 - Informes ejecutivos
 - Documentación técnica
 
-✅ **Trabajos que requieren privacidad**
-- Datos corporativos sensibles
+✅ **Trabajo en equipo con datos sensibles**
+- Plan Team o Enterprise sin entrenamiento por defecto
 - Información confidencial de clientes
-- Proyectos bajo NDA
 
 ✅ **Análisis profundo y razonamiento**
-- Decisiones estratégicas complejas
-- Análisis de pros/contras detallados
-- Problemas que requieren pensamiento crítico
+- Decisiones estratégicas
+- Análisis de pros y contras detallados
 
-## 12. Opiniones de Usuarios Reales (2026)
+## 13. Puntos Fuertes y Débiles de Cada Uno
 
 ### ChatGPT
 
-**Lo que aman:**
-- "La búsqueda web es un game-changer"
-- "DALL-E integrado me ahorra usar Midjourney"
-- "Comunidad enorme, encuentro soluciones a todo"
+**Puntos fuertes:**
+- La oferta más completa en un solo plan: texto, imágenes, voz y código
+- Plan Go barato para empezar
+- Comunidad enorme y muchísimos recursos en español
 
-**Lo que no les gusta:**
-- "A veces se satura y se pone lento"
-- "Inventa cosas con mucha confianza"
-- "La versión gratis (GPT-3.5) se quedó muy atrás"
+**Puntos débiles:**
+- Ventana de contexto más pequeña en Free, Go y Plus
+- Anuncios en los planes Free y Go
+- Muchos modelos y nombres, lo que puede confundir al elegir
 
 ### Claude
 
-**Lo que aman:**
-- "Nunca pierde el hilo en conversaciones largas"
-- "Respuestas más precisas, menos tonterías"
-- "Para programar es increíble, entiende contexto complejo"
+**Puntos fuertes:**
+- Contexto de hasta 1M tokens, incluso en el plan gratuito
+- Búsqueda web y memoria gratis
+- Claude Code incluido desde Pro
 
-**Lo que no les gusta:**
-- "Sin búsqueda web me limita para info actual"
-- "No genera imágenes"
-- "Menos conocido, menos recursos/tutoriales"
+**Puntos débiles:**
+- No genera imágenes
+- Límites de uso cada 5 horas y semanales que pueden quedarse cortos en el plan gratuito
+- Sin plan intermedio por debajo de 20 $
 
-## 13. Pruebas en Paralelo: Mismo Prompt, Diferentes Resultados
+## 14. Pruébalo Tú Mismo: Mismo Prompt en las Dos
 
-### Prueba 1: "Explica qué es blockchain como si tuviera 10 años"
+En lugar de fiarte de pruebas ajenas (que caducan con cada actualización de modelo), lanza estos prompts en los dos y compara:
 
-**ChatGPT:**
-"¡Imagina que tienes un cuaderno mágico! Cada vez que alguien hace algo importante (como comprar un juguete), lo escribes en el cuaderno. Pero aquí está lo genial: este cuaderno está en muchas casas a la vez, y TODOS tienen que estar de acuerdo en lo que dice..."
+### Prueba 1: explicación sencilla
+"Explica qué es blockchain como si tuviera 10 años, en menos de 200 palabras."
 
-[Explicación: 250 palabras, muy didáctica, con emojis]
+**Fíjate en:** claridad, ejemplos y si respeta la longitud.
 
-**Claude:**
-"Imagina que tú y tus amigos tienen un cuaderno especial donde anotan quién tiene cuántas canicas. Cada vez que alguien da canicas a otro, lo escriben todos en sus cuadernos. Como todos tienen copia, nadie puede hacer trampa diciendo que tiene más canicas..."
+### Prueba 2: revisión de código
+"Encuentra los errores de este código Python y propón una versión corregida: [pega tu código]"
 
-[Explicación: 200 palabras, clara, estructurada, sin emojis]
+**Fíjate en:** si encuentra todos los fallos, si explica el porqué y si el código corregido funciona.
 
-**Resultado:** Ambos excelentes. ChatGPT más "divertido", Claude más "educativo".
+### Prueba 3: documento largo
+"Resume este informe en 10 puntos y dime qué datos faltan para tomar una decisión: [sube tu PDF]"
 
-### Prueba 2: "Encuentra el error en este código Python" [código con bug sutil]
+**Fíjate en:** precisión, si cita páginas o apartados y si inventa algo que no está en el documento.
 
-**ChatGPT:**
-"Encontré el problema en la línea 15. Estás usando `=` en lugar de `==`. Aquí está el código corregido..."
+### Prueba 4: actualidad
+"¿Cuáles son las últimas novedades de [tu sector] esta semana? Cita las fuentes."
 
-[Respuesta: Encuentra el error principal]
+**Fíjate en:** si busca en la web, la calidad de las fuentes y si las fechas son correctas.
 
-**Claude:**
-"Identifico 3 problemas:
-1. Línea 15: Usas `=` (asignación) en lugar de `==` (comparación)
-2. Línea 23: Posible IndexError si la lista está vacía
-3. Línea 31: Este loop puede optimizarse para O(n) en vez de O(n²)
-
-Aquí está el código corregido y optimizado..."
-
-[Respuesta: Encuentra todos los errores + optimizaciones]
-
-**Resultado:** Claude más exhaustivo.
-
-## 14. Roadmap y Futuro (2026-2027)
+## 15. Novedades de 2026 y Qué Esperar
 
 ### ChatGPT (OpenAI)
-- **GPT-5 esperado:** Q1 2027
-- Mejoras en razonamiento multimodal
-- Más integraciones empresariales
-- Posible voz mejorada
+- **Septiembre 2026:** GPT-6 Astra, el modelo más capaz de OpenAI
+- **Octubre 2026:** GPT-6 llega al chat para todos los planes (Sol en pago, Luna en Free y Go)
+- **Noviembre 2026:** ChatGPT Images 2.6 y GPT-6.2 Astra/Sol en la API
+- **23 de diciembre de 2026 (previsto):** retirada de GPT-5.6 Sol del chat
 
 ### Claude (Anthropic)
-- **Claude 4 Opus esperado:** 2027
-- Mejoras en contexto (posible 500K tokens)
-- Mejor soporte multilenguaje
-- Posible búsqueda web
+- **Septiembre 2026:** Claude Opus 5.5 y Sonnet 5.5
+- **Octubre 2026:** Claude Haiku 5.5
+- **Noviembre 2026:** Claude Fable 5.2, el modelo más capaz de Anthropic
+- **Diciembre 2026:** Claude para Apple Watch en todos los planes
 
-## 15. Veredicto Final: ¿Cuál Elegir?
+Los dos lanzan modelos nuevos cada pocos meses, así que actualizaremos esta comparativa cuando cambien los modelos o los precios.
+
+## 16. Veredicto Final: ¿Cuál Elegir?
 
 **No hay un ganador absoluto.** La mejor elección depende de tu caso de uso:
 
 ### Elige ChatGPT si:
-1. Necesitas **búsqueda web** constantemente
-2. Quieres **generar imágenes** (DALL-E 3)
-3. Trabajas con **marketing y redes sociales**
-4. Valoras **ecosistema de plugins**
-5. Necesitas **información actualizada** siempre
+1. Quieres **generar imágenes** sin salir del chat
+2. Usas mucho la **voz**
+3. Trabajas en **marketing y redes sociales**
+4. Buscas un **plan barato** (Go)
+5. Quieres **todo en una sola herramienta**
 
-**Casos típicos:** Marketers, creadores de contenido, estudiantes, investigadores
+**Perfiles típicos:** marketers, creadores de contenido, estudiantes, uso personal variado
 
 ### Elige Claude si:
-1. Trabajas con **documentos largos** frecuentemente
-2. Haces **programación compleja**
-3. Necesitas **análisis profundo** y precisión
-4. Valoras **privacidad** de tus datos
-5. Requieres **razonamiento crítico** detallado
+1. Trabajas con **documentos largos** a menudo
+2. **Programas** a diario y quieres Claude Code
+3. Necesitas **análisis detallado** y textos largos bien estructurados
+4. Quieres **búsqueda y memoria** en el plan gratuito
+5. Usas IA **en equipo** con datos de clientes
 
-**Casos típicos:** Desarrolladores, abogados, analistas, consultores, escritores técnicos
+**Perfiles típicos:** desarrolladores, abogados, analistas, consultores, escritores técnicos
 
 ### ¿Por qué no ambos?
 
 **Muchos profesionales usan las dos:**
-- ChatGPT para research y contenido rápido
-- Claude para análisis profundo y programación
+- ChatGPT para imágenes, voz y contenido rápido
+- Claude para documentos largos y programación
 
-**Costo:** $40/mes total ($20 cada uno)
+**Coste:** unos 40 $/mes (ChatGPT Plus + Claude Pro, 20 $ cada uno; en euros, algo más por el IVA)
 
-**Beneficio:** Lo mejor de ambos mundos
+**Beneficio:** cada herramienta para lo que mejor hace
 
-## 16. Cómo Empezar
+## 17. Cómo Empezar
 
 ### Probar Gratis (Antes de Pagar)
 
 **ChatGPT:**
-1. Ve a [chat.openai.com](https://chat.openai.com)
-2. Crea cuenta (Google/Email)
-3. Empieza con GPT-3.5 gratis
-4. Upgrade a Plus si lo necesitas
+1. Ve a [chatgpt.com](https://chatgpt.com)
+2. Crea una cuenta (Google, Apple, Microsoft o email)
+3. Empieza con el plan gratuito (GPT-6 Luna)
+4. Pasa a Go o Plus si necesitas más uso
 
 **Claude:**
 1. Ve a [claude.ai](https://claude.ai)
-2. Crea cuenta (Google/Email)
-3. Empieza con límite gratuito
-4. Upgrade a Pro si necesitas más uso
+2. Crea una cuenta (Google o email)
+3. Empieza con el plan gratuito (Sonnet 5.5)
+4. Pasa a Pro si necesitas más uso o Claude Code
+
+**Antes de nada:** revisa la configuración de privacidad y decide si quieres que tus conversaciones se usen para entrenar los modelos.
 
 ### Prueba de 30 Días
 
 **Recomendación:**
-1. **Semana 1-2:** Usa ChatGPT para todo
-2. **Semana 3-4:** Usa Claude para todo
-3. **Decide:** Basado en cuál te ayudó más
+1. **Semanas 1-2:** usa ChatGPT para todo
+2. **Semanas 3-4:** usa Claude para todo
+3. **Decide:** según cuál te ha ahorrado más tiempo
 
-## 17. Preguntas Frecuentes
+## 18. Preguntas Frecuentes
 
 **¿Puedo usar ambos con la misma cuenta?**
-No, son empresas diferentes. Necesitas cuentas separadas.
+No. Son empresas distintas (OpenAI y Anthropic) y necesitas una cuenta en cada una.
 
-**¿Cuál es más rápido?**
-Claude ligeramente más rápido en promedio.
+**¿Claude puede buscar en internet?**
+Sí. La búsqueda web está incluida en todos los planes de Claude, también en el gratuito.
 
-**¿Cuál entiende mejor español?**
-ChatGPT ligeramente mejor en español regional.
+**¿ChatGPT sigue usando GPT-4?**
+No. Desde octubre de 2026 el chat de ChatGPT funciona con GPT-6 (Sol en los planes de pago y Luna en Free y Go).
+
+**¿Claude genera imágenes?**
+No genera fotos ni ilustraciones. Sí crea gráficos, diagramas y visualizaciones interactivas.
+
+**¿Cuál entiende mejor el español?**
+Los dos lo hacen muy bien. Indica en el prompt la variante que quieres (por ejemplo, español de España).
 
 **¿Puedo confiar en sus respuestas?**
-Verifica siempre información crítica. Claude es más preciso, pero ninguno es 100% infalible.
-
-**¿Hay descuentos para estudiantes?**
-ChatGPT ofrece programas educativos. Claude actualmente no.
+Verifica siempre la información importante. Ninguno es infalible; pide fuentes y compruébalas.
 
 **¿Funcionan offline?**
-No, ambos requieren conexión a internet.
-
-**¿Cuál consume menos datos?**
-Similar, ~1-2 MB por conversación típica.
+No, los dos necesitan conexión a internet.
 
 **¿Puedo usar la API de ambos?**
-Sí, tanto OpenAI como Anthropic ofrecen APIs de pago.
+Sí. Tanto OpenAI como Anthropic ofrecen APIs de pago por uso, independientes de las suscripciones de la app.
 
-## 18. Conclusión
+## 19. Conclusión
 
-**ChatGPT** y **Claude** son herramientas extraordinarias, cada una con fortalezas únicas:
+**ChatGPT** y **Claude** son herramientas extraordinarias, cada una con sus puntos fuertes:
 
-- **ChatGPT:** Versátil, conectado, creativo
-- **Claude:** Profundo, preciso, privado
+- **ChatGPT:** versátil, multimedia (imágenes y voz) y con un plan de entrada barato
+- **Claude:** contexto enorme, muy fuerte en programación y textos largos, con más funciones en el plan gratuito
 
-Tu elección depende 100% de qué necesitas.
+La elección depende de lo que necesites.
 
-**Mi recomendación personal:**
-- **Presupuesto ajustado:** Empieza con Claude Pro (mejor relación capacidad/precio)
-- **Trabajo variado:** ChatGPT Plus (más versátil con búsqueda e imágenes)
-- **Profesional serio:** Ambos ($40/mes, pero cada uno para lo que hace mejor)
+**Nuestra recomendación:**
+- **Presupuesto ajustado:** empieza con los planes gratuitos; si necesitas pagar poco, ChatGPT Go
+- **Trabajo variado (texto, imágenes, voz):** ChatGPT Plus
+- **Programación y documentos largos:** Claude Pro
+- **Uso profesional intensivo:** los dos (unos 40 $/mes), cada uno para lo que mejor hace
 
-Con el crecimiento explosivo de la IA en 2026, invertir en estas herramientas es invertir en tu productividad y competitividad profesional.
+Con la velocidad a la que evoluciona la IA, invertir en estas herramientas es invertir en tu productividad, siempre que revises de vez en cuando qué te ofrece cada plan.
 
 ---
 
@@ -604,7 +552,7 @@ Con el crecimiento explosivo de la IA en 2026, invertir en estas herramientas es
 
 ---
 
-*Última actualización: Noviembre 2026 | Tiempo de lectura: 15 minutos*
+*Última actualización: Diciembre 2026 | Tiempo de lectura: 15 minutos*
 
 **Sobre VNR.IA Solutions**
 Ayudamos a profesionales y empresas a aprovechar el poder de la inteligencia artificial. [Conoce nuestros servicios](https://vnriasolutions.com)

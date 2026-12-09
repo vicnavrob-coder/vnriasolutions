@@ -37,7 +37,6 @@ export const products: Product[] = [
     description: '150 prompts profesionales organizados en 10 categorias para dominar ChatGPT y Claude. Con guia de uso avanzado y actualizaciones incluidas en tu enlace de acceso.',
     shortDescription: 'La coleccion mas completa de prompts',
     price: 47,
-    originalPrice: 97,
     currency: 'EUR',
     sector: 'negocios',
     category: 'prompts',
