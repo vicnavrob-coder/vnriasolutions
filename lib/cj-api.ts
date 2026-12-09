@@ -6,6 +6,7 @@
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
 import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
 import { buildProductCopy } from '@/lib/product-text';
+import { spanishTitle, productFeatures } from '@/lib/product-title';
 
 // Tipos de respuesta de CJ API
 interface CJProduct {
@@ -130,95 +131,6 @@ function slugify(text: string): string {
     .replace(/(^-|-$)/g, '')
     .substring(0, 50);
 }
-
-function translateProductName(nameEn: string): string {
-  // Diccionario básico de traducciones para términos tech comunes
-  const translations: Record<string, string> = {
-    'Wireless': 'Inalámbrico',
-    'Bluetooth': 'Bluetooth',
-    'Gaming': 'Gaming',
-    'Keyboard': 'Teclado',
-    'Mouse': 'Ratón',
-    'Headphones': 'Auriculares',
-    'Headset': 'Auriculares',
-    'Earbuds': 'Auriculares',
-    'Speaker': 'Altavoz',
-    'Webcam': 'Webcam',
-    'Camera': 'Cámara',
-    'Charger': 'Cargador',
-    'Cable': 'Cable',
-    'Power Bank': 'Batería Externa',
-    'Smartwatch': 'Reloj Inteligente',
-    'Watch': 'Reloj',
-    'Tripod': 'Trípode',
-    'Stand': 'Soporte',
-    'Microphone': 'Micrófono',
-    'USB': 'USB',
-    'LED': 'LED',
-    'RGB': 'RGB',
-    'HD': 'HD',
-    '4K': '4K',
-    '1080P': '1080P',
-    'Portable': 'Portátil',
-    'Mini': 'Mini',
-    'Pro': 'Pro',
-    'Clock': 'Reloj',
-    'Desktop': 'Escritorio',
-    'Computer': 'Ordenador',
-  };
-
-  let translated = nameEn;
-  for (const [en, es] of Object.entries(translations)) {
-    const regex = new RegExp(en, 'gi');
-    translated = translated.replace(regex, es);
-  }
-
-  return translated;
-}
-
-function extractFeatures(description: string, productName: string): string[] {
-  const features: string[] = [];
-
-  // Extraer características comunes basadas en keywords
-  if (description.toLowerCase().includes('bluetooth') || productName.toLowerCase().includes('bluetooth')) {
-    features.push('Conectividad Bluetooth');
-  }
-  if (description.toLowerCase().includes('wireless') || productName.toLowerCase().includes('wireless')) {
-    features.push('Conexión inalámbrica');
-  }
-  if (description.toLowerCase().includes('usb')) {
-    features.push('Conexión USB');
-  }
-  if (description.toLowerCase().includes('rechargeable') || description.toLowerCase().includes('battery')) {
-    features.push('Batería recargable');
-  }
-  if (description.toLowerCase().includes('waterproof') || description.toLowerCase().includes('water resistant')) {
-    features.push('Resistente al agua');
-  }
-  if (description.toLowerCase().includes('noise cancel')) {
-    features.push('Cancelación de ruido');
-  }
-  if (description.toLowerCase().includes('rgb') || description.toLowerCase().includes('led light')) {
-    features.push('Iluminación LED/RGB');
-  }
-  if (description.toLowerCase().includes('portable')) {
-    features.push('Diseño portátil');
-  }
-  if (description.toLowerCase().includes('foldable') || description.toLowerCase().includes('folding')) {
-    features.push('Diseño plegable');
-  }
-
-  // Si no encontramos features, agregar genéricos
-  if (features.length < 3) {
-    // Relleno con datos verificables del servicio, no con afirmaciones genéricas
-    for (const f of ['Envío gratis a Europa', 'Pago seguro con Stripe', 'Seguimiento del pedido']) {
-      if (features.length < 3) features.push(f);
-    }
-  }
-
-  return features.slice(0, 5);
-}
-
 
 function determineBadge(listingCount?: number, createTime?: string): 'nuevo' | 'popular' | 'bestseller' | 'oferta' | undefined {
   if (!listingCount) return undefined;
@@ -370,9 +282,9 @@ export function transformCJProduct(cjProduct: CJProduct, index: number): Physica
   const costPrice = parseCJPrice(cjProduct.sellPrice) || parseCJPrice(cjProduct.sourcePrice) || 10;
   const sellingPrice = calculateSellingPrice(costPrice);
   const category = getCategoryFromCJCategory(cjProduct.categoryName, cjProduct.productNameEn);
-  const translatedName = translateProductName(cjProduct.productNameEn);
+  const translatedName = spanishTitle(cjProduct.productNameEn);
   const slug = slugify(translatedName);
-  const features = extractFeatures(cjProduct.description || cjProduct.productNameEn, cjProduct.productNameEn);
+  const features = productFeatures(cjProduct.productNameEn, cjProduct.description);
   const badge = determineBadge(cjProduct.listingCount, cjProduct.createTime);
 
   // Generar imágenes array

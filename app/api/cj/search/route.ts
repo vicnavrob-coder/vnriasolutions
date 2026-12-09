@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
 import { buildProductCopy } from '@/lib/product-text';
+import { spanishTitle, productFeatures } from '@/lib/product-title';
 import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
 
 // Tipos de CJ API
@@ -59,26 +60,29 @@ function transformProduct(cjProduct: CJProduct): PhysicalProduct {
   const costPrice = parseCJPrice(cjProduct.sellPrice) || parseCJPrice(cjProduct.sourcePrice) || 10;
   const sellingPrice = calculateSellingPrice(costPrice);
   const category = mapCategory(cjProduct.categoryName);
-  const slug = slugify(cjProduct.productNameEn);
+  const name = spanishTitle(cjProduct.productNameEn);
+  const slug = slugify(name);
 
   const images: string[] = [];
   if (cjProduct.productImage) images.push(cjProduct.productImage);
   if (cjProduct.productImageSet) images.push(...cjProduct.productImageSet.slice(0, 3));
 
-  const features = ['Envío gratis a Europa', 'Pago seguro con Stripe', 'Seguimiento del pedido'];
+  const rawDescription = (cjProduct as { description?: string }).description;
+  // Solo características reales del producto (envío y pago ya se muestran en la ficha)
+  const features = productFeatures(cjProduct.productNameEn, rawDescription);
   const { shortDescription, description } = buildProductCopy({
-    name: cjProduct.productNameEn,
+    name,
     nameEn: cjProduct.productNameEn,
     category: category as PhysicalProductCategory,
     features,
     rawShort: (cjProduct as { remark?: string }).remark,
-    rawDescription: (cjProduct as { description?: string }).description,
+    rawDescription,
   });
 
   return {
     id: `cj-search-${cjProduct.pid}`,
     slug: `${slug}-${cjProduct.pid.slice(-6)}`,
-    name: cjProduct.productNameEn,
+    name,
     nameEn: cjProduct.productNameEn,
     description,
     shortDescription,
