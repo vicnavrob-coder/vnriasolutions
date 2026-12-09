@@ -108,6 +108,8 @@ export async function POST(request: NextRequest) {
 
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
+        // Códigos de descuento creados en Stripe (campañas, lanzamientos)
+        allow_promotion_codes: true,
         locale: 'es',
         payment_method_types: ['card'],
 
@@ -242,6 +244,8 @@ export async function POST(request: NextRequest) {
 
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
+        // Códigos de descuento creados en Stripe (campañas, lanzamientos)
+        allow_promotion_codes: true,
         locale: 'es',
         payment_method_types: ['card'],
 
