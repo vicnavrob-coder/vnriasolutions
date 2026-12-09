@@ -5,6 +5,7 @@ import { getProductBySlug } from '@/lib/products';
 import { quoteForCheckout } from '@/lib/cj-orders';
 import { hasProductContent } from '@/lib/product-content';
 import { minimumViablePrice, priceForShipping, MAX_PRICE } from '@/lib/pricing';
+import { SHIPPING_COUNTRIES } from '@/lib/legal';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -133,16 +134,8 @@ export async function POST(request: NextRequest) {
 
         // ===== DIRECCIÓN DE ENVÍO - OBLIGATORIA =====
         shipping_address_collection: {
-          allowed_countries: [
-            // Europa Occidental
-            'ES', 'FR', 'DE', 'IT', 'PT', 'GB', 'NL', 'BE', 'CH', 'AT', 'IE', 'LU',
-            // Europa del Norte
-            'SE', 'NO', 'DK', 'FI',
-            // Europa del Sur
-            'GR', 'MT', 'CY',
-            // Europa del Este
-            'PL', 'CZ', 'HU', 'RO', 'BG', 'SK', 'SI', 'HR', 'EE', 'LV', 'LT',
-          ],
+          // Solo UE: el IVA de importación se declara con el IOSS de CJ
+          allowed_countries: [...SHIPPING_COUNTRIES],
         },
 
         // ===== OPCIONES DE ENVÍO =====
@@ -206,7 +199,7 @@ export async function POST(request: NextRequest) {
             message: 'Por favor, introduce tu dirección completa para el envío. Asegúrate de incluir el código postal correcto.',
           },
           submit: {
-            message: 'Al completar tu compra, aceptas nuestros términos y condiciones. Los envíos se procesan en 24-48h.',
+            message: 'Al pagar aceptas las condiciones de venta (vnriasolutions.com/legal/condiciones). Tienes 14 días desde la entrega para desistir.',
           },
           after_submit: {
             message: 'Al terminar verás la página de tu pedido, con su estado y el número de seguimiento cuando salga del almacén. Guárdala en marcadores.',
@@ -238,6 +231,14 @@ export async function POST(request: NextRequest) {
       if (!hasProductContent(digitalProduct.slug)) {
         console.error('DIGITAL_CONTENT_MISSING:', digitalProduct.slug);
         return NextResponse.json({ error: 'Este producto no está disponible ahora mismo.' }, { status: 409 });
+      }
+      // Entrega inmediata: el consumidor debe aceptarla antes de pagar
+      // (sin ella conservaría el desistimiento de 14 días tras recibir el contenido)
+      if (body.acceptImmediateDelivery !== true) {
+        return NextResponse.json(
+          { error: 'Marca la casilla de entrega inmediata para continuar.' },
+          { status: 400 }
+        );
       }
       // ========== PRODUCTO DIGITAL ==========
       // No requiere envío, pero sí email y datos de facturación
@@ -276,7 +277,7 @@ export async function POST(request: NextRequest) {
         // ===== TEXTOS PERSONALIZADOS =====
         custom_text: {
           submit: {
-            message: 'Al completar tu compra, aceptas nuestros términos y condiciones.',
+            message: 'Has aceptado recibir el producto al instante y renunciar al desistimiento de 14 días. Condiciones: vnriasolutions.com/legal/condiciones',
           },
           after_submit: {
             message: 'Al terminar el pago verás tu producto al instante, con un enlace permanente para volver a él y opción de guardarlo en PDF.',
@@ -291,6 +292,7 @@ export async function POST(request: NextRequest) {
           product_id: digitalProduct.id,
           product_category: digitalProduct.category || '',
           delivery_method: 'web',
+          immediate_delivery_consent: new Date().toISOString(),
         },
 
         // ===== EXPIRACIÓN =====

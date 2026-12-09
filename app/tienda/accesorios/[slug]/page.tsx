@@ -180,11 +180,11 @@ export default async function PhysicalProductPage({ params }: Props) {
               </div>
               <div className="p-3 bg-gray-900 rounded-lg">
                 <div className="text-2xl mb-1">&#128666;</div>
-                <div className="text-xs text-gray-400">Envio Global</div>
+                <div className="text-xs text-gray-400">Envío a la UE</div>
               </div>
               <div className="p-3 bg-gray-900 rounded-lg">
                 <div className="text-2xl mb-1">&#9989;</div>
-                <div className="text-xs text-gray-400">Garantia</div>
+                <div className="text-xs text-gray-400">Garantía legal</div>
               </div>
             </div>
           </div>

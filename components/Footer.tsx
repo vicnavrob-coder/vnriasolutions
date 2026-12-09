@@ -75,9 +75,12 @@ export default function Footer() {
             © {new Date().getFullYear()} VNR IA Solutions. Todos los derechos reservados.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-            <a href="/privacy-policy.html" className="text-slate-500 hover:text-slate-800 transition">Privacidad</a>
+            <Link href="/legal/aviso-legal" className="text-slate-500 hover:text-slate-800 transition">Aviso legal</Link>
+            <Link href="/legal/condiciones" className="text-slate-500 hover:text-slate-800 transition">Condiciones y devoluciones</Link>
+            <Link href="/legal/privacidad" className="text-slate-500 hover:text-slate-800 transition">Privacidad</Link>
+            <Link href="/legal/cookies" className="text-slate-500 hover:text-slate-800 transition">Cookies</Link>
             <a href="/affiliate-disclosure.html" className="text-slate-500 hover:text-slate-800 transition">Afiliados</a>
-            <a href="/faq.html" className="text-slate-500 hover:text-slate-800 transition">FAQ</a>
+            <Link href="/faq" className="text-slate-500 hover:text-slate-800 transition">FAQ</Link>
           </nav>
         </div>
       </div>

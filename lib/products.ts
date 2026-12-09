@@ -12,7 +12,6 @@ export const products: Product[] = [
     shortDescription: 'Tu primer paso para dominar ChatGPT',
     price: 19,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/9B6bJ12ea2kWglUeTU5wI02',
     sector: 'negocios',
     category: 'prompts',
     features: [
@@ -40,7 +39,6 @@ export const products: Product[] = [
     price: 47,
     originalPrice: 97,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/aFaaEXdWS3p07Po3bc5wI03',
     sector: 'negocios',
     category: 'prompts',
     features: [
@@ -71,7 +69,6 @@ export const products: Product[] = [
     shortDescription: 'IA al servicio de la educacion',
     price: 29,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/bJefZhcSO3p02v4dPQ5wI06',
     sector: 'profesores',
     category: 'prompts',
     features: [
@@ -98,7 +95,6 @@ export const products: Product[] = [
     shortDescription: 'Transforma tu ensenanza con IA',
     price: 19,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/3cI6oHf0W9No8Ts7rs5wI07',
     sector: 'profesores',
     category: 'ebooks',
     features: [
@@ -128,7 +124,6 @@ export const products: Product[] = [
     shortDescription: 'Cuentos magicos con IA',
     price: 15,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/3cI14n3ie2kW3z8bHI5wI08',
     sector: 'ninos',
     category: 'prompts',
     features: [
@@ -154,7 +149,6 @@ export const products: Product[] = [
     shortDescription: 'Aprende jugando con IA',
     price: 25,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/bJebJ1062f7I5HgeTU5wI09',
     sector: 'ninos',
     category: 'plantillas',
     features: [
@@ -184,7 +178,6 @@ export const products: Product[] = [
     shortDescription: 'Domina la generacion de imagenes',
     price: 35,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/fZu5kD7yu6Bc7PobHI5wI0a',
     sector: 'creativos',
     category: 'prompts',
     features: [
@@ -215,7 +208,6 @@ export const products: Product[] = [
     shortDescription: 'Estudia mas inteligente',
     price: 15,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/cNi00j1a68Jk6Lk6no5wI0c',
     sector: 'estudiantes',
     category: 'prompts',
     features: [
@@ -241,7 +233,6 @@ export const products: Product[] = [
     shortDescription: 'Completa tu TFG/TFM con exito',
     price: 25,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/fZuaEXbOK4t4fhQaDE5wI0d',
     sector: 'estudiantes',
     category: 'ebooks',
     features: [
@@ -271,7 +262,6 @@ export const products: Product[] = [
     shortDescription: 'Cuida tu mente con IA',
     price: 19,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/eVq28rbOKf7I5HgaDE5wI0e',
     sector: 'salud',
     category: 'prompts',
     features: [
@@ -297,7 +287,6 @@ export const products: Product[] = [
     shortDescription: 'Tu entrenador personal con IA',
     price: 29,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/14A4gz1a6bVw1r0bHI5wI0f',
     sector: 'salud',
     category: 'plantillas',
     features: [
@@ -327,7 +316,6 @@ export const products: Product[] = [
     shortDescription: 'Organiza tu vida con IA',
     price: 12,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/6oU6oH1a67Fg2v44fg5wI0g',
     sector: 'vida-cotidiana',
     category: 'prompts',
     features: [
@@ -353,7 +341,6 @@ export const products: Product[] = [
     shortDescription: 'Controla tu dinero con IA',
     price: 19,
     currency: 'EUR',
-    stripePaymentLink: 'https://buy.stripe.com/5kQcN5bOK0cO4DcaDE5wI0h',
     sector: 'vida-cotidiana',
     category: 'ebooks',
     features: [

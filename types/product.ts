@@ -32,7 +32,7 @@ export interface Product {
   price: number;
   originalPrice?: number;
   currency: 'EUR';
-  stripePaymentLink: string;
+  stripePaymentLink?: string; // obsoleto: las compras pasan por /api/checkout
   sector: SectorId;
   category: CategoryId;
   features: string[];

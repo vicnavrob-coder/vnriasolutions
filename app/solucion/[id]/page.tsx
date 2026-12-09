@@ -162,47 +162,6 @@ export default async function SolutionPage({
           )}
         </div>
 
-        {/* Testimonials */}
-        {!isPremium && (
-          <div className="mt-12">
-            <h3 className="text-2xl font-bold text-white text-center mb-8">
-              Lo que dicen otros usuarios
-            </h3>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg">
-                <div className="flex mb-2">
-                  <span className="text-yellow-400">⭐⭐⭐⭐⭐</span>
-                </div>
-                <p className="text-white/90 mb-2">
-                  "Exactamente lo que necesitaba. El plan paso a paso me ahorró semanas de investigación."
-                </p>
-                <p className="text-white/60 text-sm">- Laura M., Emprendedora</p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg">
-                <div className="flex mb-2">
-                  <span className="text-yellow-400">⭐⭐⭐⭐⭐</span>
-                </div>
-                <p className="text-white/90 mb-2">
-                  "Valió cada euro. Las herramientas recomendadas fueron perfectas para mi caso."
-                </p>
-                <p className="text-white/60 text-sm">- Pedro R., Developer</p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-lg">
-                <div className="flex mb-2">
-                  <span className="text-yellow-400">⭐⭐⭐⭐⭐</span>
-                </div>
-                <p className="text-white/90 mb-2">
-                  "Increíble nivel de detalle. Mejor que contratar un consultor por 10x el precio."
-                </p>
-                <p className="text-white/60 text-sm">- Ana G., Marketing Manager</p>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Back to home */}
         <div className="mt-12 text-center">
           <a href="/" className="text-white/80 hover:text-white underline">

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { products, getProductBySlug } from '@/lib/products';
 import { sectors } from '@/lib/sectors';
 import { categories } from '@/lib/categories';
-import CTAButton from '@/components/tienda/CTAButton';
+import BuyButton from '@/components/BuyButton';
 import Breadcrumb from '@/components/tienda/Breadcrumb';
 import ProductCard from '@/components/tienda/ProductCard';
 
@@ -169,22 +169,14 @@ export default async function ProductPage({ params }: Props) {
                   <p className="text-gray-500 text-sm mt-2">Pago unico &bull; Acceso inmediato</p>
                 </div>
 
-                {/* CTA Principal */}
-                {product.stripePaymentLink ? (
-                  <CTAButton
-                    href={product.stripePaymentLink}
-                    text="Comprar Ahora"
-                    size="lg"
-                    fullWidth
-                  />
-                ) : (
-                  <a
-                    href={`mailto:VNR.IAsolutions@gmail.com?subject=Consulta%20sobre%20${encodeURIComponent(product.name)}&body=Hola,%0A%0AMe%20interesa%20el%20producto:%20${encodeURIComponent(product.name)}%20(${product.price}€)%0A%0A¿Pueden%20darme%20más%20información%20sobre%20cómo%20comprarlo?%0A%0AGracias`}
-                    className="block w-full bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-8 py-4 text-lg rounded-lg font-bold text-center transition-all duration-200 hover:scale-105"
-                  >
-                    Contactar para Comprar
-                  </a>
-                )}
+                {/* CTA Principal: checkout propio (entrega en /descarga tras validar el pago) */}
+                <BuyButton
+                  productSlug={product.slug}
+                  tone="dark"
+                  className="w-full bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-8 py-4 text-lg rounded-lg font-bold text-center transition-colors"
+                >
+                  Comprar ahora
+                </BuyButton>
 
                 {/* Trust badges */}
                 <div className="mt-6 pt-6 border-t border-gray-800">
