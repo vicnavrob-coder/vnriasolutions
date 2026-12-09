@@ -4,7 +4,7 @@
  */
 
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
-import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
+import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
 import { buildProductCopy } from '@/lib/product-text';
 
 // Tipos de respuesta de CJ API
@@ -313,7 +313,7 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
         if (data.result && data.code === 200 && data.data.list) {
           const validProducts = data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            return price >= 1 && price <= 150 && isTechProduct(p);
+            return price >= 1 && isSellableCost(price) && isTechProduct(p);
           });
           allProducts.push(...validProducts);
         }

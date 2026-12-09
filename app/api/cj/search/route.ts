@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
 import { buildProductCopy } from '@/lib/product-text';
-import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
+import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
 
 // Tipos de CJ API
 interface CJProduct {
@@ -197,8 +197,8 @@ export async function GET(request: NextRequest) {
       if (!data.result || data.code !== 200) return [];
 
       return data.data.list.filter(p => {
-        const price = parseCJPrice(p.sellPrice);
-        return price > 0 && price < 200;
+        // Solo productos que se pueden vender con beneficio sin pasar de MAX_PRICE
+        return isSellableCost(parseCJPrice(p.sellPrice));
       });
     };
 

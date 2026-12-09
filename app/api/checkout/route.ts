@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import { getPhysicalProductBySlug } from '@/lib/cj-products';
 import { getProductBySlug } from '@/lib/products';
 import { fetchProductDetails } from '@/lib/cj-api';
-import { parseCJPrice, calculateSellingPrice } from '@/lib/pricing';
+import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -64,6 +64,12 @@ export async function POST(request: NextRequest) {
           return NextResponse.json(
             { error: 'No hemos podido verificar el precio. Inténtalo de nuevo en unos minutos.' },
             { status: 503 }
+          );
+        }
+        if (!isSellableCost(cost)) {
+          return NextResponse.json(
+            { error: 'Este producto ya no está disponible. Prueba con otro del catálogo.' },
+            { status: 409 }
           );
         }
         const serverPrice = calculateSellingPrice(cost);
