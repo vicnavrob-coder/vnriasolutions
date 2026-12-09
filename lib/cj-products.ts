@@ -41,8 +41,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'popular',
-    rating: 4.8,
-    reviewCount: 234
   },
 
   // ============================================
@@ -86,8 +84,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'bestseller',
-    rating: 4.9,
-    reviewCount: 189
   },
   {
     id: 'webcam-usb-4k-economica',
@@ -125,8 +121,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'oferta',
-    rating: 4.5,
-    reviewCount: 98
   },
 
   // ============================================
@@ -168,8 +162,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 350,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.8,
-    reviewCount: 167
   },
   {
     id: 'auriculares-wireless-gaming',
@@ -207,8 +199,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 425,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.7,
-    reviewCount: 143
   },
   {
     id: 'auriculares-gaming-basicos',
@@ -246,8 +236,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 399,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.5,
-    reviewCount: 89
   },
   {
     id: 'altavoz-bluetooth-carga-wireless',
@@ -286,8 +274,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'nuevo',
-    rating: 4.6,
-    reviewCount: 78
   },
   {
     id: 'soundbar-bluetooth-escritorio',
@@ -326,8 +312,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'oferta',
-    rating: 4.4,
-    reviewCount: 112
   },
   {
     id: 'earbuds-touch-screen',
@@ -366,8 +350,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'popular',
-    rating: 4.7,
-    reviewCount: 203
   },
 
   // ============================================
@@ -410,8 +392,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'popular',
-    rating: 4.6,
-    reviewCount: 178
   },
   {
     id: 'cargador-wireless-plegable',
@@ -449,8 +429,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 65,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.5,
-    reviewCount: 94
   },
   {
     id: 'cable-carga-rapida',
@@ -488,8 +466,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 55,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.6,
-    reviewCount: 234
   },
 
   // ============================================
@@ -531,8 +507,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 285,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.5,
-    reviewCount: 112
   },
   {
     id: 'reloj-escritorio-led-grande',
@@ -569,8 +543,6 @@ export const physicalProducts: PhysicalProduct[] = [
     weight: 209,
     shippingDays: '7-15 dias',
     stock: 'in_stock',
-    rating: 4.4,
-    reviewCount: 87
   },
   {
     id: 'organizador-escritorio-bolsa',
@@ -608,8 +580,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'oferta',
-    rating: 4.3,
-    reviewCount: 65
   },
 
   // ============================================
@@ -656,8 +626,6 @@ export const physicalProducts: PhysicalProduct[] = [
     shippingDays: '7-15 dias',
     stock: 'in_stock',
     badge: 'nuevo',
-    rating: 4.6,
-    reviewCount: 89
   }
 ];
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { createCJOrder } from '@/lib/cj-orders';
+import { isSessionPaid } from '@/lib/stripe-session';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -69,7 +70,7 @@ export async function POST(request: NextRequest) {
   // diferidos que se confirman más tarde. En ambos casos solo si está pagado.
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     const session = event.data.object as Stripe.Checkout.Session;
-    if (session.payment_status === 'paid' && session.metadata?.product_type === 'physical') {
+    if (isSessionPaid(session) && session.metadata?.product_type === 'physical') {
       try {
         await fulfillPhysicalOrder(session);
       } catch (error) {

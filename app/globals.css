@@ -110,3 +110,11 @@
 .article-content img {
   @apply rounded-xl my-6;
 }
+
+/* Imprimir / guardar en PDF (página de descarga de productos) */
+@media print {
+  body > *:not(main), nav, footer, .no-print { display: none !important; }
+  main { padding-top: 0 !important; }
+  .article-content pre { white-space: pre-wrap; break-inside: avoid; }
+  .article-content h2 { break-after: avoid; }
+}

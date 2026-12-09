@@ -36,3 +36,6 @@ next-env.d.ts
 # data (prototipo)
 /data
 .vercelrc
+
+# Contenido de pago en claro: nunca a git (el repo es público). Se sube cifrado (*.enc)
+content/productos/*.md

@@ -73,6 +73,33 @@ export async function chooseLogistic(vid: string, countryCode: string, quantity:
   return [...(inTime.length ? inTime : options)].sort((a, b) => cost(a) - cost(b))[0];
 }
 
+export interface CJOrderStatus {
+  status: string; // CREATED, IN_CART, UNPAID, UNSHIPPED, SHIPPED, DELIVERED, CANCELLED...
+  trackNumber: string | null;
+  trackingUrl: string | null;
+  logisticName: string | null;
+}
+
+// Estado de un pedido por nuestro número (el payment intent de Stripe); null si no existe
+export async function getCJOrderStatus(orderNumber: string): Promise<CJOrderStatus | null> {
+  try {
+    const res = await fetch(`${BASE}/shopping/order/getOrderDetail?orderId=${encodeURIComponent(orderNumber)}`, {
+      headers: headers(),
+      cache: 'no-store',
+    });
+    const json = await res.json();
+    if (!json?.result || !json.data) return null;
+    return {
+      status: String(json.data.orderStatus ?? ''),
+      trackNumber: json.data.trackNumber || null,
+      trackingUrl: json.data.trackingUrl || null,
+      logisticName: json.data.logisticName || null,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export type CheckoutQuote =
   | { status: 'ok'; cost: number; vid: string; shippingPerUnit: number; logisticName: string }
   | { status: 'unavailable'; reason: string }
@@ -165,6 +192,11 @@ export async function createCJOrder(input: CJOrderInput) {
   });
   const json = await res.json();
   if (!json?.result) {
+    // Reintento de Stripe de un pedido que CJ ya creó: no es un error
+    if (/ORDER_CODE_EXIST/i.test(String(json?.message))) {
+      const existing = await getCJOrderStatus(body.orderNumber);
+      return { cjOrderId: undefined, logisticName: existing?.logisticName ?? logistic.logisticName, postageUSD: undefined, productUSD: undefined, vid, duplicate: true };
+    }
     throw new Error(`CJ rechazó el pedido: ${json?.code} ${json?.message}`);
   }
   return {

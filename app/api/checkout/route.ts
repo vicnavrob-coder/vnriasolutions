@@ -3,6 +3,7 @@ import Stripe from 'stripe';
 import { getPhysicalProductBySlug } from '@/lib/cj-products';
 import { getProductBySlug } from '@/lib/products';
 import { quoteForCheckout } from '@/lib/cj-orders';
+import { hasProductContent } from '@/lib/product-content';
 import { minimumViablePrice, priceForShipping, MAX_PRICE } from '@/lib/pricing';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -111,7 +112,7 @@ export async function POST(request: NextRequest) {
         payment_method_types: ['card'],
 
         // URLs de redirección
-        success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&type=physical`,
+        success_url: `${baseUrl}/pedido?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${baseUrl}/checkout/cancel`,
 
         // Productos
@@ -206,7 +207,7 @@ export async function POST(request: NextRequest) {
             message: 'Al completar tu compra, aceptas nuestros términos y condiciones. Los envíos se procesan en 24-48h.',
           },
           after_submit: {
-            message: 'Recibirás un email de confirmación con el seguimiento del envío.',
+            message: 'Al terminar verás la página de tu pedido, con su estado y el número de seguimiento cuando salga del almacén. Guárdala en marcadores.',
           },
         },
 
@@ -231,6 +232,11 @@ export async function POST(request: NextRequest) {
       });
 
     } else if (isDigital && digitalProduct) {
+      // Nunca se cobra un producto digital cuyo contenido no existe
+      if (!hasProductContent(digitalProduct.slug)) {
+        console.error('DIGITAL_CONTENT_MISSING:', digitalProduct.slug);
+        return NextResponse.json({ error: 'Este producto no está disponible ahora mismo.' }, { status: 409 });
+      }
       // ========== PRODUCTO DIGITAL ==========
       // No requiere envío, pero sí email y datos de facturación
 
@@ -240,7 +246,7 @@ export async function POST(request: NextRequest) {
         payment_method_types: ['card'],
 
         // URLs de redirección
-        success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&type=digital&product=${digitalProduct.slug}`,
+        success_url: `${baseUrl}/descarga?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${baseUrl}/checkout/cancel`,
 
         // Productos
@@ -269,7 +275,7 @@ export async function POST(request: NextRequest) {
             message: 'Al completar tu compra, aceptas nuestros términos y condiciones.',
           },
           after_submit: {
-            message: 'Recibirás un email con el enlace de descarga inmediatamente después del pago.',
+            message: 'Al terminar el pago verás tu producto al instante, con un enlace permanente para volver a él y opción de guardarlo en PDF.',
           },
         },
 
@@ -280,7 +286,7 @@ export async function POST(request: NextRequest) {
           product_name: digitalProduct.name,
           product_id: digitalProduct.id,
           product_category: digitalProduct.category || '',
-          delivery_method: 'email',
+          delivery_method: 'web',
         },
 
         // ===== EXPIRACIÓN =====
