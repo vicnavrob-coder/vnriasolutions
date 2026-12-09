@@ -7,6 +7,7 @@ const nextConfig = {
       '/descarga': ['./content/productos/*.enc'],
       '/api/descarga': ['./content/productos/*.enc'],
       '/api/checkout': ['./content/productos/*.enc'],
+      '/api/health/productos': ['./content/productos/*.enc'],
     },
   },
 }
