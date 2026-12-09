@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getPhysicalProductBySlug } from '@/lib/cj-products';
 import { getProductBySlug } from '@/lib/products';
-import { fetchProductDetails } from '@/lib/cj-api';
-import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
+import { quoteForCheckout } from '@/lib/cj-orders';
+import { minimumViablePrice, priceForShipping, MAX_PRICE } from '@/lib/pricing';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -50,34 +50,49 @@ export async function POST(request: NextRequest) {
       // Determinar datos del producto (de base de datos o dinámico)
       // El precio NUNCA se toma del navegador sin validar: para productos
       // dinámicos se recalcula en el servidor con el coste real de CJ.
+      const pid = physicalProduct?.cjPid || (typeof dynamicProduct?.cjPid === 'string' ? dynamicProduct.cjPid : '');
+      const sku = physicalProduct?.cjSku || (typeof dynamicProduct?.cjSku === 'string' ? dynamicProduct.cjSku : '');
+      if (!physicalProduct && !/^[A-Za-z0-9-]{6,64}$/.test(pid)) {
+        return NextResponse.json({ error: 'Producto no válido' }, { status: 400 });
+      }
+
+      // Antes de cobrar se consulta a CJ el coste y el envío real: no se vende lo
+      // que no se puede enviar ni lo que daría pérdidas.
+      const unavailable = NextResponse.json(
+        { error: 'Este producto no está disponible ahora mismo. Prueba con otro del catálogo.' },
+        { status: 409 }
+      );
+      const quote = await quoteForCheckout(pid, sku, quantity);
+      if (quote.status === 'unavailable') {
+        console.warn('CHECKOUT_UNAVAILABLE:', pid, quote.reason);
+        return unavailable;
+      }
+      if (quote.status === 'error' && !physicalProduct) {
+        console.error('CHECKOUT_QUOTE_ERROR:', pid, quote.reason);
+        return NextResponse.json(
+          { error: 'No hemos podido verificar el precio. Inténtalo de nuevo en unos minutos.' },
+          { status: 503 }
+        );
+      }
+
       let productPrice: number;
       if (physicalProduct) {
         productPrice = physicalProduct.price;
-      } else {
-        const pid = typeof dynamicProduct?.cjPid === 'string' ? dynamicProduct.cjPid : '';
-        if (!/^[A-Za-z0-9-]{6,64}$/.test(pid)) {
-          return NextResponse.json({ error: 'Producto no válido' }, { status: 400 });
+        // Precio fijo: si con el envío real ya no deja beneficio, no se vende (y se avisa en logs)
+        if (quote.status === 'ok' && productPrice < minimumViablePrice(quote.cost, quote.shippingPerUnit)) {
+          console.warn('PRICE_TOO_LOW:', physicalProduct.slug, { price: productPrice, ...quote });
+          return unavailable;
         }
-        const details = await fetchProductDetails(pid);
-        const cost = details ? parseCJPrice(details.sellPrice) || parseCJPrice(details.sourcePrice) : 0;
-        if (!details || cost <= 0) {
-          return NextResponse.json(
-            { error: 'No hemos podido verificar el precio. Inténtalo de nuevo en unos minutos.' },
-            { status: 503 }
-          );
-        }
-        if (!isSellableCost(cost)) {
-          return NextResponse.json(
-            { error: 'Este producto ya no está disponible. Prueba con otro del catálogo.' },
-            { status: 409 }
-          );
-        }
-        const serverPrice = calculateSellingPrice(cost);
+      } else if (quote.status === 'ok') {
+        const serverPrice = priceForShipping(quote.cost, quote.shippingPerUnit);
+        if (serverPrice > MAX_PRICE) return unavailable;
         const clientPrice = Number(dynamicProduct?.price);
         // Se respeta el precio mostrado solo si no es inferior al calculado
         productPrice = Number.isFinite(clientPrice) && clientPrice >= serverPrice && clientPrice <= serverPrice * 1.5
           ? clientPrice
           : serverPrice;
+      } else {
+        return unavailable;
       }
       const productName = String(physicalProduct?.name || dynamicProduct.name || 'Producto').slice(0, 200);
       const productImages = (physicalProduct?.images || [dynamicProduct.image]).filter(
@@ -88,7 +103,7 @@ export async function POST(request: NextRequest) {
         `${dynamicProduct?.name} - Envío a Europa incluido`;
       const productSlugFinal = physicalProduct?.slug || productSlug;
       const productCjSku = physicalProduct?.cjSku || dynamicProduct?.cjSku || '';
-      const productCjPid = dynamicProduct?.cjPid || '';
+      const productCjPid = physicalProduct?.cjPid || dynamicProduct?.cjPid || '';
 
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',

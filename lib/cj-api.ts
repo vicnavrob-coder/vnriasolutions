@@ -4,7 +4,7 @@
  */
 
 import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-product';
-import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
+import { parseCJPrice, parseCJWeight, calculateSellingPrice, isSellable, BATTERY_PATTERN } from '@/lib/pricing';
 import { buildProductCopy } from '@/lib/product-text';
 import { spanishTitle, productFeatures } from '@/lib/product-title';
 
@@ -230,7 +230,8 @@ export async function fetchTrendingProducts(limit: number = 20): Promise<CJProdu
         if (data.result && data.code === 200 && data.data.list) {
           const validProducts = data.data.list.filter(p => {
             const price = parseCJPrice(p.sellPrice);
-            return price >= 1 && isSellableCost(price) && isTechProduct(p);
+            // Con beneficio (envío según peso) y sin batería de litio (CJ no la envía a la UE)
+            return price >= 1 && isSellable(price, parseCJWeight(p.productWeight)) && !BATTERY_PATTERN.test(p.productNameEn || '') && isTechProduct(p);
           });
           allProducts.push(...validProducts);
         }
@@ -285,7 +286,7 @@ export async function fetchProductDetails(pid: string): Promise<CJProductDetailR
 
 export function transformCJProduct(cjProduct: CJProduct, index: number): PhysicalProduct {
   const costPrice = parseCJPrice(cjProduct.sellPrice) || parseCJPrice(cjProduct.sourcePrice) || 10;
-  const sellingPrice = calculateSellingPrice(costPrice);
+  const sellingPrice = calculateSellingPrice(costPrice, parseCJWeight(cjProduct.productWeight));
   const category = getCategoryFromCJCategory(cjProduct.categoryName, cjProduct.productNameEn);
   const translatedName = spanishTitle(cjProduct.productNameEn);
   const slug = slugify(translatedName);

@@ -3,7 +3,7 @@ import { PhysicalProduct, PhysicalProductCategory } from '@/types/physical-produ
 import { buildProductCopy } from '@/lib/product-text';
 import { spanishTitle, productFeatures } from '@/lib/product-title';
 import { isExcludedProduct } from '@/lib/cj-api';
-import { parseCJPrice, calculateSellingPrice, isSellableCost } from '@/lib/pricing';
+import { parseCJPrice, parseCJWeight, calculateSellingPrice, isSellable, BATTERY_PATTERN } from '@/lib/pricing';
 
 // Tipos de CJ API
 interface CJProduct {
@@ -59,7 +59,7 @@ function mapCategory(categoryName: string): string {
 // Transformar producto CJ a nuestro formato
 function transformProduct(cjProduct: CJProduct): PhysicalProduct {
   const costPrice = parseCJPrice(cjProduct.sellPrice) || parseCJPrice(cjProduct.sourcePrice) || 10;
-  const sellingPrice = calculateSellingPrice(costPrice);
+  const sellingPrice = calculateSellingPrice(costPrice, parseCJWeight(cjProduct.productWeight));
   const category = mapCategory(cjProduct.categoryName);
   const name = spanishTitle(cjProduct.productNameEn);
   const slug = slugify(name);
@@ -203,7 +203,11 @@ export async function GET(request: NextRequest) {
 
       return data.data.list.filter(p => {
         // Solo productos que se pueden vender con beneficio sin pasar de MAX_PRICE
-        return isSellableCost(parseCJPrice(p.sellPrice)) && !isExcludedProduct(p);
+        return (
+          isSellable(parseCJPrice(p.sellPrice), parseCJWeight(p.productWeight)) &&
+          !BATTERY_PATTERN.test(p.productNameEn || '') &&
+          !isExcludedProduct(p)
+        );
       });
     };
 
