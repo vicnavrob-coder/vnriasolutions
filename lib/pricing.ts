@@ -15,6 +15,9 @@ export const MAX_PRICE = 199.99;
 // Supuestos del coste puesto en casa (revisar con datos reales de pedidos CJ).
 // CJ da el coste en USD; se trata como EUR, lo que deja algo de colchón.
 export const SHIPPING_ESTIMATE = 6; // € envío CJ a Europa (estimación conservadora)
+// Arancel fijo de la UE para envíos B2C de menos de 150 € desde fuera de la UE,
+// vigente del 1-jul-2026 al 1-jul-2028 (Reglamento (UE) 2026/382): 3 € por artículo
+export const EU_LOW_VALUE_DUTY = 3;
 export const VAT_RATE = 0.21; // IVA España; el precio mostrado lo incluye
 export const FEES_RATE = 0.03; // Stripe + cambio de divisa
 export const RETURNS_RATE = 0.05; // provisión por devoluciones e incidencias
@@ -34,14 +37,14 @@ export function parseCJPrice(price: number | string | undefined | null): number 
   return parts.length ? Math.max(...parts) : 0;
 }
 
-// Precio mínimo que cubre coste + envío + IVA + comisiones + devoluciones + MIN_PROFIT
+// Precio mínimo que cubre coste + envío + arancel + IVA + comisiones + devoluciones + MIN_PROFIT
 export function minimumViablePrice(costPrice: number): number {
-  return (costPrice + SHIPPING_ESTIMATE + MIN_PROFIT) / NET_SHARE;
+  return (costPrice + SHIPPING_ESTIMATE + EU_LOW_VALUE_DUTY + MIN_PROFIT) / NET_SHARE;
 }
 
 // Beneficio estimado por unidad a un precio dado (para análisis y reportes)
 export function estimatedProfit(costPrice: number, sellingPrice: number): number {
-  return Math.round((sellingPrice * NET_SHARE - costPrice - SHIPPING_ESTIMATE) * 100) / 100;
+  return Math.round((sellingPrice * NET_SHARE - costPrice - SHIPPING_ESTIMATE - EU_LOW_VALUE_DUTY) * 100) / 100;
 }
 
 // Determinista: el mismo coste siempre da el mismo precio de venta.
