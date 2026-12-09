@@ -49,7 +49,7 @@ export default function ProductModal({
       >
         {/* Header con botón cerrar */}
         <div className="sticky top-0 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between z-10">
-          <h2 className="text-lg font-medium text-[#0F1111] line-clamp-1">{product.name}</h2>
+          <h2 className="text-lg font-medium text-slate-900 line-clamp-1">{product.name}</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-gray-100 rounded-full transition-colors"
@@ -115,7 +115,7 @@ export default function ProductModal({
               )}
 
               {/* Título completo */}
-              <h1 className="text-xl md:text-2xl font-medium text-[#0F1111] leading-tight">
+              <h1 className="text-xl md:text-2xl font-medium text-slate-900 leading-tight">
                 {product.name}
               </h1>
 
@@ -125,7 +125,7 @@ export default function ProductModal({
                   <span className="text-3xl font-medium text-[#B12704]">
                     {product.price.toFixed(2)}€
                   </span>
-                  <span className="text-sm text-[#565959]">IVA incluido</span>
+                  <span className="text-sm text-slate-500">IVA incluido</span>
                 </div>
                 <div className="mt-2 text-sm text-[#007600]">
                   <span className="font-medium">Envío GRATIS</span> a España y Europa
@@ -137,7 +137,7 @@ export default function ProductModal({
                 <svg className="w-5 h-5 text-[#007185]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span className="text-[#0F1111]">
+                <span className="text-slate-900">
                   Entrega estimada: <span className="font-medium">{product.shippingDays}</span>
                 </span>
               </div>
@@ -157,7 +157,7 @@ export default function ProductModal({
                 >
                   {buying ? 'Procesando...' : 'Comprar ahora'}
                 </button>
-                <div className="flex items-center justify-center gap-4 text-xs text-[#565959]">
+                <div className="flex items-center justify-center gap-4 text-xs text-slate-500">
                   <span className="flex items-center gap-1">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -176,10 +176,10 @@ export default function ProductModal({
               {/* Características */}
               {product.features && product.features.length > 0 && (
                 <div className="pt-4 border-t border-gray-200">
-                  <h3 className="font-medium text-[#0F1111] mb-2">Características</h3>
+                  <h3 className="font-medium text-slate-900 mb-2">Características</h3>
                   <ul className="space-y-1">
                     {product.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-[#0F1111]">
+                      <li key={idx} className="flex items-start gap-2 text-sm text-slate-900">
                         <svg className="w-4 h-4 text-[#007600] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
@@ -194,8 +194,8 @@ export default function ProductModal({
 
           {/* Descripción completa */}
           <div className="mt-6 pt-6 border-t border-gray-200">
-            <h3 className="font-medium text-[#0F1111] mb-3">Descripción del producto</h3>
-            <p className="text-sm text-[#0F1111] leading-relaxed whitespace-pre-line">
+            <h3 className="font-medium text-slate-900 mb-3">Descripción del producto</h3>
+            <p className="text-sm text-slate-900 leading-relaxed whitespace-pre-line">
               {product.description}
             </p>
           </div>
@@ -203,12 +203,12 @@ export default function ProductModal({
           {/* Especificaciones */}
           {product.specs && product.specs.length > 0 && (
             <div className="mt-6 pt-6 border-t border-gray-200">
-              <h3 className="font-medium text-[#0F1111] mb-3">Especificaciones técnicas</h3>
+              <h3 className="font-medium text-slate-900 mb-3">Especificaciones técnicas</h3>
               <div className="grid sm:grid-cols-2 gap-2">
                 {product.specs.map((spec, idx) => (
                   <div key={idx} className="flex text-sm">
-                    <span className="font-medium text-[#565959] w-32 flex-shrink-0">{spec.label}:</span>
-                    <span className="text-[#0F1111]">{spec.value}</span>
+                    <span className="font-medium text-slate-500 w-32 flex-shrink-0">{spec.label}:</span>
+                    <span className="text-slate-900">{spec.value}</span>
                   </div>
                 ))}
               </div>

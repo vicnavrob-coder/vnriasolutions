@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import SubscribeForm from '@/components/SubscribeForm';
 import { notFound } from 'next/navigation';
 import {
   articles,
@@ -152,12 +153,23 @@ export default async function ArticlePage({ params }: Props) {
 
             <article className="article-content" dangerouslySetInnerHTML={{ __html: html }} />
 
+            {/* Newsletter + kit gratuito */}
+            <section className="no-print mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+              <p className="text-sm font-semibold text-blue-600">Gratis</p>
+              <h2 className="mt-1 text-xl sm:text-2xl font-bold text-slate-900">¿Te ha servido? Llévate 25 prompts listos para usar</h2>
+              <p className="mt-2 mb-5 text-slate-600">
+                Suscríbete y desbloquea al momento el kit de inicio: una guía rápida para escribir buenos prompts y 25 prompts
+                para trabajo, estudio y vida diaria.
+              </p>
+              <SubscribeForm source={`blog-${slug}`.slice(0, 40)} />
+            </section>
+
             {/* Productos recomendados */}
             {recommended.length > 0 && (
               <section className="mt-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 p-6 sm:p-8 text-white">
                 <h2 className="text-2xl font-bold mb-2">Lleva tu uso de la IA al siguiente nivel</h2>
                 <p className="text-indigo-100 mb-6">
-                  Prompts probados y listos para copiar. Ahorra horas desde el primer día.
+                  Prompts listos para copiar, con índice completo y una muestra gratuita en cada ficha.
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {recommended.map((p) => (
@@ -170,9 +182,6 @@ export default async function ArticlePage({ params }: Props) {
                       <div className="text-sm text-indigo-100 line-clamp-2 mb-3">{p.shortDescription}</div>
                       <div className="font-bold">
                         {p.price}€
-                        {p.originalPrice && (
-                          <span className="ml-2 text-sm font-normal line-through text-indigo-200">{p.originalPrice}€</span>
-                        )}
                       </div>
                     </Link>
                   ))}
@@ -227,11 +236,15 @@ export default async function ArticlePage({ params }: Props) {
                     </li>
                   ))}
                 </ol>
-                <Link
-                  href="/tienda"
-                  className="mt-8 block text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-3 rounded-lg transition"
-                >
-                  Ver prompts y cursos
+                <div className="mt-8 rounded-xl bg-slate-900 p-4 text-white">
+                  <p className="text-sm font-semibold">Kit gratis: 25 prompts</p>
+                  <p className="mt-1 text-xs text-slate-300">Guía rápida + prompts listos para copiar.</p>
+                  <Link href="/kit-gratis" className="mt-3 block rounded-lg bg-white px-3 py-2 text-center text-sm font-semibold text-slate-900 hover:bg-slate-100">
+                    Conseguir el kit
+                  </Link>
+                </div>
+                <Link href="/tienda" className="mt-3 block text-center text-sm font-medium text-blue-600 hover:underline">
+                  Ver prompts y plantillas →
                 </Link>
               </div>
             </aside>

@@ -81,7 +81,9 @@
   @apply bg-slate-100 text-pink-700 px-1.5 py-0.5 rounded text-[0.9em];
 }
 .article-content pre {
-  @apply bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto text-sm leading-relaxed my-6;
+  @apply bg-slate-900 text-slate-100 p-4 pt-10 sm:pt-4 sm:pr-24 rounded-xl overflow-x-auto text-sm leading-relaxed my-6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .article-content pre code {
   @apply bg-transparent text-inherit p-0;
@@ -117,4 +119,22 @@
   main { padding-top: 0 !important; }
   .article-content pre { white-space: pre-wrap; break-inside: avoid; }
   .article-content h2 { break-after: avoid; }
+}
+
+/* Botón "Copiar" de los bloques de prompts */
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  background: #fff;
 }

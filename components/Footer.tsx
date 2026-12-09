@@ -1,70 +1,51 @@
 import Link from 'next/link';
+import SubscribeForm from './SubscribeForm';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 border-t border-slate-200">
+    <footer className="no-print bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
-          <div className="col-span-2 md:col-span-1 mb-4 md:mb-0">
-            <Link href="/" className="text-xl font-semibold text-slate-900 mb-3 block">
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_2fr] mb-10">
+          <div>
+            <Link href="/" className="text-xl font-bold text-slate-900 block">
               VNR<span className="text-blue-600">.</span>IA
             </Link>
-            <p className="text-slate-500 text-sm leading-relaxed">
-              Productos de IA para profesionales y empresas.
+            <p className="mt-2 text-slate-500 text-sm leading-relaxed max-w-sm">
+              Guías, comparativas y prompts de IA en español para trabajar, estudiar y crear mejor.
             </p>
-          </div>
-
-          {/* Productos */}
-          <div>
-            <h4 className="font-medium text-slate-900 mb-3 sm:mb-4 text-sm">Productos</h4>
-            <div className="space-y-2.5">
-              <Link href="/tienda" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                Tienda
-              </Link>
-              <Link href="/tienda/accesorios" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                Accesorios Tech
-              </Link>
+            <div className="mt-5 max-w-md">
+              <p className="text-sm font-semibold text-slate-900 mb-2">Newsletter + kit de 25 prompts gratis</p>
+              <SubscribeForm source="footer" buttonLabel="Suscribirme" compact />
             </div>
           </div>
-
-          {/* Contenido */}
-          <div>
-            <h4 className="font-medium text-slate-900 mb-3 sm:mb-4 text-sm">Recursos</h4>
-            <div className="space-y-2.5">
-              <Link href="/blog" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                Blog
-              </Link>
-              <Link href="/noticias" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                Actualidad IA
-              </Link>
-              <Link href="/blog/chatgpt-vs-claude-comparativa-2026" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                ChatGPT vs Claude
-              </Link>
-              <Link href="/blog/mejores-herramientas-ia-gratis-2026" className="block text-slate-500 hover:text-slate-900 text-sm transition">
-                Herramientas IA gratis
-              </Link>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div>
+              <h4 className="font-medium text-slate-900 mb-3 text-sm">Aprende</h4>
+              <div className="space-y-2.5 text-sm">
+                <Link href="/blog" className="block text-slate-500 hover:text-slate-900">Guías</Link>
+                <Link href="/noticias" className="block text-slate-500 hover:text-slate-900">Actualidad IA</Link>
+                <Link href="/blog/chatgpt-vs-claude-comparativa-2026" className="block text-slate-500 hover:text-slate-900">ChatGPT vs Claude</Link>
+                <Link href="/blog/mejores-herramientas-ia-gratis-2026" className="block text-slate-500 hover:text-slate-900">Herramientas IA gratis</Link>
+                <Link href="/buscar" className="block text-slate-500 hover:text-slate-900">Buscar</Link>
+              </div>
             </div>
-          </div>
-
-          {/* Contacto */}
-          <div>
-            <h4 className="font-medium text-slate-900 mb-3 sm:mb-4 text-sm">Contacto</h4>
-            <div className="space-y-2.5">
-              <a
-                href="mailto:VNR.IAsolutions@gmail.com"
-                className="block text-slate-500 hover:text-slate-900 text-sm transition"
-              >
-                Email
-              </a>
-              <a
-                href="https://wa.me/41799456000"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-slate-500 hover:text-slate-900 text-sm transition"
-              >
-                WhatsApp
-              </a>
+            <div>
+              <h4 className="font-medium text-slate-900 mb-3 text-sm">Tienda</h4>
+              <div className="space-y-2.5 text-sm">
+                <Link href="/tienda" className="block text-slate-500 hover:text-slate-900">Prompts y plantillas</Link>
+                <Link href="/tienda/accesorios" className="block text-slate-500 hover:text-slate-900">Accesorios tech</Link>
+                <Link href="/kit-gratis" className="block text-slate-500 hover:text-slate-900">Kit gratis</Link>
+                <Link href="/cuenta" className="block text-slate-500 hover:text-slate-900">Mi cuenta y compras</Link>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-medium text-slate-900 mb-3 text-sm">Ayuda</h4>
+              <div className="space-y-2.5 text-sm">
+                <Link href="/faq" className="block text-slate-500 hover:text-slate-900">Preguntas frecuentes</Link>
+                <Link href="/legal/condiciones" className="block text-slate-500 hover:text-slate-900">Envíos y devoluciones</Link>
+                <a href="mailto:VNR.IAsolutions@gmail.com" className="block text-slate-500 hover:text-slate-900">Email</a>
+                <a href="https://wa.me/41799456000" target="_blank" rel="noopener noreferrer" className="block text-slate-500 hover:text-slate-900">WhatsApp</a>
+              </div>
             </div>
           </div>
         </div>
@@ -80,8 +61,7 @@ export default function Footer() {
             <Link href="/legal/privacidad" className="text-slate-500 hover:text-slate-800 transition">Privacidad</Link>
             <Link href="/legal/cookies" className="text-slate-500 hover:text-slate-800 transition">Cookies</Link>
             <a href="/affiliate-disclosure.html" className="text-slate-500 hover:text-slate-800 transition">Afiliados</a>
-            <Link href="/faq" className="text-slate-500 hover:text-slate-800 transition">FAQ</Link>
-          </nav>
+                      </nav>
         </div>
       </div>
 

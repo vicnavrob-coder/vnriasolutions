@@ -13,14 +13,14 @@ export const categories: Record<string, Category> = {
     name: 'Cursos y Tutoriales',
     slug: 'cursos',
     icon: '🎥',
-    description: 'Aprende paso a paso con nuestros cursos en video y tutoriales',
+    description: 'Aprende paso a paso con nuestros cursos en vídeo y tutoriales',
   },
   ebooks: {
     id: 'ebooks',
-    name: 'Ebooks y Guias',
+    name: 'Ebooks y Guías',
     slug: 'ebooks',
     icon: '📖',
-    description: 'Guias completas y ebooks en formato digital descargable',
+    description: 'Guías completas y ebooks en formato digital descargable',
   },
   plantillas: {
     id: 'plantillas',

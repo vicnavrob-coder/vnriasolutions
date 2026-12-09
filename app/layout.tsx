@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieBanner from "@/components/CookieBanner";
+import Providers from "@/components/Providers";
+import CopyCodeButtons from "@/components/CopyCodeButtons";
 import { SITE_URL } from "@/lib/blog";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -66,12 +68,15 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-white text-slate-900">
-        <Navbar />
-        <main className="pt-14 sm:pt-16">
-          {children}
-        </main>
-        <Footer />
-        <CookieBanner />
+        <Providers>
+          <Navbar />
+          <main className="pt-14 sm:pt-16">
+            {children}
+          </main>
+          <Footer />
+          <CookieBanner />
+          <CopyCodeButtons />
+        </Providers>
         <Analytics />
         <SpeedInsights />
       </body>

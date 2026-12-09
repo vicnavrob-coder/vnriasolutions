@@ -21,6 +21,17 @@ export default function Privacidad() {
           ejecución del contrato (art. 6.1.b RGPD) y obligaciones fiscales y contables (art. 6.1.c RGPD).
         </li>
         <li>
+          <strong>Cuenta con Google:</strong> si entras con Google recibimos tu nombre, email y foto de perfil (nunca tu
+          contraseña). Los usamos para crear tu cuenta, mostrarte tus compras en «Mi cuenta» y desbloquear los recursos
+          gratuitos. Base legal: ejecución del servicio que solicitas (art. 6.1.b RGPD).
+        </li>
+        <li>
+          <strong>Newsletter:</strong> tu email (y tu nombre, si nos lo das), la fecha de tu consentimiento y desde qué
+          página te suscribiste. Lo usamos para enviarte guías y novedades de IA y para darte acceso al kit gratuito. Base
+          legal: tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras desde el enlace de baja de cada
+          email, desde «Mi cuenta» o escribiéndonos.
+        </li>
+        <li>
           <strong>Consultas:</strong> los datos que nos envíes por email o WhatsApp, para responderte. Base legal: tu
           solicitud (art. 6.1.b RGPD).
         </li>
@@ -36,8 +47,9 @@ export default function Privacidad() {
       <h2>Con quién se comparten</h2>
       <ul>
         <li>
-          <strong>Stripe</strong> (pagos): procesa el pago y los datos de facturación. Stripe trata los datos de la
-          tarjeta; nosotros no los vemos.
+          <strong>Stripe</strong> (pagos y lista de contactos): procesa el pago y los datos de facturación (los datos de
+          la tarjeta los trata Stripe; nosotros no los vemos) y guarda nuestra lista de clientes, usuarios registrados y
+          suscriptores de la newsletter.
         </li>
         <li>
           <strong>CJ Dropshipping</strong> (almacén y envío de productos físicos): recibe el nombre, la dirección, el
@@ -46,8 +58,8 @@ export default function Privacidad() {
           (art. 49.1.b RGPD). Los datos también llegan al transportista que entrega el paquete.
         </li>
         <li>
-          <strong>Vercel</strong> (alojamiento web) y <strong>Google</strong> (Analytics, solo con tu
-          consentimiento), con garantías del Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo.
+          <strong>Vercel</strong> (alojamiento web) y <strong>Google</strong> (inicio de sesión con Google, si lo usas, y
+          Analytics, solo con tu consentimiento), con garantías del Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo.
         </li>
         <li>Administraciones públicas cuando la ley lo exija.</li>
       </ul>
@@ -55,6 +67,8 @@ export default function Privacidad() {
       <h2>Cuánto tiempo los conservamos</h2>
       <ul>
         <li>Datos de compras: el tiempo que exige la normativa fiscal y mercantil (habitualmente 6 años o más).</li>
+        <li>Cuenta y newsletter: mientras la mantengas; al darte de baja o pedir la supresión dejamos de usarlos y los
+          borramos, salvo los asociados a compras que debamos conservar por ley.</li>
         <li>Consultas: hasta 2 años después del último contacto.</li>
         <li>Estadísticas de Google Analytics: 14 meses.</li>
       </ul>

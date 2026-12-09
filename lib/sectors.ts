@@ -6,22 +6,22 @@ export const sectors: Record<string, Sector> = {
     name: 'Profesores y Educadores',
     slug: 'profesores-educadores',
     icon: '📚',
-    description: 'Recursos de IA para transformar tu ensenanza y crear material educativo de calidad',
+    description: 'Recursos de IA para transformar tu enseñanza y crear material educativo de calidad',
     color: '#3b82f6',
     seo: {
       title: 'IA para Profesores y Educadores',
-      description: 'Prompts, cursos y herramientas de IA disenados para educadores. Crea examenes, planifica clases y da feedback personalizado.',
+      description: 'Prompts, cursos y herramientas de IA diseñados para educadores. Crea exámenes, planifica clases y da feedback personalizado.',
     }
   },
   ninos: {
     id: 'ninos',
-    name: 'Ninos e Infantil',
+    name: 'Niños e Infantil',
     slug: 'ninos-infantil',
     icon: '🧒',
-    description: 'Contenido educativo adaptado para los mas pequenos con IA',
+    description: 'Contenido educativo adaptado para los más pequeños con IA',
     color: '#f59e0b',
     seo: {
-      title: 'IA Educativa para Ninos',
+      title: 'IA Educativa para Niños',
       description: 'Recursos educativos con IA para aprendizaje infantil. Actividades interactivas y contenido adaptado por edad.',
     }
   },
@@ -34,7 +34,7 @@ export const sectors: Record<string, Sector> = {
     color: '#8b5cf6',
     seo: {
       title: 'Recursos Pro de IA',
-      description: 'Herramientas y recursos avanzados para profesionales de IA. Prompts especializados y cursos tecnicos.',
+      description: 'Herramientas y recursos avanzados para profesionales de IA. Prompts especializados y cursos técnicos.',
     }
   },
   'vida-cotidiana': {
@@ -42,11 +42,11 @@ export const sectors: Record<string, Sector> = {
     name: 'Vida Cotidiana',
     slug: 'vida-cotidiana',
     icon: '🏠',
-    description: 'IA practica para simplificar tu dia a dia y ser mas productivo',
+    description: 'IA práctica para simplificar tu día a día y ser más productivo',
     color: '#22c55e',
     seo: {
-      title: 'IA para tu Dia a Dia',
-      description: 'Simplifica tu vida diaria con prompts y herramientas de IA. Organizacion, productividad y tareas del hogar.',
+      title: 'IA para tu Día a Día',
+      description: 'Simplifica tu vida diaria con prompts y herramientas de IA. Organización, productividad y tareas del hogar.',
     }
   },
   negocios: {
@@ -54,23 +54,23 @@ export const sectors: Record<string, Sector> = {
     name: 'Negocios y Emprendedores',
     slug: 'negocios-emprendedores',
     icon: '💼',
-    description: 'Escala tu negocio con inteligencia artificial y automatizacion',
+    description: 'Escala tu negocio con inteligencia artificial y automatización',
     color: '#06b6d4',
     seo: {
       title: 'IA para Negocios',
-      description: 'Automatiza y escala tu negocio con herramientas de IA. Marketing, ventas, productividad y mas.',
+      description: 'Automatiza y escala tu negocio con herramientas de IA. Marketing, ventas, productividad y más.',
     }
   },
   creativos: {
     id: 'creativos',
-    name: 'Creativos y Disenadores',
+    name: 'Creativos y Diseñadores',
     slug: 'creativos-disenadores',
     icon: '🎨',
-    description: 'Potencia tu creatividad con IA para diseno, arte y contenido visual',
+    description: 'Potencia tu creatividad con IA para diseño, arte y contenido visual',
     color: '#ec4899',
     seo: {
       title: 'IA para Creativos',
-      description: 'Recursos de IA para disenadores y profesionales creativos. Prompts para Midjourney, DALL-E y mas.',
+      description: 'Recursos de IA para diseñadores y profesionales creativos. Prompts para Midjourney, DALL-E y más.',
     }
   },
   estudiantes: {
@@ -78,11 +78,11 @@ export const sectors: Record<string, Sector> = {
     name: 'Estudiantes y Universitarios',
     slug: 'estudiantes-universitarios',
     icon: '🎓',
-    description: 'Aprende mas rapido y mejor con asistencia de IA',
+    description: 'Aprende más rápido y mejor con asistencia de IA',
     color: '#f97316',
     seo: {
       title: 'IA para Estudiantes',
-      description: 'Herramientas de IA para potenciar tu aprendizaje. Resúmenes, investigacion, TFG/TFM y productividad academica.',
+      description: 'Herramientas de IA para potenciar tu aprendizaje. Resúmenes, investigación, TFG/TFM y productividad académica.',
     }
   },
   salud: {
@@ -94,7 +94,7 @@ export const sectors: Record<string, Sector> = {
     color: '#14b8a6',
     seo: {
       title: 'IA para Salud y Bienestar',
-      description: 'Recursos de IA para profesionales de la salud. Fitness, nutricion, salud mental y bienestar.',
+      description: 'Recursos de IA para profesionales de la salud. Fitness, nutrición, salud mental y bienestar.',
     }
   },
 };

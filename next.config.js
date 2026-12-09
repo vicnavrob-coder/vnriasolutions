@@ -8,6 +8,7 @@ const nextConfig = {
       '/api/descarga': ['./content/productos/*.enc'],
       '/api/checkout': ['./content/productos/*.enc'],
       '/api/health/productos': ['./content/productos/*.enc'],
+      '/kit-gratis': ['./content/productos/kit-gratis.md.enc'],
     },
   },
   // Páginas HTML antiguas: las de venta de productos retirados y las legales
