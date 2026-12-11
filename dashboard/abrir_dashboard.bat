@@ -1,12 +1,4 @@
 @echo off
-title Dashboard VNR
+rem Arranca el panel VNR (servidor local en http://127.0.0.1:8765) y lo abre en Chrome (perfil del proyecto)
 cd /d "%~dp0"
-echo Actualizando datos (Stripe, sitio, CJ)...
-python update_dashboard.py
-rem Se abre en el perfil de Chrome del proyecto (Profile 1, cuenta de VNR)
-set "CHROME=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
-if exist "%CHROME%" (
-  start "" "%CHROME%" --profile-directory="Profile 1" "%~dp0index.html"
-) else (
-  start "" "%~dp0index.html"
-)
+start "" pythonw "%~dp0server.py"
