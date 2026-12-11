@@ -2,7 +2,14 @@
 
 Dashboard local para monitorear vnriasolutions.com
 
-## Uso Rapido
+## Uso en Windows (PC)
+
+Doble clic en el acceso directo **Dashboard VNR** del escritorio
+(o en `abrir_dashboard.bat`): actualiza los datos y abre el panel.
+
+`dashboard_data.json` / `dashboard_data.js` no van a git (contienen datos de clientes y el repo es publico).
+
+## Uso Rapido (Mac)
 
 ```bash
 # Abrir dashboard (actualiza datos y abre en navegador)

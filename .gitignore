@@ -39,3 +39,7 @@ next-env.d.ts
 
 # Contenido de pago en claro: nunca a git (el repo es público). Se sube cifrado (*.enc)
 content/productos/*.md
+
+# Dashboard local: datos de clientes (repo publico)
+dashboard/dashboard_data.json
+dashboard/dashboard_data.js

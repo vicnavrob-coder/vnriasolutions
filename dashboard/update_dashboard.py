@@ -6,7 +6,14 @@ Ejecutar: python3 update_dashboard.py
 
 import json
 import os
+import sys
 import requests
+
+# Consola de Windows: evitar errores con emojis
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -17,11 +24,14 @@ ENV_FILE = SCRIPT_DIR.parent / ".env.local"
 ENV_FILE_ALT = Path.home() / "agente-personal" / ".env"
 
 # URLs a verificar
+SITE = "https://vnriasolutions.com"
 SITE_URLS = [
-    "https://vnriasolutions.vercel.app",
-    "https://vnriasolutions.vercel.app/tienda",
-    "https://vnriasolutions.vercel.app/tienda/accesorios",
-    "https://vnriasolutions.vercel.app/blog",
+    SITE,
+    f"{SITE}/tienda",
+    f"{SITE}/tienda/accesorios",
+    f"{SITE}/blog",
+    f"{SITE}/kit-gratis",
+    f"{SITE}/sitemap.xml",
 ]
 
 def load_env():
@@ -30,12 +40,12 @@ def load_env():
     # Intentar primero .env.local del proyecto
     env_file = ENV_FILE if ENV_FILE.exists() else ENV_FILE_ALT
     if env_file.exists():
-        with open(env_file) as f:
+        with open(env_file, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith("#") and "=" in line:
                     key, value = line.split("=", 1)
-                    env_vars[key] = value
+                    env_vars[key.strip()] = value.strip().strip('"').strip("'")
     return env_vars
 
 def check_site_status():
@@ -224,7 +234,7 @@ def get_cj_data():
     """Obtener datos de CJ Dropshipping API"""
     try:
         # Trending products
-        r = requests.get("https://vnriasolutions.vercel.app/api/cj/trending", timeout=15)
+        r = requests.get(f"{SITE}/api/cj/trending", timeout=15)
         if r.status_code == 200:
             data = r.json()
             return {
@@ -240,14 +250,14 @@ def get_site_summary():
     """Resumen del sitio"""
     cj_data = get_cj_data()
     return {
-        "domain": "vnriasolutions.vercel.app",
+        "domain": "vnriasolutions.com",
         "hosting": "Vercel",
         "sections": {
             "tienda_digital": "/tienda",
             "tienda_fisica": "/tienda/accesorios",
             "blog": "/blog",
         },
-        "products_digital": 16,
+        "products_digital": len(list((SCRIPT_DIR.parent / "content" / "productos").glob("*.md.enc"))) - 1,  # sin kit-gratis
         "products_physical_cj": cj_data.get("trending_count", 0),
         "cj_api_ok": cj_data.get("api_ok", False),
     }
@@ -296,8 +306,13 @@ def main():
     }
 
     # Guardar
-    with open(DATA_FILE, "w") as f:
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+    # Copia como .js: el navegador no deja leer el .json desde file://
+    with open(SCRIPT_DIR / "dashboard_data.js", "w", encoding="utf-8") as f:
+        f.write("window.DASHBOARD_DATA = ")
+        json.dump(data, f, ensure_ascii=False)
+        f.write(";\n")
 
     print(f"\n✅ Dashboard actualizado")
     print(f"   📁 Datos guardados en: {DATA_FILE}")

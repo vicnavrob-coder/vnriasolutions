@@ -381,11 +381,11 @@
         </div>
         <div class="section-body">
             <div class="quick-links">
-                <a href="https://vnriasolutions.vercel.app" target="_blank" class="quick-link">
+                <a href="https://vnriasolutions.com" target="_blank" class="quick-link">
                     <span class="quick-link-icon">🌐</span>
                     <span class="quick-link-text">Ver Sitio Web</span>
                 </a>
-                <a href="https://vnriasolutions.vercel.app/tienda/accesorios" target="_blank" class="quick-link">
+                <a href="https://vnriasolutions.com/tienda/accesorios" target="_blank" class="quick-link">
                     <span class="quick-link-icon">🛍️</span>
                     <span class="quick-link-text">Tienda Accesorios</span>
                 </a>
@@ -417,15 +417,17 @@
         </div>
     </div>
 
+    <script src="dashboard_data.js"></script>
     <script>
         async function loadData() {
             try {
+                if (window.DASHBOARD_DATA) { updateUI(window.DASHBOARD_DATA); return; }
                 const response = await fetch('dashboard_data.json?' + Date.now());
                 const data = await response.json();
                 updateUI(data);
             } catch (error) {
                 console.error('Error cargando datos:', error);
-                document.getElementById('last-update').textContent = 'Error - Ejecuta: python3 update_dashboard.py';
+                document.getElementById('last-update').textContent = 'Error - Abre el dashboard con abrir_dashboard.bat';
             }
         }
 
@@ -507,7 +509,7 @@
             // Estado URLs
             if (data.site_status) {
                 document.getElementById('url-status').innerHTML = data.site_status.map(s => {
-                    const shortUrl = s.url.replace('https://vnriasolutions.vercel.app', '') || '/';
+                    const shortUrl = s.url.replace('https://vnriasolutions.com', '') || '/';
                     return `
                         <tr>
                             <td>${shortUrl}</td>
