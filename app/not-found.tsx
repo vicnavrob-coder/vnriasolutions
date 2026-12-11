@@ -49,7 +49,7 @@ export default function NotFound() {
           </h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <Link
-              href="/comparadores/chatgpt-vs-claude-2026.html"
+              href="/blog/chatgpt-vs-claude-comparativa-2026"
               className="group flex items-start gap-3 p-3 rounded-xl hover:bg-white transition"
             >
               <span className="text-2xl">🤖</span>
@@ -61,7 +61,7 @@ export default function NotFound() {
               </div>
             </Link>
             <Link
-              href="/herramientas/mejores-ia-gratis-2026.html"
+              href="/blog/mejores-herramientas-ia-gratis-2026"
               className="group flex items-start gap-3 p-3 rounded-xl hover:bg-white transition"
             >
               <span className="text-2xl">🛠️</span>
@@ -73,7 +73,7 @@ export default function NotFound() {
               </div>
             </Link>
             <Link
-              href="/tutoriales/claude-programacion-2026.html"
+              href="/blog/claude-programacion-tutorial-2026"
               className="group flex items-start gap-3 p-3 rounded-xl hover:bg-white transition"
             >
               <span className="text-2xl">💻</span>

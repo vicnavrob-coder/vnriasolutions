@@ -1,563 +1,422 @@
-# Cómo Usar Claude para Programación: Tutorial Completo 2026
+# Claude para Programar: Tutorial Paso a Paso (2026)
 
-**Última actualización:** Noviembre 2026
+**Última actualización:** Diciembre 2026
 
-Claude se ha convertido en una de las herramientas de IA más potentes para programadores en 2026. Con su ventana de contexto de 200K tokens y capacidad de razonamiento profundo, **Claude puede ayudarte a programar de forma más eficiente, depurar código complejo y aprender nuevas tecnologías más rápido.**
+Claude se ha convertido en una de las herramientas de IA más usadas por programadores. La diferencia respecto a hace un año es grande: ya no se trata solo de pegar código en un chat y esperar una respuesta. Con **Claude Code**, el agente de programación de Anthropic, Claude puede leer tu proyecto, editar archivos y ejecutar comandos en tu terminal, siempre bajo tu supervisión.
 
-En este tutorial completo aprenderás cómo usar Claude para programación, desde lo básico hasta técnicas avanzadas.
+En este tutorial aprenderás a usar **Claude para programar** de forma práctica: qué plan y qué modelo elegir, cuándo usar el chat, Claude Code o la API, un flujo de trabajo completo (explicar, generar, depurar, probar, refactorizar y revisar) y los límites que conviene tener claros para no meter errores ni filtrar datos sensibles.
 
-## ¿Por Qué Claude es Excelente para Programación?
+Si es la primera vez que usas Claude, empieza por nuestro [tutorial de Claude en español](/blog/tutorial-claude-espanol-guia-completa-2026), donde explicamos la cuenta, la interfaz y las funciones básicas.
 
-Antes de empezar, entendamos por qué Claude destaca en programación:
+## Por qué Claude encaja bien en programación
 
-### Ventajas de Claude para Programadores
+Antes de entrar en materia, estas son las razones prácticas por las que muchos desarrolladores lo usan a diario:
 
-1. **Ventana de contexto masiva (200K tokens)**
-   - Analiza bases de código completas
-   - Mantiene contexto de proyectos grandes
-   - Recuerda toda la conversación de debugging
+- **Contexto amplio:** según el modelo, Claude trabaja con una ventana de contexto de hasta 1 millón de tokens en todos los planes. Eso permite meter muchos archivos, logs largos o documentación técnica en una misma conversación.
+- **Agente de programación incluido desde Pro:** Claude Code viene en el plan Pro (20 $/mes) y superiores, sin coste adicional de suscripción.
+- **Explicaciones estructuradas:** suele razonar paso a paso y justificar sus decisiones, algo muy útil cuando revisas código ajeno o aprendes un lenguaje nuevo.
+- **Búsqueda web en todos los planes:** puede consultar documentación actualizada de una librería y citar la fuente, en lugar de depender solo de lo que aprendió durante su entrenamiento.
 
-2. **Razonamiento profundo**
-   - Entiende arquitectura compleja
-   - Detecta bugs sutiles
-   - Sugiere mejores prácticas
+Nada de esto significa que el código que genera sea siempre correcto. Más adelante verás cómo verificarlo.
 
-3. **Precisión superior**
-   - Menos "alucinaciones" que otras IAs
-   - Código más confiable
-   - Mejor comprensión de requisitos
+## Paso 1: Elige plan y modelo
 
-4. **Soporte multi-lenguaje**
-   - Python, JavaScript, TypeScript, Java, C++, Rust, Go
-   - Frameworks modernos (React, Next.js, Django, FastAPI)
-   - SQL, Shell scripting, RegEx
+### Planes de Claude para programadores
 
-## Casos de Uso: Qué Puedes Hacer con Claude
+| Plan | Precio | Qué te da para programar |
+|------|--------|--------------------------|
+| **Free** | 0 $ | Sonnet 5.5 y Haiku en el chat, búsqueda web, Artifacts. Límites cada 5 horas y semanales. **Sin Claude Code** |
+| **Pro** | 20 $/mes (17 $/mes anual) | Más uso, Opus 5.5, **Claude Code**, Proyectos, Research. Fable con créditos de uso |
+| **Max** | 100 $/mes | 5 veces el uso de Pro, Fable incluido (hasta el 50 % del límite semanal), 100 $/mes en créditos de API |
+| **Ultra** | 200 $/mes | El plan individual con más uso |
+| **Team** | Desde 25 $/usuario/mes (20 $ anual) | Para equipos de 2 a 150 personas, SSO y sin entrenamiento con tus datos por defecto |
+| **Enterprise** | 20 $/asiento/mes + uso a precio de API | Fable incluido, SCIM, auditoría y controles de retención |
 
-### 1. Generar Código desde Cero
+*Precios en dólares según la página oficial. En España el importe se muestra en euros y puede variar por el IVA.*
 
-**Prompt básico:**
-```
-Crea una función en Python que valide emails usando regex
-```
+**Recomendación rápida:**
+- **Estás aprendiendo o programas de vez en cuando:** el plan gratuito basta para explicar código, generar funciones y depurar errores en el chat.
+- **Programas a diario:** Pro es el punto de entrada lógico, porque incluye Claude Code.
+- **Usas Claude Code muchas horas al día o en proyectos grandes:** valora Max o Ultra si te quedas sin uso con frecuencia.
+- **Trabajas con código de empresa:** Team o Enterprise, por la política de datos (lo vemos en el apartado de seguridad).
 
-**Prompt mejorado (más específico):**
-```
-Crea una función en Python que:
-1. Valide emails usando regex
-2. Maneje casos edge (emails con + o subdominios)
-3. Incluya tests unitarios con pytest
-4. Tenga docstrings claros
-5. Siga PEP 8
-```
+### Qué modelo usar
 
-**Resultado:** Claude generará código completo, testeado y documentado.
+Anthropic ofrece cuatro modelos actuales. No hace falta usar siempre el más potente:
 
-### 2. Debugging y Encontrar Errores
+| Modelo | Cuándo usarlo en programación |
+|--------|-------------------------------|
+| **Haiku 5.5** | Tareas pequeñas y rápidas: regex, conversiones de formato, explicaciones cortas. También es el más económico en la API |
+| **Sonnet 5.5** | El modelo de uso diario: generar funciones, depurar, escribir tests. Disponible también gratis |
+| **Opus 5.5** | Recomendado por Anthropic para programación agéntica: tareas largas con Claude Code, refactorizaciones, cambios en varios archivos |
+| **Fable 5.2** | El más capaz para trabajo técnico exigente: problemas difíciles de arquitectura o depuración. Incluido en Max, Team premium y Enterprise; en Pro, con créditos |
 
-**Escenario:** Tu código tiene un bug que no encuentras.
+Una regla práctica: empieza con Sonnet o Opus y sube a Fable solo cuando el problema lo justifique, porque consume más de tu límite.
 
-**Prompt efectivo:**
-```
-Tengo este error en Python:
+## Paso 2: Chat, Claude Code o API
 
-[Pega tu código]
+Hay tres formas de usar Claude para programar y cada una sirve para algo distinto.
 
-Error: AttributeError: 'NoneType' object has no attribute 'strip'
+### Claude en el chat (claude.ai, escritorio y móvil)
 
-El error ocurre cuando el usuario deja el campo vacío.
-¿Cuál es la causa y cómo lo arreglo?
-```
+Es la forma más sencilla: abres una conversación, pegas código o subes archivos y preguntas.
 
-**Claude analizará:**
-- Dónde está el error exactamente
-- Por qué ocurre
-- Cómo solucionarlo
-- Cómo prevenir errores similares
+**Ideal para:**
+- Entender un fragmento de código o un mensaje de error
+- Generar funciones o scripts sueltos
+- Diseñar la arquitectura de algo nuevo antes de escribir una línea
+- Aprender un lenguaje o framework
 
-### 3. Refactorizar Código Existente
+**Truco:** si trabajas a menudo en el mismo proyecto, crea un **Proyecto** (desde Pro) y sube allí la documentación, el esquema de la base de datos o las convenciones de código. Así no tienes que pegarlas en cada conversación.
 
-**Prompt:**
-```
-Refactoriza esta función para que sea más limpia y eficiente:
+### Claude Code (el agente en tu terminal o editor)
 
-[Pega tu código]
+Claude Code trabaja directamente sobre tu repositorio: en la terminal, en tu editor o en la app de escritorio. Puede leer los archivos del proyecto, proponer y aplicar cambios y ejecutar comandos como los tests o el linter.
 
-Criterios:
-- Elimina duplicación
-- Mejora legibilidad
-- Optimiza rendimiento
-- Mantén la funcionalidad
-```
+**Ideal para:**
+- Cambios que afectan a varios archivos
+- Implementar una funcionalidad completa siguiendo las convenciones del proyecto
+- Ejecutar tests, ver qué falla y corregirlo en bucle
+- Migraciones y refactorizaciones grandes
 
-### 4. Explicar Código Complejo
-
-**Escenario:** Heredaste un proyecto con código legacy que no entiendes.
-
-**Prompt:**
-```
-Explícame qué hace este código paso a paso:
-
-[Pega código complejo]
-
-Explica como si fuera principiante, pero no simplifies demasiado.
-```
-
-### 5. Generar Tests Automáticamente
-
-**Prompt:**
-```
-Genera tests unitarios completos para esta función:
-
-[Tu función]
-
-Requisitos:
-- Framework: Jest (JavaScript)
-- Cubrir casos: happy path, edge cases, errores
-- Mocks para llamadas API
-- Test coverage >90%
-```
-
-### 6. Migrar entre Lenguajes/Frameworks
-
-**Prompt:**
-```
-Convierte este componente React (JavaScript) a TypeScript:
-
-[Componente React]
-
-Añade:
-- Type definitions completas
-- Props interface
-- Return type del componente
-```
-
-## Tutorial Paso a Paso: Proyecto Real con Claude
-
-Vamos a crear un proyecto completo usando Claude: **Una API REST de gestión de tareas**
-
-### Paso 1: Planificación de Arquitectura
-
-**Tu prompt:**
-```
-Voy a crear una API REST de gestión de tareas con:
-- Backend: FastAPI (Python)
-- Base de datos: PostgreSQL
-- Auth: JWT
-- Features: CRUD tasks, users, auth
-
-Ayúdame a:
-1. Diseñar la estructura de carpetas
-2. Definir los modelos de datos
-3. Planificar los endpoints
-4. Definir el schema SQL
-```
-
-**Claude te devolverá:**
-- Estructura completa del proyecto
-- Modelos de datos con validaciones
-- Lista de endpoints con métodos HTTP
-- SQL schema con relaciones
-
-### Paso 2: Generar el Código Base
-
-**Prompt:**
-```
-Genera el código completo para:
-
-1. models.py con SQLAlchemy models para User y Task
-2. schemas.py con Pydantic schemas
-3. database.py con conexión PostgreSQL
-
-Especificaciones:
-- User: id, email, password_hash, created_at
-- Task: id, title, description, completed, user_id, created_at
-- Relación: Un user tiene muchas tasks
-```
-
-### Paso 3: Implementar Endpoints
-
-**Prompt para cada endpoint:**
-```
-Genera el endpoint POST /api/tasks/ que:
-1. Recibe: title, description (JSON)
-2. Valida que el user esté autenticado (JWT)
-3. Crea la task en la DB
-4. Retorna la task creada
-5. Maneja errores (401 si no auth, 400 si invalid data)
-
-Incluye:
-- Función completa
-- Manejo de excepciones
-- Status codes correctos
-```
-
-### Paso 4: Tests Automatizados
-
-**Prompt:**
-```
-Genera tests para el endpoint POST /api/tasks/ usando pytest:
-
-1. Test successful task creation
-2. Test creation sin auth (401)
-3. Test invalid data (400)
-4. Test duplicación de título
-5. Mocks para database
-
-Usa fixtures y pytest-asyncio
-```
-
-### Paso 5: Debugging y Optimización
-
-**Cuando encuentres un error:**
-```
-Este test está fallando:
-
-[Pega el test]
-
-Error: AssertionError: Expected 201, got 500
-
-Mi código del endpoint es:
-[Pega código]
-
-¿Qué está mal y cómo lo soluciono?
-```
-
-## Prompts Avanzados para Programadores
-
-### Prompt para Code Review
+**Cómo empezar:**
+1. Necesitas un plan Pro o superior.
+2. Instálalo siguiendo las instrucciones de la documentación oficial de Claude Code (cambian con cada versión, así que consúltalas allí).
+3. Abre una terminal en la carpeta de tu proyecto, inicia Claude Code e inicia sesión con tu cuenta.
+4. Empieza pidiendo algo de solo lectura para ver cómo trabaja:
 
 ```
-Haz un code review profesional de este código:
-
-[Tu código]
-
-Evalúa:
-1. Bugs potenciales
-2. Security issues
-3. Performance problems
-4. Code style issues
-5. Mejores prácticas
-
-Clasifica issues por severidad (Critical, High, Medium, Low)
+Lee este repositorio y explícame su estructura: qué hace cada carpeta, cuál es el punto de entrada y cómo se ejecutan los tests. No modifiques nada.
 ```
 
-### Prompt para Optimización de Rendimiento
+**Consejo clave:** Claude Code puede leer un archivo `CLAUDE.md` en la raíz del proyecto con instrucciones permanentes: cómo se ejecutan los tests, qué estilo de código seguir, qué carpetas no tocar. Dedica diez minutos a escribirlo y te ahorrarás repetir lo mismo en cada sesión.
 
-```
-Este código es lento cuando hay 10K+ registros:
+### La API de Claude
 
-[Tu código]
+La API sirve para **integrar Claude en tus propias aplicaciones**: un chatbot, un clasificador de incidencias, un generador de descripciones de producto. Se paga por uso y es independiente de la suscripción de la app.
 
-Analiza:
-1. Cuál es el bottleneck
-2. Complexity O(n) actual
-3. Soluciones para optimizar
-4. Implementación de la mejor solución
-```
+Un ejemplo mínimo con el SDK oficial de Python (`pip install anthropic`):
 
-### Prompt para Arquitectura
+```python
+import os
+import anthropic
 
-```
-Estoy diseñando un sistema de [descripción].
+# El cliente lee la clave de la variable de entorno ANTHROPIC_API_KEY
+client = anthropic.Anthropic()
 
-Requisitos:
-- Escalar a 100K users
-- Real-time updates
-- Multi-tenant
-- Budget: $500/mes hosting
+respuesta = client.messages.create(
+    model=os.environ["CLAUDE_MODEL"],  # identificador del modelo según la documentación oficial
+    max_tokens=1024,
+    messages=[
+        {"role": "user", "content": "Explica en tres frases qué es una inyección SQL."}
+    ],
+)
 
-Recomienda:
-1. Arquitectura (monolito, microservicios, serverless)
-2. Tech stack específico
-3. Database (SQL, NoSQL, o ambos)
-4. Caching strategy
-5. Deployment strategy
-
-Justifica cada decisión.
+print(respuesta.content[0].text)
 ```
 
-## Tips para Maximizar la Efectividad de Claude
+Fíjate en dos detalles: la clave de API nunca va escrita en el código (se lee del entorno) y el identificador del modelo se configura aparte, porque cambia cuando salen versiones nuevas. Consulta siempre los identificadores y precios vigentes en la documentación oficial de Anthropic.
 
-### 1. Sé Específico con el Contexto
+### ¿Cuál elegir?
 
-❌ **Malo:**
-```
-Crea una API
-```
+| Necesitas... | Usa |
+|--------------|-----|
+| Entender un error o un fragmento de código | Chat |
+| Generar una función o un script suelto | Chat |
+| Cambiar varios archivos de un repositorio | Claude Code |
+| Que ejecute los tests y corrija lo que falle | Claude Code |
+| Meter IA dentro de tu producto | API |
 
-✅ **Bueno:**
-```
-Crea una REST API con FastAPI para gestión de inventario de e-commerce.
-Features: CRUD products, stock tracking, low-stock alerts.
-Database: PostgreSQL.
-Auth: JWT tokens.
-Debe escalar a 10K productos.
-```
+## Paso 3: Flujo de trabajo para programar con Claude
 
-### 2. Proporciona Ejemplos
+Este es un flujo que funciona tanto en el chat como en Claude Code. Los prompts están pensados para copiarlos y adaptarlos.
 
-Cuando pidas algo complejo, da un ejemplo de lo que quieres:
+### 3.1 Explicar código que no conoces
+
+Heredas un proyecto o encuentras una función que nadie entiende. Antes de tocar nada, pide una explicación:
 
 ```
-Genera un componente React similar a este ejemplo:
+Explícame qué hace este código paso a paso. Indica:
+1. El propósito general en una frase
+2. Qué recibe y qué devuelve
+3. Los casos límite que maneja (y los que no)
+4. Cualquier parte que te parezca frágil o sospechosa
 
-[Ejemplo de otro componente tuyo]
-
-Pero para [nueva funcionalidad]
+[pega el código]
 ```
 
-### 3. Itera en Pasos
+En Claude Code puedes ir más allá: "Explícame cómo fluye una petición desde que llega al endpoint /api/pedidos hasta que se guarda en la base de datos". El agente buscará los archivos implicados por sí mismo.
 
-No pidas todo de una vez. Construye incrementalmente:
+### 3.2 Generar código nuevo
 
-1. Primero: Estructura de datos
-2. Segundo: Lógica básica
-3. Tercero: Manejo de errores
-4. Cuarto: Tests
-5. Quinto: Optimizaciones
-
-### 4. Pide Explicaciones
-
-Después de que Claude genere código:
+Cuanto más concreto seas, mejor será el resultado. Compara:
 
 ```
-Explica cómo funciona esta parte del código que generaste:
-
-[Sección específica]
-
-Y por qué elegiste este approach en vez de [alternativa]
+Haz una función que valide emails.
 ```
 
-### 5. Usa Claude para Aprender
-
 ```
-Estoy aprendiendo [tecnología].
-
-Dame:
-1. Roadmap de aprendizaje (principiante → avanzado)
-2. Proyecto práctico para cada nivel
-3. Recursos recomendados
-4. Common pitfalls a evitar
-
-Mi background: [tu experiencia actual]
+Escribe una función en Python 3.12 llamada es_email_valido(texto: str) -> bool.
+- Debe aceptar direcciones con "+" y subdominios (ana+news@correo.empresa.es)
+- Debe rechazar espacios, dos arrobas o dominios sin punto
+- Sin dependencias externas
+- Incluye docstring y tipado
+- Después, explica las limitaciones de validar emails con expresiones regulares
 ```
 
-## Comparativa: Claude vs ChatGPT para Programación
+Un resultado razonable sería algo así:
 
-| Aspecto | Claude | ChatGPT | Mejor para |
-|---------|---------|---------|------------|
-| **Proyectos grandes** | 200K tokens context | 128K tokens | 🏆 Claude |
-| **Búsqueda de docs** | No tiene web access | ✅ Puede buscar | 🏆 ChatGPT |
-| **Debugging complejo** | Razonamiento profundo | Rápido pero superficial | 🏆 Claude |
-| **Código legacy** | Excelente análisis | Bueno | 🏆 Claude |
-| **Snippets rápidos** | Muy bueno | Muy bueno | 🤝 Empate |
-| **Plugins de IDE** | Limitados | Más opciones | 🏆 ChatGPT |
+```python
+import re
 
-**Recomendación:** Usa Claude para proyectos complejos y arquitectura. Usa ChatGPT para búsquedas rápidas y cuando necesites info actualizada.
+_PATRON_EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$")
 
-## Casos de Uso Reales: Historias de Éxito
 
-### Caso 1: Migración de Codebase (500K líneas)
+def es_email_valido(texto: str) -> bool:
+    """Devuelve True si el texto tiene formato de email razonable.
 
-**Desafío:** Migrar de Python 2 a Python 3
-
-**Solución con Claude:**
-1. Analizó toda la base de código (200K tokens)
-2. Identificó 1,247 incompatibilidades
-3. Generó plan de migración priorizado
-4. Código de migración automatizado
-
-**Resultado:** Migración completada en 3 semanas (estimado original: 6 meses)
-
-### Caso 2: Debugging de Memory Leak
-
-**Desafío:** Aplicación Node.js con memory leak que crasheaba cada 6 horas
-
-**Solución con Claude:**
-1. Análisis de heap dumps
-2. Identificó closure reteniendo referencias
-3. Explicó el problema en detalle
-4. Proporcionó solución y tests
-
-**Resultado:** Bug resuelto en 2 horas (vs 2 semanas buscando manualmente)
-
-### Caso 3: Learning New Framework (Next.js 14)
-
-**Desafío:** Backend dev necesitaba aprender Next.js en 2 semanas
-
-**Solución con Claude:**
-1. Roadmap de aprendizaje personalizado
-2. 5 proyectos progresivos
-3. Code reviews de cada proyecto
-4. Explicaciones detalladas de conceptos
-
-**Resultado:** Shipped producción-ready Next.js app en 3 semanas
-
-## Limitaciones de Claude para Programación
-
-### Lo que Claude NO puede hacer:
-
-1. **Ejecutar código** - No puede testear tu código ejecutándolo
-2. **Acceso a internet** - No puede buscar documentación actualizada
-3. **Debugging en tiempo real** - No puede conectarse a tu debugger
-4. **Generar imágenes** - No puede crear mockups o diagramas visuales
-
-### Workarounds:
-
-- Para ejecutar: Usa Code Interpreter de ChatGPT o ejecuta tú
-- Para docs: Búscalas y pégaselas a Claude
-- Para debugging: Usa los logs y pégaselos a Claude
-- Para diagramas: Usa Excalidraw, Mermaid, o solicita código para diagramas
-
-## Herramientas Complementarias
-
-Para maximizar productividad, combina Claude con:
-
-### IDEs con IA
-- **Cursor** - IDE con Claude integrado
-- **GitHub Copilot** - Autocomplete en VS Code
-- **Tabnine** - Sugerencias de código
-
-### Debugging
-- **Sentry** - Error tracking
-- **New Relic** - Performance monitoring
-
-### Testing
-- **Pytest** (Python)
-- **Jest** (JavaScript)
-- **Postman** - API testing
-
-## Pricing: ¿Vale la Pena Claude Pro para Programación?
-
-### Claude Free vs Claude Pro
-
-| Feature | Free | Pro ($20/mes) |
-|---------|------|--------------|
-| Mensajes/día | 50-100 | Ilimitados |
-| Prioridad | Baja | Alta |
-| Modelos | Opus 4 | Opus 4.5 |
-| Uso comercial | ❌ | ✅ |
-
-**¿Vale la pena Pro?**
-
-✅ **Sí, si:**
-- Programas 4+ horas/día
-- Trabajas en proyectos complejos
-- El tiempo que ahorras > $20/mes
-
-❌ **No, si:**
-- Programas casualmente
-- Solo snippets pequeños
-- Budget ajustado
-
-**Cálculo ROI:**
-- Si Claude te ahorra 2 horas/mes
-- Y tu tiempo vale >$10/hora
-- → ROI positivo
-
-## Recursos Gratuitos para Descargar
-
-### Templates de Prompts para Programadores
-
-Descarga nuestro pack gratuito de 20 prompts optimizados:
-
-1. Code review template
-2. Bug analysis template
-3. Architecture design template
-4. Test generation template
-5. Refactoring template
-...y 15 más
-
-[**Descargar Pack de Prompts Gratis →**](#)
-
-## Conclusión: Cómo Empezar Hoy
-
-**Paso 1:** Regístrate en Claude.ai (gratis)
-
-**Paso 2:** Empieza con algo simple:
-```
-Explica cómo funciona [código que no entiendes]
+    No comprueba que el buzón exista: para eso hay que enviar un correo de verificación.
+    """
+    return bool(_PATRON_EMAIL.fullmatch(texto.strip()))
 ```
 
-**Paso 3:** Progresa a debugging:
+La explicación final que pides es importante: un buen asistente te dirá que ninguna regex valida al 100 % todos los emails posibles y que la verificación real es enviar un correo.
+
+### 3.3 Depurar errores
+
+Para depurar, Claude necesita tres cosas: el código, el error completo y el contexto (qué esperabas y qué ha pasado).
+
 ```
-Por qué este código da [error]
+Tengo este error en Python 3.12:
+
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+Ocurre al enviar el formulario con el campo "nombre" vacío.
+
+Código:
+[pega la función]
+
+Traza completa:
+[pega el traceback]
+
+Dime la causa, la corrección mínima y cómo evitar este tipo de error en el resto del código.
 ```
 
-**Paso 4:** Genera código nuevo:
-```
-Crea [funcionalidad] con [specs]
-```
+En este caso típico, la causa suele ser que el valor llega como `None` en lugar de cadena vacía. La corrección mínima:
 
-**Paso 5:** Proyectos completos:
-```
-Ayúdame a arquitectar [proyecto grande]
+```python
+def limpiar_nombre(nombre: str | None) -> str:
+    # Si el campo llega vacío como None, lo tratamos como cadena vacía
+    return (nombre or "").strip()
 ```
 
-## Preguntas Frecuentes (FAQ)
+En Claude Code, el flujo es aún más directo: le pides que reproduzca el error ejecutando el test o el script, que encuentre la causa y que proponga la corrección antes de aplicarla.
 
-### ¿Claude reemplazará a los programadores?
+### 3.4 Escribir tests
 
-No. Claude es una herramienta que amplifica la productividad. Todavía necesitas:
-- Entender los requisitos
-- Diseñar arquitectura
-- Revisar y validar el código
-- Tomar decisiones de negocio
+Los tests son uno de los mejores usos de Claude, porque además te obligan a verificar lo que ha generado.
 
-### ¿Es seguro usar Claude con código propietario?
+```
+Escribe tests con pytest para la función es_email_valido.
+Cubre: emails válidos normales, con "+", con subdominios, y casos inválidos (vacío, sin arroba, dos arrobas, espacios, dominio sin punto).
+Usa pytest.mark.parametrize. No uses mocks.
+```
 
-**Claude Pro:** Tu código NO se usa para entrenar el modelo.
+```python
+import pytest
 
-**Claude Free:** Mejor no pegar código sensible.
+from validacion import es_email_valido
 
-**Recomendación:** Para código propietario importante, usa la API de Anthropic con tu propia infraestructura.
 
-### ¿Qué lenguajes soporta mejor Claude?
+@pytest.mark.parametrize("email", [
+    "ana@ejemplo.es",
+    "ana+news@ejemplo.es",
+    "luis@correo.empresa.es",
+])
+def test_emails_validos(email):
+    assert es_email_valido(email)
 
-Excelente soporte:
-- Python
-- JavaScript/TypeScript
-- Java
-- C++
-- Rust
-- Go
-- SQL
 
-Soporte bueno:
-- Ruby
-- PHP
-- Swift
-- Kotlin
+@pytest.mark.parametrize("email", [
+    "",
+    "anaejemplo.es",
+    "ana@@ejemplo.es",
+    "ana @ejemplo.es",
+    "ana@ejemplo",
+])
+def test_emails_invalidos(email):
+    assert not es_email_valido(email)
+```
 
-### ¿Claude puede generar código malicioso?
+**Ejecuta siempre los tests.** Si Claude escribe a la vez el código y los tests, ambos pueden compartir el mismo malentendido. Revisa que los casos de prueba reflejan lo que tú quieres, no solo lo que hace el código.
 
-Claude tiene filtros de seguridad y rechazará generar:
-- Malware
-- Exploits sin autorización
-- Código para actividades ilegales
+### 3.5 Refactorizar
 
-Pero puedes usarlo legítimamente para:
-- Pentesting autorizado
-- Security research
-- CTF competitions
+Para refactorizar, define el objetivo y las restricciones:
 
-## Próximos Pasos
+```
+Refactoriza esta función para que sea más legible.
+Restricciones:
+- El comportamiento debe ser idéntico (los tests actuales deben seguir pasando)
+- No cambies la firma pública
+- Elimina la duplicación entre las ramas del if
+- Explica cada cambio en una lista breve
 
-**Artículos relacionados:**
-- [ChatGPT vs Claude: Comparativa Completa 2026](#)
-- [Mejores Herramientas IA para Programadores](#)
-- [Tutorial Claude para Data Science](#)
+[pega el código]
+```
 
-**Únete a la comunidad:**
-- [Newsletter semanal con tips de IA](#)
-- [Discord de VNR IA Solutions](#)
-- [YouTube con tutoriales en video](#)
+Un ejemplo sencillo del tipo de cambio que buscas, en JavaScript:
 
----
+```javascript
+// Antes
+function precioFinal(precio, tipo) {
+  if (tipo === "socio") {
+    return Math.round(precio * 0.9 * 100) / 100;
+  } else if (tipo === "vip") {
+    return Math.round(precio * 0.8 * 100) / 100;
+  }
+  return Math.round(precio * 100) / 100;
+}
 
-**¿Este tutorial te fue útil?** Compártelo con otros programadores que puedan beneficiarse.
+// Después
+const DESCUENTOS = { socio: 0.1, vip: 0.2 };
 
-**¿Tienes preguntas?** Déjalas en los comentarios abajo.
+function precioFinal(precio, tipo) {
+  const descuento = DESCUENTOS[tipo] ?? 0;
+  return Math.round(precio * (1 - descuento) * 100) / 100;
+}
+```
 
-**¿Quieres más contenido como este?** Suscríbete a nuestro newsletter →
+En Claude Code, pídele que ejecute los tests antes y después del cambio. Si no hay tests, que los escriba primero. Es la forma más segura de refactorizar con IA.
+
+### 3.6 Revisar código
+
+Claude es un buen revisor para una primera pasada, antes de pedir la revisión a un compañero:
+
+```
+Revisa este código como un desarrollador sénior. Busca:
+1. Errores de lógica y casos límite sin cubrir
+2. Problemas de seguridad (inyecciones, validación de entradas, secretos expuestos)
+3. Problemas de rendimiento evidentes
+4. Legibilidad y nombres
+
+Clasifica cada hallazgo como Crítico, Alto, Medio o Bajo, indica la línea y propone la corrección.
+No me des cumplidos: solo hallazgos concretos.
+
+[pega el código o el diff]
+```
+
+Con Claude Code puedes pedirle que revise los cambios pendientes de tu rama ("revisa el diff respecto a main"), lo que es muy cómodo antes de abrir una pull request.
+
+## Paso 4: Buenas prácticas de prompts para código
+
+Estas reglas marcan la diferencia entre respuestas genéricas y código que puedes usar:
+
+1. **Indica versión y entorno.** "Python 3.12", "Node 24", "Next.js con App Router", "PostgreSQL". Así evitas APIs obsoletas.
+2. **Pega el error completo**, no un resumen. La traza dice dónde mirar.
+3. **Define qué no debe cambiar.** "No toques la firma pública", "no añadas dependencias", "mantén el estilo del archivo".
+4. **Pide un plan antes del código** en tareas grandes: "Primero propón un plan en pasos; no escribas código hasta que lo apruebe". En Claude Code esto evita cambios en archivos que no esperabas.
+5. **Trabaja en pasos pequeños.** Mejor cinco peticiones concretas que una gigante: modelo de datos, lógica, errores, tests, optimización.
+6. **Da ejemplos de tu propio código** para que imite tus convenciones: "Sigue el mismo patrón que este componente".
+7. **Pide que explique sus decisiones** y alternativas descartadas. Si no sabe justificar una elección, desconfía.
+8. **Pídele que diga cuándo no está seguro.** "Si no conoces la API de esta librería, dilo y busca la documentación".
+
+Un prompt plantilla que combina casi todo:
+
+```
+Contexto: proyecto [tipo de proyecto] en [lenguaje y versión], con [framework] y [base de datos].
+Tarea: [qué quieres conseguir].
+Restricciones: [qué no debe cambiar, dependencias permitidas, estilo].
+Formato: primero un plan breve; después el código; al final, cómo probarlo y qué riesgos ves.
+Si te falta información, pregúntame antes de suponer.
+```
+
+Si quieres una biblioteca de prompts listos para usar (programación, análisis, redacción y más), el [Bundle Premium 150 Prompts](/tienda/producto/150-prompts-premium) está escrito para ChatGPT pero funciona igual de bien en Claude. Y si prefieres empezar sin pagar, nuestro [kit de inicio gratis](/kit-gratis) se desbloquea al suscribirte a la newsletter.
+
+## Paso 5: Límites y seguridad
+
+### Verifica siempre
+
+Claude puede equivocarse con total seguridad en el tono: inventar una función que no existe en una librería, usar una opción obsoleta o pasar por alto un caso límite. Por eso:
+
+- **Ejecuta el código y los tests** antes de darlo por bueno.
+- **Lee los diffs** de Claude Code antes de aceptarlos, igual que harías con el código de un compañero.
+- **Contrasta con la documentación oficial** cuando use una API que no conoces. Pídele que busque en la web y cite la fuente.
+- **No despliegues a producción** nada que no entiendas.
+
+### No pegues secretos
+
+Nunca pegues en el chat ni dejes al alcance del agente:
+- Claves de API, tokens o contraseñas
+- Archivos `.env` con credenciales reales
+- Datos personales de clientes o volcados de bases de datos de producción
+
+Si necesitas que Claude entienda un archivo de configuración, sustituye los valores reales por marcadores como `TU_CLAVE_AQUI`. Si alguna vez pegas una clave por error, revócala y genera otra.
+
+### Controla qué puede hacer el agente
+
+Claude Code puede ejecutar comandos en tu equipo. Mantén los permisos ajustados: revisa lo que propone ejecutar, trabaja en una rama de git para poder deshacer cambios y desconfía de instrucciones que aparezcan dentro de archivos o páginas web de terceros que le pidas leer.
+
+### Revisa la configuración de privacidad
+
+En los planes personales (Free, Pro y Max) **tú decides** si tus chats y sesiones de Claude Code se usan para entrenar los modelos. Si aceptas, Anthropic puede conservar esos datos desidentificados hasta 5 años; si no, se aplica el plazo habitual de 30 días. En Team y Enterprise no se entrena con tus datos por defecto. Si trabajas con código de empresa, consulta antes la política interna y usa un plan de empresa.
+
+### Seguridad del propio código
+
+Pide explícitamente revisiones de seguridad: validación de entradas, consultas parametrizadas, gestión de errores sin filtrar información. Claude no suele añadir estas protecciones si no se las pides, y una revisión automática no sustituye a una auditoría profesional en aplicaciones críticas.
+
+## Claude frente a ChatGPT y Codex para programar
+
+Los dos son herramientas de primer nivel y la batalla se ha trasladado a los agentes: **Claude Code** frente a **Codex**, el agente de OpenAI.
+
+| Aspecto | Claude | ChatGPT |
+|---------|--------|---------|
+| **Agente de programación** | Claude Code, desde Pro (20 $/mes) | Codex, limitado en Free y Go, incluido en Plus |
+| **Contexto en la app** | Hasta 1M tokens, según el modelo | De 27K (Free) a 400K tokens (Pro, razonamiento) |
+| **Modelo tope para código** | Fable 5.2 (Opus 5.5 para programación agéntica) | GPT-6 Astra / GPT-6.2 Sol |
+| **Búsqueda de documentación** | Sí, también gratis | Sí, también gratis |
+| **Extras** | Proyectos, Artifacts | Imágenes, voz, tareas programadas |
+
+**En resumen:**
+- **Claude + Claude Code** encaja si programas a diario, trabajas con repositorios grandes y valoras el contexto amplio.
+- **ChatGPT + Codex** encaja si ya pagas Plus y quieres programación, imágenes y voz en un solo plan.
+
+Los benchmarks cambian cada pocas semanas y muchos los publican los propios fabricantes, así que lo mejor es probar los dos con tu código. Tienes el análisis completo en nuestra [comparativa ChatGPT vs Claude](/blog/chatgpt-vs-claude-comparativa-2026) y, si te decides por OpenAI, en la guía de [ChatGPT para programadores](/blog/chatgpt-para-programadores-2026).
+
+## Plan de 7 días para empezar
+
+- **Día 1:** crea tu cuenta y pide a Claude que te explique un archivo de un proyecto tuyo.
+- **Día 2:** depura un error real pegando el código y la traza completa.
+- **Día 3:** genera una función pequeña con un prompt detallado y escribe tests para ella.
+- **Día 4:** pide una revisión de código de algo que ya tengas en producción.
+- **Día 5:** si tienes Pro, instala Claude Code y pídele que te explique la estructura del repositorio sin modificar nada.
+- **Día 6:** escribe un `CLAUDE.md` con los comandos y convenciones del proyecto.
+- **Día 7:** encarga a Claude Code una tarea pequeña completa (un endpoint, un componente), revisa el diff y ejecuta los tests.
+
+Al final de la semana sabrás qué tareas te ahorran tiempo de verdad y si te compensa pagar el plan Pro.
+
+## Preguntas frecuentes
+
+### ¿Puedo usar Claude para programar gratis?
+
+Sí. El plan gratuito incluye Sonnet 5.5 en el chat, búsqueda web y Artifacts, suficiente para explicar código, generar funciones y depurar errores. Tiene límites cada 5 horas y semanales, y no incluye Claude Code, que requiere el plan Pro o superior.
+
+### ¿Qué diferencia hay entre Claude y Claude Code?
+
+Claude en el chat responde a lo que le pegas o subes. Claude Code es un agente que trabaja sobre tu proyecto en la terminal, el editor o la app de escritorio: lee archivos, aplica cambios y ejecuta comandos como los tests. Para tareas que tocan varios archivos, Claude Code ahorra mucho trabajo manual.
+
+### ¿Qué modelo de Claude es mejor para programar?
+
+Sonnet 5.5 sirve para el día a día. Anthropic recomienda Opus 5.5 para programación agéntica y tareas largas con Claude Code, y Fable 5.2 es su modelo más capaz para trabajo técnico exigente. Haiku 5.5 es útil para tareas rápidas y baratas, sobre todo en la API.
+
+### ¿Es seguro usar Claude con código de mi empresa?
+
+Depende del plan y de la política de tu empresa. En los planes personales decides tú si tus datos se usan para entrenar; en Team y Enterprise no se entrena con ellos por defecto. En cualquier caso, no pegues secretos ni datos personales y consulta antes las normas internas.
+
+### ¿Claude puede ejecutar mi código?
+
+En el chat, Claude genera el código y tú lo ejecutas. Claude Code sí puede ejecutar comandos en tu equipo (tests, scripts, linters) con los permisos que le des, lo que le permite comprobar sus propios cambios. Aun así, revisa siempre el resultado.
+
+### ¿Claude va a sustituir a los programadores?
+
+No. Acelera tareas como escribir código repetitivo, depurar o documentar, pero sigues necesitando entender los requisitos, decidir la arquitectura, revisar lo que genera y responder del resultado. Quien mejor lo aprovecha es quien sabe programar.

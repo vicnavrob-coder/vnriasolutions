@@ -29,6 +29,20 @@ const nextConfig = {
       { source: '/casos-exito.html', destination: '/tienda', permanent: true },
       { source: '/referidos.html', destination: '/tienda', permanent: true },
       { source: '/sobre-nosotros.html', destination: '/', permanent: true },
+      // Blog antiguo en HTML → artículos del blog nuevo (mismo contenido, actualizado)
+      { source: '/blog/index.html', destination: '/blog', permanent: true },
+      { source: '/blog/tutorial-claude-espanol.html', destination: '/blog/tutorial-claude-espanol-guia-completa-2026', permanent: true },
+      { source: '/blog/:slug(automatizar-emails-chatgpt-2026|automatizar-negocio-chatgpt-2026|chatgpt-para-marketing-2026|chatgpt-para-programadores-2026|crear-contenido-ia-2026|ganar-dinero-con-ia-2026|mejores-prompts-chatgpt-2026|mejores-prompts-negocios-2026).html', destination: '/blog/:slug', permanent: true },
+      // Páginas duplicadas o fuera de tema → su equivalente actual (evita canibalizar keywords)
+      { source: '/comparadores/chatgpt-vs-claude-2026.html', destination: '/blog/chatgpt-vs-claude-comparativa-2026', permanent: true },
+      { source: '/recursos/comparativa-ias-2026.html', destination: '/blog/chatgpt-vs-claude-comparativa-2026', permanent: true },
+      { source: '/herramientas/mejores-ia-gratis-2026.html', destination: '/blog/mejores-herramientas-ia-gratis-2026', permanent: true },
+      { source: '/herramientas-ia.html', destination: '/blog/mejores-herramientas-ia-gratis-2026', permanent: true },
+      { source: '/tutoriales/claude-programacion-2026.html', destination: '/blog/claude-programacion-tutorial-2026', permanent: true },
+      { source: '/comparadores/:path*', destination: '/blog', permanent: true },
+      { source: '/recursos/guia-prompts-basicos.html', destination: '/kit-gratis', permanent: true },
+      { source: '/recursos/:path*', destination: '/kit-gratis', permanent: true },
+      { source: '/recursos.html', destination: '/kit-gratis', permanent: true },
       // Enlaces internos rotos de las páginas antiguas
       { source: '/affiliate-disclosure', destination: '/affiliate-disclosure.html', permanent: true },
       { source: '/privacy-policy', destination: '/legal/privacidad', permanent: true },
