@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { products, getProductBySlug } from '@/lib/products';
 import { getProductInsights } from '@/lib/product-insights';
 import { toCatalogItem } from '@/lib/catalog';
-import { SITE_URL } from '@/lib/blog';
+import { SITE_URL, articles } from '@/lib/blog';
 import BuyButton from '@/components/BuyButton';
 import ProductCover from '@/components/ProductCover';
 import DigitalProductCard from '@/components/DigitalProductCard';
@@ -59,6 +59,8 @@ export default function ProductPage({ params }: Props) {
     .slice(0, 3)
     .map(toCatalogItem);
   const faq = FAQ(product.name, item.unit);
+  // Guías del blog que recomiendan este producto (enlazado interno en los dos sentidos)
+  const guides = articles.filter((a) => a.products?.includes(product.slug)).slice(0, 3);
 
   const schema = [
     {
@@ -242,6 +244,24 @@ export default function ProductPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+          <h2 className="text-2xl font-bold text-slate-900 mb-4">Guías gratuitas relacionadas</h2>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {guides.map((g) => (
+              <Link
+                key={g.slug}
+                href={`/blog/${g.slug}`}
+                className="block rounded-xl border border-slate-200 p-4 hover:border-blue-400 hover:bg-slate-50 transition-colors"
+              >
+                <span className="block font-semibold text-slate-900 leading-snug">{g.title}</span>
+                <span className="mt-2 block text-sm text-slate-500">{g.readTime} de lectura →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
         <h2 className="text-2xl font-bold text-slate-900 mb-4">Preguntas frecuentes</h2>

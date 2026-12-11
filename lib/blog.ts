@@ -15,6 +15,7 @@ export interface BlogArticle {
   readTime: string;
   category: BlogCategory;
   keywords: string[];
+  products?: string[]; // slugs de productos a recomendar (lib/products.ts)
 }
 
 export const articles: BlogArticle[] = [
@@ -71,6 +72,7 @@ export const articles: BlogArticle[] = [
     readTime: '20 min',
     category: 'Recursos',
     keywords: ['mejores prompts chatgpt', 'prompts para chatgpt en español', 'prompts copiables', 'prompts chatgpt 2026', 'ejemplos de prompts'],
+    products: ['50-prompts-chatgpt-basicos', '150-prompts-premium'],
   },
   {
     slug: 'mejores-prompts-negocios-2026',
@@ -82,6 +84,7 @@ export const articles: BlogArticle[] = [
     readTime: '20 min',
     category: 'Recursos',
     keywords: ['prompts chatgpt para negocios', 'prompts chatgpt empresas', 'chatgpt para pymes', 'prompts de ventas y marketing', 'ia para negocios'],
+    products: ['150-prompts-premium', '50-prompts-chatgpt-basicos'],
   },
   {
     slug: 'automatizar-emails-chatgpt-2026',
@@ -104,6 +107,7 @@ export const articles: BlogArticle[] = [
     readTime: '13 min',
     category: 'Tutoriales',
     keywords: ['automatizar negocio con chatgpt', 'automatizar empresa con ia', 'chatgpt para empresas', 'procesos automatizables con ia', 'prompts para negocios'],
+    products: ['150-prompts-premium', '50-prompts-chatgpt-basicos'],
   },
   {
     slug: 'chatgpt-para-marketing-2026',
@@ -137,6 +141,7 @@ export const articles: BlogArticle[] = [
     readTime: '13 min',
     category: 'Tutoriales',
     keywords: ['crear contenido con ia', 'ia para crear contenido', 'prompts para contenido', 'imágenes con ia', 'chatgpt images'],
+    products: ['100-prompts-midjourney', '150-prompts-premium'],
   },
   {
     slug: 'ganar-dinero-con-ia-2026',
@@ -148,6 +153,95 @@ export const articles: BlogArticle[] = [
     readTime: '13 min',
     category: 'Recursos',
     keywords: ['ganar dinero con ia', 'generar ingresos con ia', 'servicios freelance con ia', 'productos digitales con ia', 'autónomo ia'],
+    products: ['150-prompts-premium'],
+  },
+  {
+    slug: 'como-usar-chatgpt-guia-2026',
+    title: 'Cómo Usar ChatGPT: Guía para Principiantes 2026',
+    description:
+      'Aprende a usar ChatGPT paso a paso: crear la cuenta, escribir buenos prompts, funciones de cada plan, privacidad y más de 25 prompts listos para copiar.',
+    date: '2026-12-11',
+    readTime: '16 min',
+    category: 'Tutoriales',
+    keywords: ['cómo usar chatgpt', 'chatgpt en español', 'chatgpt gratis cómo usar', 'tutorial chatgpt', 'prompts chatgpt principiantes'],
+    products: ['50-prompts-chatgpt-basicos', '150-prompts-premium'],
+  },
+  {
+    slug: 'precios-chatgpt-planes-2026',
+    title: 'ChatGPT Plus Precio 2026: Todos los Planes y Cuál Elegir',
+    description:
+      'ChatGPT Plus cuesta 20 $/mes (unos 23 €). Comparamos Free, Go, Plus, Pro y Business: modelos, límites y qué plan te conviene según tu perfil.',
+    date: '2026-12-11',
+    readTime: '11 min',
+    category: 'Comparativas',
+    keywords: ['chatgpt plus precio', 'precio chatgpt', 'chatgpt go', 'chatgpt gratis vs plus', 'planes chatgpt'],
+    products: ['150-prompts-premium', '50-prompts-chatgpt-basicos'],
+  },
+  {
+    slug: 'precios-claude-planes-2026',
+    title: 'Claude Pro Precio 2026: Planes, Límites y Cuál Elegir',
+    description:
+      'Claude Pro cuesta 20 $/mes (17 $ con pago anual). Comparamos Free, Pro, Max, Ultra y Team: modelos, límites del plan gratis y qué plan te conviene.',
+    date: '2026-12-11',
+    readTime: '11 min',
+    category: 'Comparativas',
+    keywords: ['claude pro precio', 'claude gratis límites', 'precio claude', 'claude max', 'planes claude'],
+    products: ['150-prompts-premium'],
+  },
+  {
+    slug: 'chatgpt-para-profesores-2026',
+    title: 'ChatGPT para Profesores: Guía y Prompts para el Aula',
+    description:
+      'Cómo usar ChatGPT para profesores: programaciones, situaciones de aprendizaje, rúbricas y adaptaciones, con más de 25 prompts y claves de privacidad (RGPD).',
+    date: '2026-12-11',
+    readTime: '16 min',
+    category: 'Tutoriales',
+    keywords: ['chatgpt para profesores', 'ia para docentes', 'prompts para profesores', 'ia en el aula', 'chatgpt en educación'],
+    products: ['50-prompts-profesores', 'guia-ia-aula', 'actividades-educativas-ia'],
+  },
+  {
+    slug: 'prompts-para-estudiantes-2026',
+    title: 'Prompts para Estudiantes: Cómo Estudiar con ChatGPT',
+    description:
+      'Más de 30 prompts para estudiantes: estudia con ChatGPT o Claude de forma honesta con resúmenes, tests, técnica Feynman, planes de examen e idiomas.',
+    date: '2026-12-11',
+    readTime: '14 min',
+    category: 'Recursos',
+    keywords: ['prompts para estudiantes', 'chatgpt para estudiar', 'ia para estudiar', 'cómo estudiar con chatgpt', 'técnica feynman con ia'],
+    products: ['50-prompts-estudiantes', 'guia-tfg-tfm-con-ia'],
+  },
+  {
+    slug: 'como-hacer-tfg-con-ia-2026',
+    title: 'Cómo Hacer el TFG con IA en 2026: Guía Ética y Prompts',
+    description:
+      'Aprende a hacer el TFG con IA sin que escriba por ti: tema, bibliografía, estructura, defensa y más de 25 prompts. Con normativa, detectores y citas APA.',
+    date: '2026-12-11',
+    readTime: '17 min',
+    category: 'Tutoriales',
+    keywords: ['hacer tfg con ia', 'chatgpt para tfg', 'ia para tfm', 'prompts para tfg', 'citar ia apa'],
+    products: ['guia-tfg-tfm-con-ia', '50-prompts-estudiantes'],
+  },
+  {
+    slug: 'prompts-midjourney-espanol-2026',
+    title: 'Prompts para Midjourney en Español: Guía y 35 Ejemplos',
+    description:
+      'Cómo escribir prompts para Midjourney desde el español: estructura, parámetros y 35 ejemplos por categorías (retrato, producto, logo, comida y más).',
+    date: '2026-12-11',
+    readTime: '18 min',
+    category: 'Recursos',
+    keywords: ['prompts midjourney', 'prompts midjourney en español', 'cómo escribir prompts para midjourney', 'ejemplos prompts midjourney', 'chatgpt images 2.6'],
+    products: ['100-prompts-midjourney'],
+  },
+  {
+    slug: 'ia-finanzas-personales-2026',
+    title: 'IA para Finanzas Personales: Guía Práctica 2026',
+    description:
+      'Usa la IA para tus finanzas personales: presupuesto con ChatGPT, clasificar gastos del banco, plan de ahorro y más de 20 prompts, con privacidad y límites.',
+    date: '2026-12-11',
+    readTime: '14 min',
+    category: 'Recursos',
+    keywords: ['ia para finanzas personales', 'chatgpt para ahorrar', 'presupuesto con chatgpt', 'controlar gastos con ia', 'plan de ahorro con ia'],
+    products: ['guia-finanzas-personales-ia'],
   },
 ];
 

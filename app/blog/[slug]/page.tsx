@@ -52,8 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Productos digitales que se recomiendan al final de cada artículo
-const RECOMMENDED_PRODUCTS = ['50-prompts-chatgpt-basicos', '150-prompts-premium'];
+// Productos que se recomiendan al final de cada artículo: los del propio artículo
+// (campo products de lib/blog.ts) y, si faltan, los generales
+const DEFAULT_PRODUCTS = ['50-prompts-chatgpt-basicos', '150-prompts-premium'];
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
@@ -65,9 +66,10 @@ export default async function ArticlePage({ params }: Props) {
 
   const { html, toc } = renderArticle(markdown);
   const related = getRelatedArticles(slug, 3);
-  const recommended = RECOMMENDED_PRODUCTS.map(getProductBySlug).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+  const recommended = Array.from(new Set([...(article.products ?? []), ...DEFAULT_PRODUCTS]))
+    .map(getProductBySlug)
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .slice(0, 2);
   const url = `${SITE_URL}/blog/${article.slug}`;
 
   const schema = [
@@ -82,6 +84,7 @@ export default async function ArticlePage({ params }: Props) {
       mainEntityOfPage: url,
       url,
       keywords: article.keywords.join(', '),
+      image: `${url}/opengraph-image`,
       author: { '@type': 'Organization', name: 'VNR IA Solutions', url: SITE_URL },
       publisher: { '@type': 'Organization', name: 'VNR IA Solutions', url: SITE_URL },
     },
