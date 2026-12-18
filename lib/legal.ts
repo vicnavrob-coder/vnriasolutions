@@ -1,10 +1,9 @@
-// Datos del titular para las páginas legales. Los campos vacíos no se muestran:
-// rellena nombre legal, identificación fiscal y domicilio para cumplir la LSSI.
+// Estos campos se publican en las páginas legales. Usar solo datos del titular confirmados.
 export const LEGAL = {
-  brand: 'VNR IA Solutions',
-  ownerName: '',
-  taxId: '',
-  address: '',
+  brand: 'VNR.IAsolutions',
+  ownerName: process.env.VNR_LEGAL_OWNER_NAME?.trim() || '',
+  taxId: process.env.VNR_LEGAL_TAX_ID?.trim() || '',
+  address: process.env.VNR_LEGAL_ADDRESS?.trim() || '',
   email: 'VNR.IAsolutions@gmail.com',
   website: 'https://vnriasolutions.com',
   updated: '9 de diciembre de 2026',

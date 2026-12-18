@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Temas clave y guías prácticas de inteligencia artificial: ChatGPT, Claude, herramientas gratis y programación con IA.',
   alternates: { canonical: '/noticias' },
   openGraph: {
-    title: 'Actualidad IA | VNR IA Solutions',
+    title: 'Actualidad IA | VNR.IAsolutions',
     description: 'Guías y temas clave de inteligencia artificial en español',
     type: 'website',
   },

@@ -25,12 +25,12 @@ export default function StoreCatalog({ items }: { items: CatalogItem[] }) {
   }, [items]);
 
   const visible = useMemo(() => {
-    const nq = norm(q.trim());
+    const terms = norm(q).split(/[^a-z0-9]+/).filter(t => t.length > 1 && !['de','la','el','para','con','en'].includes(t));
     let list = items.filter(
       (i) =>
         (sector === 'todos' || i.sector.id === sector) &&
         (category === 'todas' || i.category.id === category) &&
-        (!nq || norm(`${i.name} ${i.description} ${i.sector.name} ${i.category.name}`).includes(nq)),
+        terms.every(term => norm(`${i.name} ${i.shortDescription} ${i.description} ${i.sector.name} ${i.category.name}`).includes(term)),
     );
     if (sort === 'precio-asc') list = [...list].sort((a, b) => a.price - b.price);
     if (sort === 'precio-desc') list = [...list].sort((a, b) => b.price - a.price);
@@ -92,6 +92,9 @@ export default function StoreCatalog({ items }: { items: CatalogItem[] }) {
 
       <p className="mt-4 mb-5 text-sm text-slate-500" aria-live="polite">
         {visible.length} producto{visible.length === 1 ? '' : 's'}
+        {visible.length > 0 && (q || sector !== 'todos' || category !== 'todas') && (
+          <button className="ml-4 text-blue-700 underline" onClick={() => { setSector('todos'); setCategory('todas'); setQ(''); }}>Quitar filtros</button>
+        )}
       </p>
 
       {visible.length === 0 ? (

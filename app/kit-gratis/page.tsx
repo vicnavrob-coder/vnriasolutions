@@ -30,6 +30,13 @@ function outline(md: string) {
 
 export default async function KitGratisPage() {
   const md = readProductContent('kit-gratis') || '';
+  if (!md) return (
+    <div className="mx-auto max-w-xl px-5 py-20">
+      <h1 className="text-3xl font-bold">El kit está temporalmente fuera de servicio</h1>
+      <p className="my-5">Mientras tanto, prepara una clase, un correo o un plan de estudio sin registrarte.</p>
+      <Link className="font-semibold text-blue-700 underline" href="/generador">Abrir el generador gratuito →</Link>
+    </div>
+  );
   const session = await getSession();
   const unlocked = Boolean(session?.user?.email || emailFromKitCookie(cookies().get(KIT_COOKIE)?.value));
 

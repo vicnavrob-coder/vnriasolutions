@@ -2,20 +2,21 @@ import { MetadataRoute } from 'next';
 import { articles, SITE_URL } from '@/lib/blog';
 import { sectors } from '@/lib/sectors';
 import { products } from '@/lib/products';
-import { physicalProducts } from '@/lib/cj-products';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const pages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1 },
-    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${SITE_URL}/tienda`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/tienda/accesorios`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${SITE_URL}/noticias`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${SITE_URL}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: SITE_URL + '/software/analizador-web-seo', changeFrequency: 'monthly', priority: 0.8 },
+    { url: SITE_URL + '/software/publicador-rrss', changeFrequency: 'monthly', priority: 0.8 },
+    { url: SITE_URL + '/generador', changeFrequency: 'monthly', priority: 0.9 },
+    { url: SITE_URL + '/kit-gratis', changeFrequency: 'monthly', priority: 0.9 },
+    { url: SITE_URL, changeFrequency: 'daily', priority: 1 },
+    { url: `${SITE_URL}/blog`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/tienda`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/software`, changeFrequency: 'daily', priority: 0.7 },
+    { url: `${SITE_URL}/noticias`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${SITE_URL}/faq`, changeFrequency: 'monthly', priority: 0.4 },
     ...['aviso-legal', 'condiciones', 'privacidad', 'cookies'].map((s) => ({
-      url: `${SITE_URL}/legal/${s}`, lastModified: now, changeFrequency: 'yearly' as const, priority: 0.2,
+      url: `${SITE_URL}/legal/${s}`, changeFrequency: 'yearly' as const, priority: 0.2,
     })),
   ];
 
@@ -28,24 +29,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const sectorPages: MetadataRoute.Sitemap = Object.values(sectors).map((s) => ({
     url: `${SITE_URL}/tienda/${s.slug}`,
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.6,
   }));
 
   const digital: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${SITE_URL}/tienda/producto/${p.slug}`,
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.6,
   }));
 
-  const physical: MetadataRoute.Sitemap = physicalProducts.map((p) => ({
-    url: `${SITE_URL}/tienda/accesorios/${p.slug}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.4,
-  }));
-
-  return [...pages, ...blog, ...sectorPages, ...digital, ...physical];
+  return [...pages, ...blog, ...sectorPages, ...digital];
 }

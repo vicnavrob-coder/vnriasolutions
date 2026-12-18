@@ -13,25 +13,25 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "VNR IA Solutions - Domina la Inteligencia Artificial",
-    template: "%s | VNR IA Solutions",
+    default: "VNR.IAsolutions · Software a medida",
+    template: "%s | VNR.IAsolutions",
   },
   description:
-    "Aprende a usar ChatGPT, Claude y las mejores herramientas de IA. Tutoriales y comparativas en español, prompts profesionales y accesorios tech.",
-  keywords: ["ChatGPT", "Claude", "IA", "inteligencia artificial", "prompts", "tutoriales IA", "herramientas IA"],
+    "Desarrollo de software a medida, automatizaciones y soluciones de inteligencia artificial para autónomos y empresas.",
+  keywords: ["software a medida", "automatización", "IA", "inteligencia artificial", "prompts", "tutoriales IA", "herramientas IA"],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "VNR IA Solutions - Domina la Inteligencia Artificial",
-    description: "Tutoriales, comparativas y prompts profesionales de IA en español.",
+    title: "VNR.IAsolutions · Software a medida",
+    description: "Software a medida y automatizaciones con IA para facilitar el trabajo diario.",
     type: "website",
     locale: "es_ES",
     url: SITE_URL,
-    siteName: "VNR IA Solutions",
+    siteName: "VNR.IAsolutions",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VNR IA Solutions",
-    description: "Tutoriales, comparativas y prompts profesionales de IA en español.",
+    title: "VNR.IAsolutions",
+    description: "Software a medida y automatizaciones con IA para facilitar el trabajo diario.",
   },
   robots: { index: true, follow: true },
 };
@@ -40,14 +40,14 @@ const siteSchema = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "VNR IA Solutions",
+    name: "VNR.IAsolutions",
     url: SITE_URL,
     email: "VNR.IAsolutions@gmail.com",
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "VNR IA Solutions",
+    name: "VNR.IAsolutions",
     url: SITE_URL,
     inLanguage: "es-ES",
   },

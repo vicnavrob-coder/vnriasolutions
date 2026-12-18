@@ -6,10 +6,10 @@ import { usePathname, useRouter } from 'next/navigation';
 import AuthButton from './AuthButton';
 
 const LINKS = [
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/software', label: 'Software' },
   { href: '/blog', label: 'Guías' },
-  { href: '/tienda', label: 'Prompts y plantillas' },
-  { href: '/tienda/accesorios', label: 'Accesorios' },
-  { href: '/noticias', label: 'Actualidad' },
+  { href: '/tienda', label: 'Tienda digital' },
 ];
 
 function SearchBox({ onDone, autoFocus = false }: { onDone?: () => void; autoFocus?: boolean }) {
@@ -35,7 +35,7 @@ function SearchBox({ onDone, autoFocus = false }: { onDone?: () => void; autoFoc
         value={q}
         onChange={(e) => setQ(e.target.value)}
         autoFocus={autoFocus}
-        placeholder="Buscar guías, prompts…"
+        placeholder="Buscar software, guías…"
         aria-label="Buscar en la web"
         className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:ring-2 focus:ring-blue-500"
       />
@@ -50,7 +50,6 @@ export default function Navbar() {
   useEffect(() => setIsOpen(false), [pathname]);
 
   const isActive = (href: string) => {
-    if (href === '/tienda') return pathname === '/tienda' || (pathname.startsWith('/tienda/') && !pathname.startsWith('/tienda/accesorios'));
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -58,7 +57,7 @@ export default function Navbar() {
     <nav className="no-print fixed top-0 left-0 right-0 z-[100] bg-white/95 backdrop-blur-sm border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center gap-4 lg:gap-6">
         <Link href="/" className="shrink-0 text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-          VNR<span className="text-blue-600">.</span>IA
+          VNR<span className="text-teal-700">.IA</span>solutions
         </Link>
 
         <ul className="hidden lg:flex gap-6 items-center">
@@ -66,6 +65,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
+                onClick={() => setIsOpen(false)}
                 className={`text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive(link.href) ? 'text-blue-600' : 'text-slate-600 hover:text-slate-900'
                 }`}
@@ -82,10 +82,10 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2 sm:gap-3 ml-auto md:ml-0">
           <Link
-            href="/kit-gratis"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap"
+            href="/#proyecto" onClick={() => setIsOpen(false)}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-teal-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-teal-800 transition-colors whitespace-nowrap"
           >
-            Kit gratis
+            Tu proyecto
           </Link>
           <Link href="/buscar" aria-label="Buscar" className="md:hidden p-2 text-slate-600">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -121,6 +121,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              onClick={() => setIsOpen(false)}
               className={`block rounded-lg px-3 py-2.5 text-base font-medium ${
                 isActive(link.href) ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'
               }`}
@@ -128,8 +129,8 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/kit-gratis" className="block rounded-lg px-3 py-2.5 text-base font-semibold text-blue-700 hover:bg-blue-50">
-            Kit gratis: 25 prompts
+          <Link href="/#proyecto" onClick={() => setIsOpen(false)} className="block rounded-lg px-3 py-2.5 text-base font-semibold text-blue-700 hover:bg-blue-50">
+            Cuéntanos tu idea
           </Link>
         </div>
       )}

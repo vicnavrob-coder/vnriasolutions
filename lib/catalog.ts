@@ -35,6 +35,7 @@ function headlineFor(p: Product, prompts: number, pages: number): { unit: string
     const unit = (m[2] || (p.category === 'plantillas' ? 'plantillas' : 'prompts')).toLowerCase();
     return { unit, headline: `${m[1]} ${unit}` };
   }
+  if (!pages && !prompts) return { unit: '', headline: categories[p.category]?.name || 'Guía digital' };
   if (p.category === 'ebooks') return { unit: 'páginas', headline: `${pages} páginas` };
   return { unit: 'prompts', headline: `${prompts} prompts` };
 }

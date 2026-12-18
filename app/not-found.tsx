@@ -35,10 +35,10 @@ export default function NotFound() {
             Ir al inicio
           </Link>
           <Link
-            href="/tienda/accesorios"
+            href="/software"
             className="px-8 py-3 bg-slate-100 text-slate-800 font-semibold rounded-xl hover:bg-slate-200 transition"
           >
-            Ver tienda tech
+            Ver software
           </Link>
         </div>
 
@@ -85,15 +85,15 @@ export default function NotFound() {
               </div>
             </Link>
             <Link
-              href="/tienda/accesorios"
+              href="/software"
               className="group flex items-start gap-3 p-3 rounded-xl hover:bg-white transition"
             >
-              <span className="text-2xl">🎧</span>
+              <span className="text-2xl">💻</span>
               <div>
                 <span className="font-medium text-slate-900 group-hover:text-blue-600 transition">
-                  Top 20 accesorios
+                  Software de VnR
                 </span>
-                <p className="text-sm text-slate-500">Productos de la semana</p>
+                <p className="text-sm text-slate-500">Herramientas en el navegador</p>
               </div>
             </Link>
           </div>

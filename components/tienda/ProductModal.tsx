@@ -11,10 +11,11 @@ export default function ProductModal({
 }: {
   product: PhysicalProduct;
   onClose: () => void;
-  onBuy: (p: PhysicalProduct) => void;
+  onBuy: (p: PhysicalProduct) => Promise<string | null>;
 }) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [imgError, setImgError] = useState<Record<number, boolean>>({});
+  const [buyError, setBuyError] = useState<string | null>(null);
   const [buying, setBuying] = useState(false);
 
   // Cerrar con ESC
@@ -34,8 +35,17 @@ export default function ProductModal({
 
   const handleBuy = async () => {
     setBuying(true);
-    await onBuy(product);
-    setBuying(false);
+    setBuyError(null);
+    try {
+      const error = await onBuy(product);
+      if (error) {
+        setBuyError(error);
+        setBuying(false);
+      }
+    } catch {
+      setBuyError('No se pudo iniciar el pago. Inténtalo de nuevo.');
+      setBuying(false);
+    }
   };
 
   return (
@@ -155,8 +165,9 @@ export default function ProductModal({
                   disabled={buying}
                   className="w-full bg-gradient-to-b from-[#f7dfa5] to-[#f0c14b] border border-[#a88734] rounded-full py-3 px-6 text-base text-[#111] font-medium hover:from-[#f5d78e] hover:to-[#eeb933] active:from-[#f0c14b] active:to-[#e09f28] transition-all shadow-sm disabled:opacity-50"
                 >
-                  {buying ? 'Procesando...' : 'Comprar ahora'}
+                  {buying ? 'Comprobando precio y envío…' : 'Comprar ahora'}
                 </button>
+                {buyError && <p role="alert" className="text-sm text-red-700">{buyError}</p>}
                 <div className="flex items-center justify-center gap-4 text-xs text-slate-500">
                   <span className="flex items-center gap-1">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

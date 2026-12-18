@@ -8,10 +8,10 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.3fr_2fr] mb-10">
           <div>
             <Link href="/" className="text-xl font-bold text-slate-900 block">
-              VNR<span className="text-blue-600">.</span>IA
+              VNR<span className="text-teal-700">.IA</span>solutions
             </Link>
             <p className="mt-2 text-slate-500 text-sm leading-relaxed max-w-sm">
-              Guías, comparativas y prompts de IA en español para trabajar, estudiar y crear mejor.
+              Creamos software a medida, automatizaciones y soluciones de IA para el trabajo diario.
             </p>
             <div className="mt-5 max-w-md">
               <p className="text-sm font-semibold text-slate-900 mb-2">Newsletter + kit de 25 prompts gratis</p>
@@ -33,7 +33,7 @@ export default function Footer() {
               <h4 className="font-medium text-slate-900 mb-3 text-sm">Tienda</h4>
               <div className="space-y-2.5 text-sm">
                 <Link href="/tienda" className="block text-slate-500 hover:text-slate-900">Prompts y plantillas</Link>
-                <Link href="/tienda/accesorios" className="block text-slate-500 hover:text-slate-900">Accesorios tech</Link>
+                <Link href="/software" className="block text-slate-500 hover:text-slate-900">Software</Link>
                 <Link href="/kit-gratis" className="block text-slate-500 hover:text-slate-900">Kit gratis</Link>
                 <Link href="/cuenta" className="block text-slate-500 hover:text-slate-900">Mi cuenta y compras</Link>
               </div>
@@ -42,7 +42,7 @@ export default function Footer() {
               <h4 className="font-medium text-slate-900 mb-3 text-sm">Ayuda</h4>
               <div className="space-y-2.5 text-sm">
                 <Link href="/faq" className="block text-slate-500 hover:text-slate-900">Preguntas frecuentes</Link>
-                <Link href="/legal/condiciones" className="block text-slate-500 hover:text-slate-900">Envíos y devoluciones</Link>
+                <Link href="/legal/condiciones" className="block text-slate-500 hover:text-slate-900">Condiciones de compra</Link>
                 <a href="mailto:VNR.IAsolutions@gmail.com" className="block text-slate-500 hover:text-slate-900">Email</a>
                 <a href="https://wa.me/41799456000" target="_blank" rel="noopener noreferrer" className="block text-slate-500 hover:text-slate-900">WhatsApp</a>
               </div>
@@ -53,7 +53,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-slate-200 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-slate-500 text-xs sm:text-sm text-center sm:text-left">
-            © {new Date().getFullYear()} VNR IA Solutions. Todos los derechos reservados.
+            © {new Date().getFullYear()} VNR.IAsolutions. Todos los derechos reservados.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
             <Link href="/legal/aviso-legal" className="text-slate-500 hover:text-slate-800 transition">Aviso legal</Link>
@@ -70,7 +70,7 @@ export default function Footer() {
         href="https://wa.me/41799456000?text=Hola!%20Tengo%20una%20pregunta"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:bg-green-700 active:scale-95 transition-all z-50"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-green-600 rounded-full hidden xl:flex items-center justify-center shadow-lg hover:bg-green-700 active:scale-95 transition-all z-50"
         aria-label="Contactar por WhatsApp"
       >
         <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 24 24" fill="currentColor">

@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       publishedTime: article.date,
       modifiedTime: article.updated ?? article.date,
-      authors: ['VNR IA Solutions'],
+      authors: ['VNR.IAsolutions'],
       locale: 'es_ES',
     },
     twitter: {
@@ -52,9 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Productos que se recomiendan al final de cada artículo: los del propio artículo
-// (campo products de lib/blog.ts) y, si faltan, los generales
-const DEFAULT_PRODUCTS = ['50-prompts-chatgpt-basicos', '150-prompts-premium'];
+
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
@@ -66,7 +64,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const { html, toc } = renderArticle(markdown);
   const related = getRelatedArticles(slug, 3);
-  const recommended = Array.from(new Set([...(article.products ?? []), ...DEFAULT_PRODUCTS]))
+  const recommended = (article.products ?? [])
     .map(getProductBySlug)
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .slice(0, 2);
@@ -85,8 +83,8 @@ export default async function ArticlePage({ params }: Props) {
       url,
       keywords: article.keywords.join(', '),
       image: `${url}/opengraph-image`,
-      author: { '@type': 'Organization', name: 'VNR IA Solutions', url: SITE_URL },
-      publisher: { '@type': 'Organization', name: 'VNR IA Solutions', url: SITE_URL },
+      author: { '@type': 'Organization', name: 'VNR.IAsolutions', url: SITE_URL },
+      publisher: { '@type': 'Organization', name: 'VNR.IAsolutions', url: SITE_URL },
     },
     {
       '@context': 'https://schema.org',
@@ -127,7 +125,7 @@ export default async function ArticlePage({ params }: Props) {
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 mb-6">{article.description}</p>
             <p className="text-sm text-slate-500">
-              Por <span className="font-medium text-slate-700">VNR IA Solutions</span> ·{' '}
+              Por <span className="font-medium text-slate-700">VNR.IAsolutions</span> ·{' '}
               <time dateTime={article.date}>{formatDate(article.date)}</time>
               {article.updated && (
                 <>
@@ -167,14 +165,18 @@ export default async function ArticlePage({ params }: Props) {
               <SubscribeForm source={`blog-${slug}`.slice(0, 40)} />
             </section>
 
-            {/* Productos recomendados */}
+            {!recommended.length && (
+              <Link href="/generador" className="mt-8 block rounded-xl bg-blue-50 p-5 font-semibold text-blue-800 hover:underline">
+                Crea un prompt para tu tarea con el generador gratuito →
+              </Link>
+            )}
             {recommended.length > 0 && (
               <section className="mt-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 p-6 sm:p-8 text-white">
-                <h2 className="text-2xl font-bold mb-2">Lleva tu uso de la IA al siguiente nivel</h2>
+                <h2 className="text-2xl font-bold mb-2">Recursos para aplicar esta guía</h2>
                 <p className="text-indigo-100 mb-6">
                   Prompts listos para copiar, con índice completo y una muestra gratuita en cada ficha.
                 </p>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
                   {recommended.map((p) => (
                     <Link
                       key={p.slug}

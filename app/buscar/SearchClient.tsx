@@ -9,23 +9,23 @@ import { prepare, search } from '@/lib/search-match';
 const KIND_LABEL: Record<SearchKind, string> = {
   guia: 'Guía',
   producto: 'Producto digital',
-  accesorio: 'Accesorio',
+  software: 'Software',
   ayuda: 'Ayuda',
 };
 const KIND_STYLE: Record<SearchKind, string> = {
   guia: 'bg-blue-50 text-blue-700',
   producto: 'bg-violet-50 text-violet-700',
-  accesorio: 'bg-emerald-50 text-emerald-700',
+  software: 'bg-teal-50 text-teal-800',
   ayuda: 'bg-slate-100 text-slate-700',
 };
 const FILTERS: { id: 'todo' | SearchKind; label: string }[] = [
   { id: 'todo', label: 'Todo' },
   { id: 'guia', label: 'Guías' },
   { id: 'producto', label: 'Productos digitales' },
-  { id: 'accesorio', label: 'Accesorios' },
+  { id: 'software', label: 'Software' },
   { id: 'ayuda', label: 'Ayuda' },
 ];
-const SUGGESTIONS = ['ChatGPT vs Claude', 'prompts marketing', 'profesores', 'TFG', 'Midjourney', 'finanzas', 'auriculares', 'herramientas gratis'];
+const SUGGESTIONS = ['ChatGPT vs Claude', 'prompts marketing', 'profesores', 'TFG', 'Midjourney', 'finanzas', 'software', 'herramientas gratis'];
 
 export default function SearchClient({ docs }: { docs: SearchDoc[] }) {
   const router = useRouter();
@@ -76,7 +76,7 @@ export default function SearchClient({ docs }: { docs: SearchDoc[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Busca una guía, un prompt, un tema o un accesorio…"
+          placeholder="Busca una guía, un prompt, una herramienta o un tema…"
           aria-label="Buscar en la web"
           className="w-full rounded-xl border border-slate-300 bg-white pl-12 pr-4 py-4 text-base text-slate-900 shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
         />
@@ -133,13 +133,6 @@ export default function SearchClient({ docs }: { docs: SearchDoc[] }) {
             ))}
           </ul>
 
-          <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-5 text-sm text-slate-600">
-            ¿Buscas un gadget concreto? Busca «{q}» en el{' '}
-            <Link href={`/tienda/accesorios?q=${encodeURIComponent(q)}`} className="font-medium text-blue-600 underline">
-              catálogo completo de accesorios
-            </Link>{' '}
-            (cientos de productos con envío a la UE).
-          </div>
         </>
       )}
     </div>

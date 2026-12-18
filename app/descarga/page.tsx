@@ -1,3 +1,4 @@
+import ConfirmedPurchase from '@/components/ConfirmedPurchase';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProductBySlug } from '@/lib/products';
@@ -64,7 +65,7 @@ export default async function DescargaPage({ searchParams }: { searchParams: { s
   const markdown = readProductContent(slug);
 
   if (!product || !markdown) {
-    console.error('DOWNLOAD_MISSING:', session.id, slug);
+    console.error('DOWNLOAD_MISSING:', session.id.slice(-12), slug);
     return (
       <Notice title="Tu compra está confirmada">
         <p>
@@ -80,6 +81,7 @@ export default async function DescargaPage({ searchParams }: { searchParams: { s
 
   return (
     <div className="bg-white">
+      <ConfirmedPurchase session={session} />
       <div className="no-print bg-green-50 border-b border-green-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
           <p className="text-green-800 font-semibold">✓ Compra confirmada{email ? ` · ${email}` : ''}</p>

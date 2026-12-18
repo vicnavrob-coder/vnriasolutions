@@ -5,6 +5,7 @@ import { products, getProductBySlug } from '@/lib/products';
 import { getProductInsights } from '@/lib/product-insights';
 import { toCatalogItem } from '@/lib/catalog';
 import { SITE_URL, articles } from '@/lib/blog';
+import CommerceEvent from '@/components/CommerceEvent';
 import BuyButton from '@/components/BuyButton';
 import ProductCover from '@/components/ProductCover';
 import DigitalProductCard from '@/components/DigitalProductCard';
@@ -69,7 +70,7 @@ export default function ProductPage({ params }: Props) {
       name: product.name,
       description: product.description,
       category: item.category.name,
-      brand: { '@type': 'Brand', name: 'VNR IA Solutions' },
+      brand: { '@type': 'Brand', name: 'VNR.IAsolutions' },
       url: `${SITE_URL}/tienda/producto/${product.slug}`,
       offers: {
         '@type': 'Offer',
@@ -104,6 +105,7 @@ export default function ProductPage({ params }: Props) {
 
   return (
     <div className="bg-white">
+      <CommerceEvent slug={product.slug} value={product.price} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <nav aria-label="Migas de pan" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 text-sm text-slate-500">

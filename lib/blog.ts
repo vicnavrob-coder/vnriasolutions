@@ -88,6 +88,7 @@ export const articles: BlogArticle[] = [
   },
   {
     slug: 'automatizar-emails-chatgpt-2026',
+    products: ['50-prompts-chatgpt-basicos'],
     title: 'Cómo Automatizar Emails con ChatGPT: Guía Práctica 2026',
     description:
       'Aprende a automatizar emails con ChatGPT paso a paso: método en 5 pasos, más de 10 prompts listos para copiar, herramientas de envío, errores comunes y RGPD.',
@@ -111,6 +112,7 @@ export const articles: BlogArticle[] = [
   },
   {
     slug: 'chatgpt-para-marketing-2026',
+    products: ['150-prompts-premium'],
     title: 'ChatGPT para Marketing: Guía Práctica con Prompts 2026',
     description:
       'Cómo usar ChatGPT para marketing en 2026: qué plan elegir, método para pedirle textos y más de 20 prompts para copywriting, email, redes, SEO y anuncios.',

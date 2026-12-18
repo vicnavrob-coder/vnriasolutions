@@ -1,218 +1,68 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getSortedArticles, categoryColors, formatDate } from '@/lib/blog';
-import { getCatalog } from '@/lib/catalog';
-import { physicalProducts } from '@/lib/cj-products';
-import { sectors } from '@/lib/sectors';
-import { readProductContent } from '@/lib/product-content';
-import { marked } from 'marked';
-import DigitalProductCard from '@/components/DigitalProductCard';
-import SubscribeForm from '@/components/SubscribeForm';
-import HomeSearch from '@/components/HomeSearch';
+import WorkExample from '@/components/WorkExample';
+import ProjectBrief from '@/components/ProjectBrief';
+import SoftwareShowcase from '@/components/SoftwareShowcase';
+import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
-  title: { absolute: 'VNR IA Solutions: guías, comparativas y prompts de IA en español' },
-  description:
-    'Aprende a usar ChatGPT, Claude, Gemini y las mejores herramientas de IA con guías y comparativas en español. Prompts y plantillas listos para usar, y un kit gratuito de 25 prompts.',
+  title: { absolute: 'Software a medida, automatización e IA | VNR.IAsolutions' },
+  description: 'Creamos software a medida y automatizaciones con IA para autónomos y empresas. Cuéntanos cómo trabajas y qué tarea quieres simplificar.',
   alternates: { canonical: '/' },
 };
 
-const PATHS = [
-  { icon: '⚖️', title: '¿ChatGPT o Claude?', text: 'Modelos, precios, privacidad y para qué sirve mejor cada uno.', href: '/blog/chatgpt-vs-claude-comparativa-2026' },
-  { icon: '🆓', title: 'Herramientas de IA gratis', text: 'Las mejores opciones sin pagar, por categoría.', href: '/blog/mejores-herramientas-ia-gratis-2026' },
-  { icon: '💻', title: 'Programar con IA', text: 'Cómo usar Claude para escribir, revisar y depurar código.', href: '/blog/claude-programacion-tutorial-2026' },
-  { icon: '🧰', title: 'Prompts para tu trabajo', text: 'Packs para profesores, estudiantes, negocios y más.', href: '/tienda' },
+const services = [
+  ['Software a medida','¿Repartes el trabajo entre varias hojas de cálculo? Creamos una aplicación para consultar pedidos, asignar tareas y saber qué queda pendiente.'],
+  ['Automatizaciones','Cuando llega una solicitud, podemos registrar los datos, avisar a la persona responsable y preparar el seguimiento en las herramientas que ya usas.'],
+  ['Inteligencia artificial','Si recibes documentos, correos o vídeos, podemos ayudarte a extraer datos, resumir el contenido y preparar borradores que tú revisas.'],
 ];
 
-// Primer prompt del kit gratuito para probarlo directamente en la portada
-function promptOfTheDay(): { title: string; html: string } | null {
-  const md = readProductContent('kit-gratis');
-  if (!md) return null;
-  const m = md.match(/###\s+\d+\.\s+(.+)\n([\s\S]*?)(?=\n###\s|\n##\s)/);
-  if (!m) return null;
-  return { title: m[1].trim(), html: marked.parse(m[2], { async: false }) as string };
-}
-
 export default function HomePage() {
-  const articles = getSortedArticles();
-  const catalog = getCatalog();
-  const featured = [...catalog].sort((a, b) => Number(Boolean(b.badge)) - Number(Boolean(a.badge))).slice(0, 6);
-  const gadgets = physicalProducts.filter((p) => p.images?.length).slice(0, 4);
-  const sample = promptOfTheDay();
-  const totalPrompts = catalog.reduce((n, i) => n + i.stats.prompts, 0);
-
-  return (
-    <div className="bg-white">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white">
-        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '28px 28px' }} aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-blue-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" /> Actualizado a diciembre de 2026
-          </p>
-          <h1 className="mt-5 max-w-3xl text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight">
-            Usa la IA de verdad,{' '}
-            <span className="bg-gradient-to-r from-blue-300 to-emerald-300 bg-clip-text text-transparent">sin perder horas aprendiendo</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-slate-300">
-            Guías y comparativas en español sobre ChatGPT, Claude, Gemini y más, y prompts listos para copiar que
-            resuelven tareas reales de trabajo, estudio y día a día.
-          </p>
-          <div className="mt-8 max-w-2xl">
-            <HomeSearch />
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/kit-gratis" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100">
-              Kit gratis: 25 prompts →
-            </Link>
-            <Link href="/blog" className="rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">
-              Ver las guías
-            </Link>
-          </div>
-          <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/10 pt-6">
-            <div><dt className="text-xs text-slate-400">Guías en español</dt><dd className="text-2xl font-bold">{articles.length}</dd></div>
-            <div><dt className="text-xs text-slate-400">Productos digitales</dt><dd className="text-2xl font-bold">{catalog.length}</dd></div>
-            <div><dt className="text-xs text-slate-400">Bloques para copiar</dt><dd className="text-2xl font-bold">+{Math.floor(totalPrompts / 100) * 100}</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      {/* ¿Qué quieres hacer? */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">¿Qué quieres hacer hoy?</h2>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PATHS.map((p) => (
-            <Link key={p.href} href={p.href} className="group rounded-2xl border border-slate-200 p-6 hover:border-blue-300 hover:shadow-md transition">
-              <span className="text-3xl" aria-hidden="true">{p.icon}</span>
-              <h3 className="mt-3 font-semibold text-slate-900 group-hover:text-blue-700">{p.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{p.text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Prueba un prompt */}
-      {sample && (
-        <section className="bg-slate-50 border-y border-slate-200">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
-            <div>
-              <p className="text-sm font-semibold text-blue-600">Pruébalo ahora</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">Un prompt bien hecho cambia la respuesta</h2>
-              <p className="mt-3 text-slate-600">
-                Copia este prompt, rellena los [CORCHETES] y pégalo en ChatGPT, Claude o Gemini. Es uno de los 25 del kit
-                gratuito.
-              </p>
-              <div className="mt-6 rounded-2xl bg-white border border-slate-200 p-5">
-                <p className="font-semibold text-slate-900">Llévate los 25 gratis</p>
-                <p className="mb-4 text-sm text-slate-600">Más una guía rápida para escribir los tuyos.</p>
-                <SubscribeForm source="home-prompt" />
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Prompt: {sample.title}</p>
-              <div className="article-content mt-2" dangerouslySetInnerHTML={{ __html: sample.html }} />
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Guías */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-blue-600">Guías gratuitas</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">Aprende a usar la IA</h2>
-          </div>
-          <Link href="/blog" className="hidden sm:inline text-sm font-semibold text-blue-600 hover:underline">Todas las guías →</Link>
-        </div>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {articles.slice(0, 4).map((a) => (
-            <Link key={a.slug} href={`/blog/${a.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-5 hover:border-slate-300 hover:shadow-md transition">
-              <span className={`self-start rounded-md px-2 py-0.5 text-xs font-medium ${categoryColors[a.category]}`}>{a.category}</span>
-              <h3 className="mt-3 font-semibold text-slate-900 leading-snug group-hover:text-blue-700">{a.title}</h3>
-              <p className="mt-2 text-sm text-slate-600 line-clamp-3">{a.description}</p>
-              <p className="mt-auto pt-4 text-xs text-slate-500">{formatDate(a.updated || a.date)} · {a.readTime}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Productos digitales */}
-      <section className="bg-slate-50 border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold text-blue-600">Prompts y plantillas</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">Ahórrate escribir los prompts desde cero</h2>
-              <p className="mt-2 text-slate-600 max-w-2xl">En cada producto ves el índice completo y una muestra gratuita antes de comprar.</p>
-            </div>
-            <Link href="/tienda" className="hidden sm:inline text-sm font-semibold text-blue-600 hover:underline">Toda la tienda →</Link>
-          </div>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((i) => (
-              <DigitalProductCard key={i.slug} item={i} />
-            ))}
+  return <>
+    <div className="bg-[#062327] text-white" style={{backgroundImage:'radial-gradient(ellipse at 90% 75%, #155956, transparent 56%)'}}>
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
+        <div>
+          <p className="text-sm font-semibold tracking-wide text-teal-200">Software a medida · Automatización · IA</p>
+          <h1 className="mt-6 text-balance text-[2.75rem] font-bold leading-[1.04] tracking-[-0.045em] sm:text-6xl">¿Qué tarea te quita <span className="text-lime-200">demasiado tiempo?</span></h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-teal-50/90">En VNR.IAsolutions creamos herramientas para autónomos y equipos. Partimos de cómo trabajas hoy y diseñamos contigo una forma más sencilla de hacerlo.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <a href="#proyecto" className="rounded-xl bg-lime-200 px-5 py-3 font-bold text-teal-950 hover:bg-white">Cuéntanos tu idea ↗</a>
+            <a href="#proyectos" className="font-semibold text-white underline decoration-teal-300 underline-offset-4">Ver proyectos</a>
           </div>
         </div>
-      </section>
-
-      {/* Perfiles */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Recursos según lo que haces</h2>
-        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {Object.values(sectors).map((s) => (
-            <Link key={s.id} href={`/tienda/${s.slug}`} className="group rounded-2xl border border-slate-200 p-5 hover:shadow-md transition" style={{ borderTopColor: s.color, borderTopWidth: 3 }}>
-              <span className="text-2xl" aria-hidden="true">{s.icon}</span>
-              <p className="mt-2 font-semibold text-slate-900 group-hover:text-blue-700">{s.name}</p>
-              <p className="mt-1 text-xs text-slate-500 line-clamp-2">{s.description}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Accesorios */}
-      {gadgets.length > 0 && (
-        <section className="bg-slate-50 border-y border-slate-200">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold text-emerald-600">Accesorios tech</p>
-                <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-slate-900">Gadgets para tu escritorio</h2>
-                <p className="mt-2 text-slate-600">Envío gratuito a la UE. Precio final con IVA incluido.</p>
-              </div>
-              <Link href="/tienda/accesorios" className="hidden sm:inline text-sm font-semibold text-blue-600 hover:underline">Ver todos →</Link>
-            </div>
-            <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {gadgets.map((g) => (
-                <Link key={g.slug} href={`/tienda/accesorios/${g.slug}`} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white hover:shadow-md transition">
-                  <div className="aspect-square bg-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={g.images[0]} alt={g.name} loading="lazy" className="h-full w-full object-contain p-3 group-hover:scale-[1.03] transition-transform" />
-                  </div>
-                  <div className="p-4 border-t border-slate-100">
-                    <p className="text-sm font-medium text-slate-900 line-clamp-2">{g.name}</p>
-                    <p className="mt-1 font-bold text-slate-900">{g.price.toFixed(2)} €</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Newsletter final */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 p-8 sm:p-12 text-white grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold">Lo nuevo en IA, explicado y con prompts para probarlo</h2>
-            <p className="mt-3 text-blue-100">
-              Suscríbete y recibe al momento el kit de 25 prompts. Después, guías nuevas y novedades de herramientas cuando
-              merezcan la pena. Te puedes dar de baja con un clic.
-            </p>
-          </div>
-          <SubscribeForm source="home-final" tone="dark" buttonLabel="Suscribirme gratis" />
-        </div>
-      </section>
+        <WorkExample />
+      </div>
     </div>
-  );
+    <section id="servicios" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-14 sm:py-20">
+      <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Qué podemos crear para ti</h2>
+      <div className="mt-9 grid gap-8 md:grid-cols-3">
+        {services.map(([title,text],i)=><div key={title} className="border-t border-teal-800/30 pt-5">
+          <span className="font-mono text-sm text-teal-700">0{i+1}</span><h3 className="mt-4 text-2xl font-bold tracking-tight text-slate-950">{title}</h3>
+          <p className="mt-3 leading-relaxed text-slate-600">{text}</p>
+        </div>)}
+      </div>
+    </section>
+    <section id="proyectos" className="scroll-mt-16 bg-slate-50">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">En qué estamos trabajando</h2>
+          <Link href="/software" className="font-semibold text-teal-800 hover:underline">Ver todo el software →</Link>
+        </div>
+        <SoftwareShowcase />
+      </div>
+    </section>
+    <section id="proyecto" className="mx-auto grid max-w-6xl scroll-mt-16 gap-8 px-5 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 className="text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Cuéntanos cómo lo haces hoy</h2>
+        <p className="mt-5 max-w-md leading-relaxed text-slate-700">Basta con un ejemplo de tu día a día. Revisaremos qué pasos se pueden simplificar y qué decisiones prefieres conservar. Antes de empezar acordaremos el alcance, el precio y los plazos.</p>
+        <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-600">El formulario prepara un borrador en tu dispositivo. Solo lo recibiremos si lo envías desde tu correo. Evita incluir contraseñas o datos de clientes.</p>
+        <a href={'mailto:'+LEGAL.email} className="mt-5 inline-block font-semibold text-teal-800 underline underline-offset-4">{LEGAL.email}</a>
+      </div>
+      <div className="min-w-0 rounded-3xl bg-teal-50 p-5 sm:p-8"><ProjectBrief email={LEGAL.email}/></div>
+    </section>
+    <div className="mx-auto flex max-w-6xl flex-wrap gap-x-7 gap-y-3 border-t px-5 py-8 text-sm font-semibold text-teal-800">
+      <span className="text-slate-700">Recursos para empezar</span>
+      <Link href="/generador">Generador de prompts →</Link><Link href="/blog">Guías de IA →</Link><Link href="/tienda">Plantillas y packs →</Link>
+    </div>
+  </>;
 }

@@ -2,10 +2,10 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | VNR IA Solutions',
+    template: '%s | VNR.IAsolutions',
     default: 'Tienda',
   },
-  description: 'Tienda de productos digitales de IA y accesorios tech. Prompts, cursos, ebooks y gadgets con envío a Europa.',
+  description: 'Recursos digitales de IA en español. Descubre guías, prompts, plantillas y software de VnR.',
 };
 
 // El menú y el pie de página vienen del layout raíz (app/layout.tsx)

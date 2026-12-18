@@ -4,11 +4,19 @@ import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: 'Preguntas frecuentes',
-  description: 'Cómo recibes los productos digitales, envíos de accesorios, pagos, devoluciones y soporte en VNR IA Solutions.',
+  description: 'Cómo solicitar software a medida, consultar un proyecto de automatización y acceder a los recursos digitales de VNR.IAsolutions.',
   alternates: { canonical: '/faq' },
 };
 
 const FAQS: { q: string; a: string }[] = [
+  {
+    q: '¿Puedo pedir un programa para mi negocio?',
+    a: 'Sí. Desde la portada puedes describir tu tarea y preparar un correo. Con un ejemplo sin datos privados podemos estudiar el proyecto y definir alcance, plazos y precio.',
+  },
+  {
+    q: '¿Cómo sé si necesito inteligencia artificial?',
+    a: 'Si basta con seguir reglas fijas, como copiar los datos de un formulario a una hoja de cálculo, podemos automatizar esos pasos. Para interpretar textos o clasificar mensajes podemos valorar la IA y dejar la revisión final en tus manos.',
+  },
   {
     q: '¿Cómo recibo un producto digital después de pagar?',
     a: 'Al terminar el pago llegas a la página de tu producto, con el contenido completo. Desde ahí puedes descargarlo o guardarlo en PDF. Guarda el enlace: es permanente y sirve para volver cuando quieras.',
@@ -24,18 +32,6 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: '¿Puedo devolver un producto digital?',
     a: 'Como se entrega al instante, antes de pagar aceptas recibirlo de inmediato y renuncias al desistimiento de 14 días. Si el producto no se corresponde con su descripción o tiene un defecto, escríbenos y lo corregimos o te devolvemos el dinero.',
-  },
-  {
-    q: '¿Cuánto tarda un accesorio en llegar?',
-    a: 'El envío estándar es gratuito y tarda entre 7 y 15 días hábiles. El prioritario (9,99 €) tarda entre 5 y 10. Enviamos a la Unión Europea, con el IVA de importación incluido en el precio.',
-  },
-  {
-    q: '¿Cómo sigo mi pedido?',
-    a: 'Tras el pago llegas a la página de tu pedido. Ahí verás su estado y el número de seguimiento en cuanto salga del almacén. Guarda esa página en marcadores.',
-  },
-  {
-    q: '¿Puedo devolver un accesorio?',
-    a: 'Sí, tienes 14 días desde que lo recibes. Si llega dañado o no funciona, te lo cambiamos o te devolvemos el dinero sin coste para ti.',
   },
   {
     q: '¿Puedo compartir los productos digitales?',

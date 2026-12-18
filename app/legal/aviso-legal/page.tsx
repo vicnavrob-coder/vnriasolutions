@@ -3,6 +3,7 @@ import LegalPage, { OwnerBlock } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Aviso legal',
+  description: 'Consulta quién gestiona VNR.IAsolutions, cómo contactar y qué condiciones se aplican al uso del sitio y sus contenidos.',
   alternates: { canonical: '/legal/aviso-legal' },
 };
 
@@ -14,8 +15,8 @@ export default function AvisoLegal() {
 
       <h2>Objeto</h2>
       <p>
-        Este sitio publica guías, tutoriales y comparativas sobre herramientas de inteligencia artificial, y vende
-        productos digitales (packs de prompts, plantillas y guías) y accesorios tecnológicos. La compra se rige por
+        Este sitio presenta nuestros servicios de desarrollo de software, automatización e inteligencia artificial, publica guías y ofrece
+        productos digitales (packs de prompts, plantillas y guías). La compra se rige por
         las <a href="/legal/condiciones">condiciones de venta</a>.
       </p>
 
@@ -27,7 +28,7 @@ export default function AvisoLegal() {
 
       <h2>Propiedad intelectual</h2>
       <p>
-        Los textos, productos digitales y diseño del sitio pertenecen a {`VNR IA Solutions`} salvo que se indique lo
+        Los textos, productos digitales y diseño del sitio pertenecen a {`VNR.IAsolutions`} salvo que se indique lo
         contrario. Los productos digitales se venden para uso personal o profesional del comprador; no está permitido
         revenderlos ni redistribuirlos. Las marcas de terceros (ChatGPT, Claude, Midjourney y otras) pertenecen a sus
         propietarios y se citan solo a efectos informativos.

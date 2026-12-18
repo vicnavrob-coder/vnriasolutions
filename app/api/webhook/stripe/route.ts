@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import { createCJOrder } from '@/lib/cj-orders';
 import { isSessionPaid } from '@/lib/stripe-session';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
@@ -13,7 +13,7 @@ async function fulfillPhysicalOrder(session: Stripe.Checkout.Session) {
   // API de Stripe 2025+ (dahlia): la dirección está en collected_information
   const shipping = session.collected_information?.shipping_details;
   if (!shipping?.address) {
-    throw new Error(`Sesión ${session.id} sin dirección de envío`);
+    throw new Error(`Sesión sin dirección de envío`);
   }
   const email = session.customer_details?.email ?? session.customer_email ?? '';
   const phone = session.customer_details?.phone ?? '';
@@ -38,9 +38,8 @@ async function fulfillPhysicalOrder(session: Stripe.Checkout.Session) {
     'ORDER_RECORD:',
     JSON.stringify({
       timestamp: new Date().toISOString(),
-      stripeSessionId: session.id,
+      reference: session.id.slice(-12),
       paymentIntent,
-      customerEmail: email,
       productName: metadata.product_name ?? '',
       productSlug: metadata.product_slug ?? '',
       quantity,
@@ -54,6 +53,10 @@ async function fulfillPhysicalOrder(session: Stripe.Checkout.Session) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!process.env.STRIPE_SECRET_KEY || !webhookSecret) {
+    return NextResponse.json({ error: 'El pago no está disponible en este momento.' }, { status: 503 });
+  }
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const body = await request.text();
   const sig = request.headers.get('stripe-signature');
   if (!sig) return NextResponse.json({ error: 'Falta la firma' }, { status: 400 });
@@ -61,21 +64,24 @@ export async function POST(request: NextRequest) {
   let event: Stripe.Event;
   try {
     event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
-  } catch (err) {
-    console.error('Webhook signature verification failed:', err);
+  } catch {
+    console.error('Webhook signature verification failed');
     return NextResponse.json({ error: 'Webhook error' }, { status: 400 });
   }
+
+  // CJ tramita pedidos reales. Acusar recibo de las pruebas sin enviarlas.
+  if (!event.livemode) return NextResponse.json({ received: true });
 
   // completed: pagos inmediatos (tarjeta, PayPal...). async_payment_succeeded: pagos
   // diferidos que se confirman más tarde. En ambos casos solo si está pagado.
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     const session = event.data.object as Stripe.Checkout.Session;
-    if (isSessionPaid(session) && session.metadata?.product_type === 'physical') {
+    if (session.livemode && isSessionPaid(session) && session.metadata?.product_type === 'physical') {
       try {
         await fulfillPhysicalOrder(session);
-      } catch (error) {
+      } catch {
         // 500 → Stripe reintenta durante días. Solo se llega aquí si CJ no creó el pedido.
-        console.error('CJ_ORDER_FAILED:', session.id, error);
+        console.error('CJ_ORDER_FAILED:', session.id.slice(-12), event.id);
         return NextResponse.json({ error: 'No se pudo crear el pedido en CJ' }, { status: 500 });
       }
     }
@@ -83,7 +89,7 @@ export async function POST(request: NextRequest) {
 
   if (event.type === 'checkout.session.async_payment_failed') {
     const session = event.data.object as Stripe.Checkout.Session;
-    console.warn('PAYMENT_FAILED:', session.id, session.metadata?.product_name);
+    console.warn('PAYMENT_FAILED:', session.id.slice(-12), session.metadata?.product_name);
   }
 
   return NextResponse.json({ received: true });

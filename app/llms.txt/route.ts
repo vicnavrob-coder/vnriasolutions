@@ -15,11 +15,23 @@ export function GET() {
     .map((p) => `- [${p.name}](${SITE_URL}/tienda/producto/${p.slug}): ${p.shortDescription} (${p.price} €)`)
     .join('\n');
 
-  const body = `# VNR IA Solutions
+  const body = `# VNR.IAsolutions
 
-> Guías, comparativas y tutoriales en español sobre herramientas de inteligencia artificial (ChatGPT, Claude y otras), con prompts listos para copiar y productos digitales de prompts para negocios, educación y uso personal.
+> Desarrollo de software a medida, automatizaciones e inteligencia artificial para autónomos y empresas. También ofrece recursos digitales y guías en español.
 
 Todo el contenido está en español de España. Los artículos indican su fecha de actualización.
+
+## Software y recursos
+
+- [Proyectos a medida](${SITE_URL}/#proyecto): consulta sobre una herramienta para el trabajo diario.
+- [Analizador web y SEO](${SITE_URL}/software/analizador-web-seo): software en desarrollo para identificar y priorizar mejoras en una web.
+- [Publicador RRSS](${SITE_URL}/software/publicador-rrss): software en desarrollo para preparar clips de directos de Kick.
+- [Software de VnR](${SITE_URL}/software): programas en desarrollo y herramientas gratuitas.
+
+- [Generador de prompts gratis](${SITE_URL}/generador): personaliza y copia prompts en español sin registro.
+- [Kit de inicio gratis](${SITE_URL}/kit-gratis): guía rápida para escribir buenos prompts y 25 prompts, al suscribirse a la newsletter.
+- [Buscador](${SITE_URL}/buscar): busca en artículos, prompts y productos.
+- [Preguntas frecuentes](${SITE_URL}/faq)
 
 ## Blog
 
@@ -28,12 +40,6 @@ ${blog}
 ## Tienda (productos digitales)
 
 ${shop}
-
-## Recursos
-
-- [Kit de inicio gratis](${SITE_URL}/kit-gratis): guía rápida para escribir buenos prompts y 25 prompts, al suscribirse a la newsletter.
-- [Buscador](${SITE_URL}/buscar): busca en artículos, prompts y productos.
-- [Preguntas frecuentes](${SITE_URL}/faq)
 
 ## Opcional
 

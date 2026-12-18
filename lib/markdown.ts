@@ -37,7 +37,7 @@ export function readArticleMarkdown(slug: string): string | null {
 
 export function renderArticle(markdown: string): { html: string; toc: TocItem[] } {
   // Quitamos el H1 (la página ya lo pinta) y un posible bloque front-matter
-  const source = markdown.replace(/^---[\s\S]*?---\n/, '').replace(/^# .*\n/, '');
+  const source = markdown.replace(/\r\n?/g, '\n').replace(/^---[\s\S]*?---\n/, '').replace(/^# .*\n/, '');
 
   const toc: TocItem[] = [];
   const usedIds = new Set<string>();

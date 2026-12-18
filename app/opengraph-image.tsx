@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 // Imagen por defecto para compartir la web (portada, tienda, etc.)
-export const alt = 'VNR IA Solutions: guías de IA en español y prompts listos para copiar';
+export const alt = 'VNR.IAsolutions · Software a medida, automatización e IA';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 // edge: con el runtime de Node, @vercel/og falla al compilar en Windows (ruta de la fuente)
@@ -40,13 +40,13 @@ export default function Image() {
           >
             V
           </div>
-          <div style={{ fontSize: 40, fontWeight: 700 }}>VNR IA Solutions</div>
+          <div style={{ fontSize: 40, fontWeight: 700 }}>VNR.IAsolutions</div>
         </div>
         <div style={{ display: 'flex', fontSize: 76, fontWeight: 800, lineHeight: 1.1, letterSpacing: -1 }}>
-          Domina la IA en español
+          Software a medida e IA
         </div>
         <div style={{ display: 'flex', fontSize: 34, marginTop: 28, color: '#e0e7ff' }}>
-          Guías de ChatGPT y Claude, comparativas y prompts listos para copiar
+          Creamos herramientas para simplificar tu trabajo diario
         </div>
       </div>
     ),

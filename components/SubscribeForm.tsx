@@ -1,5 +1,6 @@
 'use client';
 
+import { trackEvent } from './GoogleAnalytics';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -45,6 +46,7 @@ export default function SubscribeForm({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'No se ha podido completar la suscripción.');
+      if (!website) trackEvent('newsletter_signup', 'engagement', source);
       setState('done');
       if (typeof window !== 'undefined' && window.location.pathname === successHref) router.refresh();
     } catch (err) {
@@ -112,7 +114,7 @@ export default function SubscribeForm({
           className="mt-0.5 h-4 w-4 shrink-0"
         />
         <span>
-          Acepto recibir la newsletter de VNR IA Solutions (guías y novedades de IA, sin spam; puedes darte de baja cuando
+          Acepto recibir la newsletter de VNR.IAsolutions (guías y novedades de IA, sin spam; puedes darte de baja cuando
           quieras) y la{' '}
           <a href="/legal/privacidad" target="_blank" className="underline">política de privacidad</a>.
         </span>

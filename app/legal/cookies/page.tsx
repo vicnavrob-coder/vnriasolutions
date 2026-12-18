@@ -4,6 +4,7 @@ import CookieSettingsButton from '@/components/CookieSettingsButton';
 
 export const metadata: Metadata = {
   title: 'Política de cookies',
+  description: 'Consulta qué cookies utiliza VNR.IAsolutions, para qué sirven y cómo gestionar tus preferencias de consentimiento.',
   alternates: { canonical: '/legal/cookies' },
 };
 

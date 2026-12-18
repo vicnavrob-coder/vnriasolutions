@@ -1,3 +1,4 @@
+import ConfirmedPurchase from '@/components/ConfirmedPurchase';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getCheckoutSession, isSessionPaid, maskEmail } from '@/lib/stripe-session';
@@ -48,6 +49,10 @@ export default async function PedidoPage({ searchParams }: { searchParams: { ses
     );
   }
 
+  if (!session.livemode) {
+    return <h1 className="p-12 text-center text-xl">Pedido de prueba. No se realizará ningún envío.</h1>;
+  }
+
   const paid = isSessionPaid(session);
   const expired = !paid && session.status === 'expired';
   const orderNumber = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
@@ -60,6 +65,7 @@ export default async function PedidoPage({ searchParams }: { searchParams: { ses
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
       <p className="text-sm text-slate-500 mb-2">Pedido {ref}</p>
+      <ConfirmedPurchase session={session} />
       <h1 className="text-3xl font-bold text-slate-900 mb-2">{session.metadata.product_name ?? 'Tu pedido'}</h1>
       <p className="text-slate-600 mb-8">
         {maskEmail(session.customer_details?.email)}

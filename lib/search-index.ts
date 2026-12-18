@@ -1,14 +1,13 @@
 // Índice del buscador global (se genera en el servidor y se busca en el navegador).
 // Incluye guías, productos digitales (con los títulos de cada prompt de su
-// contenido), accesorios y páginas de ayuda.
+// contenido), software y páginas de ayuda.
 import { articles } from './blog';
 import { products } from './products';
-import { physicalProducts } from './cj-products';
 import { categories } from './categories';
 import { sectors } from './sectors';
 import { getProductInsights } from './product-insights';
 
-export type SearchKind = 'guia' | 'producto' | 'accesorio' | 'ayuda';
+export type SearchKind = 'guia' | 'producto' | 'software' | 'ayuda';
 
 export interface SearchDoc {
   kind: SearchKind;
@@ -53,19 +52,43 @@ export function buildSearchIndex(): SearchDoc[] {
     });
   }
 
-  for (const p of physicalProducts) {
-    docs.push({
-      kind: 'accesorio',
-      url: `/tienda/accesorios/${p.slug}`,
-      title: p.name,
-      description: p.shortDescription,
-      meta: `Accesorio · ${p.price.toFixed(2)} €`,
-      keywords: `${p.category} ${p.nameEn}`,
-      body: `${p.description} ${p.features.join(' ')}`,
-    });
-  }
-
   docs.push(
+    {
+      kind: 'software',
+      url: '/software/analizador-web-seo',
+      title: 'Analizador web y SEO',
+      description: 'Informe de mejoras para tu sitio, ordenadas por impacto y esfuerzo.',
+      meta: 'Software en desarrollo',
+      keywords: 'auditoría web posicionamiento sitemap enlaces SEO técnico',
+      body: 'informes recomendaciones optimizar página',
+    },
+    {
+      kind: 'software',
+      url: '/#proyecto',
+      title: 'Desarrollo de software a medida',
+      description: 'Cuéntanos qué tarea quieres simplificar en tu trabajo.',
+      meta: 'Servicios de VNR.IAsolutions',
+      keywords: 'automatización automatizaciones inteligencia artificial empresas autónomos',
+      body: 'crear aplicaciones presupuesto encargar proyecto',
+    },
+    {
+      kind: 'software',
+      url: '/software/publicador-rrss',
+      title: 'Publicador RRSS para creadores de directos',
+      description: 'De grabaciones de Kick a clips con subtítulos para Shorts, TikTok y Reels.',
+      meta: 'Software en desarrollo',
+      keywords: 'vídeo redes sociales streaming YouTube Instagram Facebook edición calendario publicar software',
+      body: 'recortar momentos subtitular programar publicaciones',
+    },
+    {
+      kind: 'software',
+      url: '/software',
+      title: 'Software de VnR',
+      description: 'Programas en desarrollo y herramientas gratuitas de VNR.IAsolutions.',
+      meta: 'Software',
+      keywords: 'programas aplicaciones software herramientas',
+      body: 'generador de prompts en español',
+    },
     {
       kind: 'ayuda',
       url: '/kit-gratis',
@@ -79,7 +102,7 @@ export function buildSearchIndex(): SearchDoc[] {
       kind: 'ayuda',
       url: '/faq',
       title: 'Preguntas frecuentes',
-      description: 'Entrega de productos digitales, envíos, pagos, devoluciones y soporte.',
+      description: 'Entrega de productos digitales, pagos, devoluciones y soporte.',
       meta: 'Ayuda',
       keywords: 'ayuda faq envio entrega devolucion pago factura',
       body: '',
@@ -87,8 +110,8 @@ export function buildSearchIndex(): SearchDoc[] {
     {
       kind: 'ayuda',
       url: '/legal/condiciones',
-      title: 'Condiciones de venta, envíos y devoluciones',
-      description: 'Plazos de envío, desistimiento, garantía y atención al cliente.',
+      title: 'Condiciones de compra digital',
+      description: 'Entrega digital, desistimiento, garantía y atención al cliente.',
       meta: 'Ayuda',
       keywords: 'devoluciones desistimiento garantia envio plazos reembolso',
       body: '',

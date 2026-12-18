@@ -1,10 +1,11 @@
 'use client';
 
+import { trackCommerce } from './GoogleAnalytics';
 import { useState } from 'react';
 
 interface BuyButtonProps {
   productSlug: string;
-  productType?: 'digital' | 'physical';
+  productType?: 'digital';
   children: React.ReactNode;
   className?: string;
   /** Estilo del panel de consentimiento: claro (tienda) u oscuro (ficha de producto) */
@@ -42,6 +43,9 @@ export default function BuyButton({
       const data = await response.json();
 
       if (data.url) {
+        if (data.sessionId?.startsWith('cs_live_') && typeof data.amount === 'number') {
+          trackCommerce('begin_checkout', productSlug, data.amount / 100, data.currency);
+        }
         window.location.href = data.url;
       } else {
         setError(data.error || 'No se pudo iniciar el pago. Inténtalo de nuevo.');

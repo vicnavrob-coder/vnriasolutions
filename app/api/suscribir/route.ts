@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { readProductContent } from '@/lib/product-content';
 import { EMAIL_RE, KIT_COOKIE, kitCookieValue, normalizeEmail, upsertContact } from '@/lib/contacts';
 
 // Límite simple por IP (por instancia): evita altas masivas automáticas
@@ -38,6 +39,10 @@ export async function POST(req: NextRequest) {
   }
   if (body.consent !== true) {
     return NextResponse.json({ error: 'Acepta la política de privacidad para suscribirte.' }, { status: 400 });
+  }
+  if (!process.env.STRIPE_SECRET_KEY || !(process.env.NEXTAUTH_SECRET || process.env.STRIPE_WEBHOOK_SECRET)
+    || !readProductContent('kit-gratis')) {
+    return NextResponse.json({ error: 'El kit no está disponible ahora. Prueba el generador gratis.' }, { status: 503 });
   }
   const name = typeof body.name === 'string' ? body.name.trim().slice(0, 80) : '';
   const source = typeof body.source === 'string' ? body.source.replace(/[^a-z0-9-]/gi, '').slice(0, 40) || 'web' : 'web';

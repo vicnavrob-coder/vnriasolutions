@@ -44,49 +44,34 @@ export default function GoogleAnalytics() {
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}', {
             page_title: document.title,
-            page_location: window.location.href,
+            page_location: window.location.origin + window.location.pathname,
+            page_referrer: document.referrer.split(/[?#]/)[0],
           });
+          window.dispatchEvent(new Event('vnr-ga-ready'));
         `}
       </Script>
     </>
   );
 }
 
-// Función para trackear eventos custom
-export function trackEvent(action: string, category: string, label?: string, value?: number) {
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    (window as any).gtag('event', action, {
-      event_category: category,
-      event_label: label,
-      value: value,
-    });
-  }
+export function trackEvent(action: string, category: string, label?: string) {
+  if (readConsent() !== 'granted') return;
+  try {
+    (window as any).gtag?.('event', action, { event_category: category, event_label: label });
+  } catch { /* La analítica nunca debe bloquear el formulario. */ }
 }
 
-// Eventos predefinidos para el sitio
-export const AnalyticsEvents = {
-  // Productos
-  viewProduct: (productName: string, price: number) =>
-    trackEvent('view_item', 'ecommerce', productName, price),
-
-  addToCart: (productName: string, price: number) =>
-    trackEvent('add_to_cart', 'ecommerce', productName, price),
-
-  beginCheckout: (productName: string, price: number) =>
-    trackEvent('begin_checkout', 'ecommerce', productName, price),
-
-  purchase: (productName: string, price: number) =>
-    trackEvent('purchase', 'ecommerce', productName, price),
-
-  // Búsqueda
-  search: (query: string) =>
-    trackEvent('search', 'engagement', query),
-
-  // Afiliados
-  affiliateClick: (affiliateName: string) =>
-    trackEvent('affiliate_click', 'monetization', affiliateName),
-
-  // Newsletter
-  newsletterSignup: () =>
-    trackEvent('newsletter_signup', 'engagement'),
-};
+export function trackCommerce(action: 'view_item' | 'begin_checkout' | 'purchase', slug: string,
+  value: number, currency: string, transaction?: string, quantity = 1) {
+  if (readConsent() !== 'granted' || !Number.isFinite(value)) return false;
+  try {
+    const tag = (window as any).gtag;
+    if (!tag) return false;
+    tag('event', action, {
+      currency: currency.toUpperCase(), value, transaction_id: transaction,
+      page_location: location.origin + location.pathname,
+      items: [{ item_id: slug, price: value / quantity, quantity }],
+    });
+    return true;
+  } catch { return false; }
+}

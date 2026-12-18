@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { articles, getArticle } from '@/lib/blog';
 
 // Imagen para compartir (Open Graph / X / Discover), generada en el build para cada artículo
-export const alt = 'VNR IA Solutions';
+export const alt = 'VNR.IAsolutions';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 // edge: con el runtime de Node, @vercel/og falla al compilar en Windows (ruta de la fuente)
@@ -20,7 +20,7 @@ const ACCENT: Record<string, string> = {
 
 export default function Image({ params }: { params: { slug: string } }) {
   const a = getArticle(params.slug);
-  const title = a?.title ?? 'VNR IA Solutions';
+  const title = a?.title ?? 'VNR.IAsolutions';
   const category = a?.category ?? 'Blog';
   const accent = ACCENT[category] ?? '#4f46e5';
   const fontSize = title.length > 48 ? 62 : 72;
@@ -56,7 +56,7 @@ export default function Image({ params }: { params: { slug: string } }) {
           >
             V
           </div>
-          <div style={{ fontSize: 30, fontWeight: 700, color: '#0f172a' }}>VNR IA Solutions</div>
+          <div style={{ fontSize: 30, fontWeight: 700, color: '#0f172a' }}>VNR.IAsolutions</div>
           <div
             style={{
               marginLeft: 'auto',

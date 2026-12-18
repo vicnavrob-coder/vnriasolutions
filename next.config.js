@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Server Actions are enabled by default in Next.js 14
+  async headers() {
+    return ['/pedido', '/descarga', '/api/descarga'].map(source => ({
+      source,
+      headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+    }));
+  },
   experimental: {
     // El contenido cifrado de los productos se lee con fs en la página de descarga
     outputFileTracingIncludes: {
@@ -8,6 +14,7 @@ const nextConfig = {
       '/api/descarga': ['./content/productos/*.enc'],
       '/api/checkout': ['./content/productos/*.enc'],
       '/api/health/productos': ['./content/productos/*.enc'],
+      '/api/suscribir': ['./content/productos/kit-gratis.md.enc'],
       '/kit-gratis': ['./content/productos/kit-gratis.md.enc'],
     },
   },
@@ -15,6 +22,7 @@ const nextConfig = {
   // obsoletas se redirigen a sus equivalentes actuales
   async redirects() {
     return [
+      { source: '/tienda/accesorios/:path*', destination: '/tienda', permanent: true },
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/privacy-policy.html', destination: '/legal/privacidad', permanent: true },
       { source: '/faq.html', destination: '/faq', permanent: true },

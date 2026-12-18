@@ -3,13 +3,14 @@ import LegalPage, { OwnerBlock } from '@/components/LegalPage';
 import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
-  title: 'Condiciones de venta, envíos y devoluciones',
+  title: 'Condiciones de compra digital',
+  description: 'Consulta las condiciones de pago, entrega y uso de los productos digitales de VnR y cómo solicitar ayuda.',
   alternates: { canonical: '/legal/condiciones' },
 };
 
 export default function Condiciones() {
   return (
-    <LegalPage title="Condiciones de venta, envíos y devoluciones">
+    <LegalPage title="Condiciones de compra digital">
       <p>
         Estas condiciones se aplican a las compras realizadas en vnriasolutions.com. Al comprar declaras haberlas
         leído. Si eres consumidor, nada de lo aquí dispuesto limita los derechos que te reconoce la ley de tu país de
@@ -47,7 +48,10 @@ export default function Condiciones() {
         <li>Licencia de uso personal o profesional. No está permitido revender ni redistribuir el contenido.</li>
       </ul>
 
-      <h2>4. Productos físicos: envíos</h2>
+      <details>
+        <summary>Condiciones de pedidos físicos anteriores</summary>
+        <p>Ya no vendemos productos físicos. Esta sección se conserva para quienes compraron antes de la retirada.</p>
+      <h2>Envíos</h2>
       <ul>
         <li>Enviamos a los países de la Unión Europea que aparecen en la página de pago.</li>
         <li>
@@ -68,7 +72,7 @@ export default function Condiciones() {
         </li>
       </ul>
 
-      <h2>5. Productos físicos: desistimiento y devoluciones</h2>
+      <h2>Desistimiento y devoluciones</h2>
       <ul>
         <li>
           Tienes 14 días naturales desde que recibes el producto para desistir de la compra sin dar explicaciones.
@@ -90,7 +94,7 @@ export default function Condiciones() {
         </li>
       </ul>
 
-      <h2>6. Garantía</h2>
+      <h2>Garantía</h2>
       <p>
         Los productos físicos tienen la garantía legal de conformidad que establece la ley de tu país (en España,
         3 años desde la entrega). Si el producto llega dañado, no funciona o no es el pedido, escríbenos con fotos y
@@ -98,7 +102,9 @@ export default function Condiciones() {
         gasto de envío.
       </p>
 
-      <h2>7. Atención al cliente y reclamaciones</h2>
+      </details>
+
+      <h2>4. Atención al cliente y reclamaciones</h2>
       <p>
         Respondemos en el email <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>, normalmente en 48 horas
         laborables. Si no quedas satisfecho, puedes acudir a los organismos de consumo de tu país de residencia.

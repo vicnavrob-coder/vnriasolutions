@@ -4,8 +4,8 @@ import { buildSearchIndex } from '@/lib/search-index';
 import SearchClient from './SearchClient';
 
 export const metadata: Metadata = {
-  title: 'Buscar guías, prompts y accesorios',
-  description: 'Busca en todas las guías de IA, packs de prompts, plantillas y accesorios de VNR IA Solutions.',
+  title: 'Buscar guías, prompts y software',
+  description: 'Busca en todas las guías de IA, packs de prompts, plantillas y software de VNR.IAsolutions.',
   alternates: { canonical: '/buscar' },
   robots: { index: false, follow: true },
 };

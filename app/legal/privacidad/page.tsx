@@ -4,6 +4,7 @@ import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
   title: 'Política de privacidad',
+  description: 'Conoce cómo trata VNR.IAsolutions tus datos personales, para qué se utilizan y cómo ejercer tus derechos de privacidad.',
   alternates: { canonical: '/legal/privacidad' },
 };
 
@@ -16,7 +17,7 @@ export default function Privacidad() {
       <h2>Qué datos tratamos y para qué</h2>
       <ul>
         <li>
-          <strong>Compras:</strong> nombre, email, dirección de facturación y, en productos físicos, dirección de
+          <strong>Compras:</strong> nombre, email, dirección de facturación y, en pedidos físicos anteriores, dirección de
           envío y teléfono. Los usamos para cobrar, entregar el producto, enviarte el pedido y atenderte. Base legal:
           ejecución del contrato (art. 6.1.b RGPD) y obligaciones fiscales y contables (art. 6.1.c RGPD).
         </li>
@@ -52,7 +53,7 @@ export default function Privacidad() {
           suscriptores de la newsletter.
         </li>
         <li>
-          <strong>CJ Dropshipping</strong> (almacén y envío de productos físicos): recibe el nombre, la dirección, el
+          <strong>CJ Dropshipping</strong> (solo para pedidos físicos anteriores): recibe el nombre, la dirección, el
           teléfono y el email del pedido para prepararlo y entregarlo. Opera desde China, por lo que esta
           transferencia internacional se realiza porque es necesaria para ejecutar el contrato que solicitas
           (art. 49.1.b RGPD). Los datos también llegan al transportista que entrega el paquete.
