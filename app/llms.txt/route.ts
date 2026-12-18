@@ -23,6 +23,7 @@ Todo el contenido está en español de España. Los artículos indican su fecha 
 
 ## Software y recursos
 
+- [Demo de automatización](${SITE_URL}/#demo): ejemplos interactivos con datos ficticios de presupuestos, informes y citas.
 - [Proyectos a medida](${SITE_URL}/#proyecto): consulta sobre una herramienta para el trabajo diario.
 - [Analizador web y SEO](${SITE_URL}/software/analizador-web-seo): software en desarrollo para identificar y priorizar mejoras en una web.
 - [Publicador RRSS](${SITE_URL}/software/publicador-rrss): software en desarrollo para preparar clips de directos de Kick.

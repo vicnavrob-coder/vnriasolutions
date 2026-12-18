@@ -1,11 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function ProjectBrief({email}:{email:string}) {
-  const [task,setTask]=useState('');
+export default function ProjectBrief({email,task,setTask}:{email:string;task:string;setTask:(value:string)=>void}) {
   const [tools,setTools]=useState('');
   const [goal,setGoal]=useState('');
   const [message,setMessage]=useState('');
+  useEffect(()=>setMessage(''),[task]);
   const brief = ['Hola, me gustaría consultar un proyecto a medida.', '', 'Mi tarea actual: '+task.trim(),
     tools.trim() && 'Herramientas que utilizo: '+tools.trim(), goal.trim() && 'Resultado que busco: '+goal.trim()].filter((line,i)=>line||i===1).join('\n');
   const input='mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-base font-normal text-slate-950 focus:border-teal-700 focus:outline-teal-700';
@@ -26,7 +26,7 @@ export default function ProjectBrief({email}:{email:string}) {
         <input className={input} maxLength={180} placeholder="Un informe listo para revisar." value={goal} onChange={e=>setGoal(e.target.value)}/>
       </label>
       <div className="flex flex-wrap items-center gap-4">
-        <button className="rounded-xl bg-teal-950 px-5 py-3 font-semibold text-white hover:bg-teal-800">Preparar correo ↗</button>
+        <button className="rounded-xl bg-[#10204b] px-5 py-3 font-semibold text-white hover:bg-blue-800">Preparar correo ↗</button>
         <button type="button" className="text-sm font-semibold text-teal-900 underline underline-offset-4 disabled:opacity-50" disabled={!task.trim()} onClick={async()=>{
           try{await navigator.clipboard.writeText(brief);setMessage('Resumen copiado. Puedes pegarlo en tu correo.');}
           catch{setMessage('Selecciona y copia el texto del resumen.');}

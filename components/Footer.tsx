@@ -3,64 +3,64 @@ import SubscribeForm from './SubscribeForm';
 
 export default function Footer() {
   return (
-    <footer className="no-print bg-slate-50 border-t border-slate-200">
+    <footer className="no-print bg-[#080b14] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_2fr] mb-10">
           <div>
-            <Link href="/" className="text-xl font-bold text-slate-900 block">
-              VNR<span className="text-teal-700">.IA</span>solutions
+            <Link href="/" className="text-xl font-bold text-white block">
+              VNR<span className="text-sky-300">.IA</span>solutions
             </Link>
-            <p className="mt-2 text-slate-500 text-sm leading-relaxed max-w-sm">
+            <p className="mt-2 text-slate-300 text-sm leading-relaxed max-w-sm">
               Creamos software a medida, automatizaciones y soluciones de IA para el trabajo diario.
             </p>
             <div className="mt-5 max-w-md">
-              <p className="text-sm font-semibold text-slate-900 mb-2">Newsletter + kit de 25 prompts gratis</p>
-              <SubscribeForm source="footer" buttonLabel="Suscribirme" compact />
+              <p className="text-sm font-semibold text-white mb-2">Newsletter + kit de 25 prompts gratis</p>
+              <SubscribeForm source="footer" tone="dark" buttonLabel="Suscribirme" compact />
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
-              <h4 className="font-medium text-slate-900 mb-3 text-sm">Aprende</h4>
+              <h4 className="font-medium text-white mb-3 text-sm">Aprende</h4>
               <div className="space-y-2.5 text-sm">
-                <Link href="/blog" className="block text-slate-500 hover:text-slate-900">Guías</Link>
-                <Link href="/noticias" className="block text-slate-500 hover:text-slate-900">Actualidad IA</Link>
-                <Link href="/blog/chatgpt-vs-claude-comparativa-2026" className="block text-slate-500 hover:text-slate-900">ChatGPT vs Claude</Link>
-                <Link href="/blog/mejores-herramientas-ia-gratis-2026" className="block text-slate-500 hover:text-slate-900">Herramientas IA gratis</Link>
-                <Link href="/buscar" className="block text-slate-500 hover:text-slate-900">Buscar</Link>
+                <Link href="/blog" className="block text-slate-300 hover:text-white">Guías</Link>
+                <Link href="/noticias" className="block text-slate-300 hover:text-white">Actualidad IA</Link>
+                <Link href="/blog/chatgpt-vs-claude-comparativa-2026" className="block text-slate-300 hover:text-white">ChatGPT vs Claude</Link>
+                <Link href="/blog/mejores-herramientas-ia-gratis-2026" className="block text-slate-300 hover:text-white">Herramientas IA gratis</Link>
+                <Link href="/buscar" className="block text-slate-300 hover:text-white">Buscar</Link>
               </div>
             </div>
             <div>
-              <h4 className="font-medium text-slate-900 mb-3 text-sm">Tienda</h4>
+              <h4 className="font-medium text-white mb-3 text-sm">Tienda</h4>
               <div className="space-y-2.5 text-sm">
-                <Link href="/tienda" className="block text-slate-500 hover:text-slate-900">Prompts y plantillas</Link>
-                <Link href="/software" className="block text-slate-500 hover:text-slate-900">Software</Link>
-                <Link href="/kit-gratis" className="block text-slate-500 hover:text-slate-900">Kit gratis</Link>
-                <Link href="/cuenta" className="block text-slate-500 hover:text-slate-900">Mi cuenta y compras</Link>
+                <Link href="/tienda" className="block text-slate-300 hover:text-white">Prompts y plantillas</Link>
+                <Link href="/software" className="block text-slate-300 hover:text-white">Software</Link>
+                <Link href="/kit-gratis" className="block text-slate-300 hover:text-white">Kit gratis</Link>
+                <Link href="/cuenta" className="block text-slate-300 hover:text-white">Mi cuenta y compras</Link>
               </div>
             </div>
             <div>
-              <h4 className="font-medium text-slate-900 mb-3 text-sm">Ayuda</h4>
+              <h4 className="font-medium text-white mb-3 text-sm">Ayuda</h4>
               <div className="space-y-2.5 text-sm">
-                <Link href="/faq" className="block text-slate-500 hover:text-slate-900">Preguntas frecuentes</Link>
-                <Link href="/legal/condiciones" className="block text-slate-500 hover:text-slate-900">Condiciones de compra</Link>
-                <a href="mailto:VNR.IAsolutions@gmail.com" className="block text-slate-500 hover:text-slate-900">Email</a>
-                <a href="https://wa.me/41799456000" target="_blank" rel="noopener noreferrer" className="block text-slate-500 hover:text-slate-900">WhatsApp</a>
+                <Link href="/faq" className="block text-slate-300 hover:text-white">Preguntas frecuentes</Link>
+                <Link href="/legal/condiciones" className="block text-slate-300 hover:text-white">Condiciones de compra</Link>
+                <a href="mailto:VNR.IAsolutions@gmail.com" className="block text-slate-300 hover:text-white">Email</a>
+                <a href="https://wa.me/41799456000" target="_blank" rel="noopener noreferrer" className="block text-slate-300 hover:text-white">WhatsApp</a>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-slate-200 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-slate-500 text-xs sm:text-sm text-center sm:text-left">
+        <div className="border-t border-white/10 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-slate-300 text-xs sm:text-sm text-center sm:text-left">
             © {new Date().getFullYear()} VNR.IAsolutions. Todos los derechos reservados.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
-            <Link href="/legal/aviso-legal" className="text-slate-500 hover:text-slate-800 transition">Aviso legal</Link>
-            <Link href="/legal/condiciones" className="text-slate-500 hover:text-slate-800 transition">Condiciones y devoluciones</Link>
-            <Link href="/legal/privacidad" className="text-slate-500 hover:text-slate-800 transition">Privacidad</Link>
-            <Link href="/legal/cookies" className="text-slate-500 hover:text-slate-800 transition">Cookies</Link>
-            <a href="/affiliate-disclosure.html" className="text-slate-500 hover:text-slate-800 transition">Afiliados</a>
+            <Link href="/legal/aviso-legal" className="text-slate-300 hover:text-white transition">Aviso legal</Link>
+            <Link href="/legal/condiciones" className="text-slate-300 hover:text-white transition">Condiciones y devoluciones</Link>
+            <Link href="/legal/privacidad" className="text-slate-300 hover:text-white transition">Privacidad</Link>
+            <Link href="/legal/cookies" className="text-slate-300 hover:text-white transition">Cookies</Link>
+            <a href="/affiliate-disclosure.html" className="text-slate-300 hover:text-white transition">Afiliados</a>
                       </nav>
         </div>
       </div>

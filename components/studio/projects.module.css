@@ -1,0 +1,26 @@
+.card{position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff26;transition:transform .35s}
+.card:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 36%,#ffffff11 48%,transparent 60%);transform:translateX(-100%)}
+.preview{display:grid;align-items:center;margin:26px 0;height:180px;border-radius:18px;border:1px solid #ffffff2b;background:#0a0d22a1;padding:clamp(14px,2vw,24px)}
+.ruler,.audio,.tracks,.report{display:flex;align-items:center;gap:4px}
+.ruler{justify-content:space-between;color:#d3cbe9;font:10px monospace}
+.ruler b{font-weight:400}
+.audio{position:relative;height:78px;margin:9px 0;background:linear-gradient(#ffffff08,#ffffff08) center / 100% 1px no-repeat;gap:2px}
+.audio i{flex:1;border-radius:6px;background:linear-gradient(#b295ff,#96b3ff)}
+.selection{position:absolute;inset:0 40% 0 22%;border:2px solid #86fff0;border-radius:6px;background:#50ffe126;box-shadow:0 0 24px #63ffd620}
+.tracks span{background:#604288;border-radius:5px;padding:6px;flex:1;font:11px monospace;text-align:center}
+.tracks span:nth-child(2){background:#25556b;flex:2}
+.report{justify-content:space-between;gap:10%;padding:0 5%}
+.report svg{width:34%;flex-shrink:0}
+.report>div{flex:1;font-size:12px;color:#ddfff5;display:grid;gap:12px}
+.bar{height:5px;background:#ffffff1a;border-radius:5px;margin-top:5px}
+.bar i{display:block;height:100%;background:#8debd8;border-radius:5px;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+ .card:is(:hover,:focus-visible){transform:translateY(-5px)}
+ .card:is(:hover,:focus-visible):before{transition:transform .85s;transform:translateX(100%)}
+ .card:is(:hover,:focus-visible) .selection{animation:cut 2.4s ease-in-out infinite alternate}
+ .card:is(:hover,:focus-visible) .report svg circle+circle{animation:ring 1.3s ease-out}
+ .card:is(:hover,:focus-visible) .bar i{animation:fill 1s ease-out}
+}
+@keyframes cut{0%{transform:translateX(0)}50%{transform:translateX(80%)}100%{transform:translateX(-40%)}}
+@keyframes ring{from{stroke-dasharray:0 283}}
+@keyframes fill{from{transform:scaleX(.1)}}

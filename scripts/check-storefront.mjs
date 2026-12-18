@@ -55,6 +55,15 @@ for (const path of paths) {
     assert(paths.includes(href), path + ' → ' + href);
   }
   if (path === '/generador') assert(html.includes('Copiar prompt'));
-  if (path === '/') assert(html.includes('href="/generador"'));
+  if (path === '/') {
+    assert(html.includes('href="/generador"'));
+    for (const id of ['demo', 'proyecto', 'servicios']) assert(html.includes('id="' + id + '"'), id);
+    for (const option of ['Correos', 'Informes', 'Citas']) assert(html.includes(option));
+    for (let i = 0; i < 3; i++) {
+      const image = await fetch(new URL('/studio/forma-' + i + '.webp', base));
+      assert.equal(image.status, 200);
+      assert.equal(image.headers.get('content-type'), 'image/webp');
+    }
+  }
 }
 console.log('Páginas comprobadas', paths.length);

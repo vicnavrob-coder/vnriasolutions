@@ -138,3 +138,19 @@
 .copy-btn:hover {
   background: #fff;
 }
+
+nav[data-studio] {background:#070a13ed;border-color:#ffffff1a;backdrop-filter:blur(20px)}
+nav[data-studio] > div:first-child :is(a,button) {color:#cbd5e9}
+nav[data-studio] > div:first-child :is(.brandmark,a:hover,button:hover) {color:white}
+nav[data-studio] .brandmark span {color:#88dbfa}
+nav[data-studio] > div:first-child a[href="/#proyecto"] {border:1px solid #ffffff40;background:#ffffff0c;border-radius:24px;color:white}
+nav[data-studio] > div:first-child a[href="/#proyecto"]:hover {background:#ffffff22}
+nav[data-studio] > div:first-child input {border-color:#ffffff25;background:#ffffff08;border-radius:24px;color:white}
+nav[data-studio] > div:first-child [class*="bg-white"] :is(a,button) {color:#182036}
+body:has(nav[data-studio="true"]) footer>a[aria-label="Contactar por WhatsApp"] {display:none}
+body:has(nav[data-studio]) [aria-label="Aviso de cookies"] {background:#101522f5;border-color:#ffffff21}
+body:has(nav[data-studio]) [aria-label="Aviso de cookies"] :is(p,a,button) {color:#d7e0f5}
+body:has(nav[data-studio]) [aria-label="Aviso de cookies"] button {background:#27324a;border:1px solid #ffffff2f}
+body:has(nav[data-studio]) [aria-label="Aviso de cookies"] button:hover {background:#3c4b69}
+@media(max-width:380px){.brandmark svg{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

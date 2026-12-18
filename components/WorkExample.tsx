@@ -1,47 +1,50 @@
 'use client';
 
 import { useState } from 'react';
+import s from './studio/studio.module.css';
 
 const examples = [
-  {label:'Correos', title:'Una solicitud de presupuesto', steps:[
-    ['Entra un correo','«¿Cuánto costaría instalar dos equipos el martes?»'],
-    ['La IA ordena los datos','Servicio de instalación · 2 equipos · Martes'],
-    ['Tú revisas la respuesta','Falta la dirección. ¿La pedimos antes de calcular el precio?'],
-  ]},
-  {label:'Informes', title:'El resumen de cada viernes', steps:[
-    ['Llegan las hojas de trabajo','Partes de horas, entregas y tareas pendientes.'],
-    ['El sistema reúne las cifras','Agrupa los datos por proyecto y señala las filas incompletas.'],
-    ['Tú validas el informe','Revisa las incidencias y comparte el resumen con tu equipo.'],
-  ]},
-  {label:'Citas', title:'Un cambio de hora', steps:[
-    ['Un cliente pide un cambio','«¿Podemos pasar la cita del lunes al jueves?»'],
-    ['El sistema consulta la agenda','El jueves hay dos huecos libres por la tarde.'],
-    ['Tú decides qué ofrecer','Revisa las opciones antes de proponer el cambio al cliente.'],
-  ]},
+  {
+    label:'Correos', title:'Una solicitud de presupuesto',
+    from:'Bandeja de entrada', source:'«Necesitamos instalar 2 equipos en la oficina. ¿Podríais venir el martes? ¿Cuánto costaría?»',
+    process:'La IA extrae los datos', fields:[['Servicio','Instalación'],['Unidades','2 equipos'],['Fecha','Martes'],['Falta','Dirección']],
+    result:'Respuesta para revisar', output:'Gracias por escribirnos. ¿En qué dirección haríamos la instalación? Así podemos calcular el desplazamiento y confirmar el martes.',
+    task:'Quiero organizar las solicitudes de presupuesto que recibo por correo y preparar respuestas para revisarlas.',
+  },
+  {
+    label:'Informes', title:'El resumen de cada viernes',
+    from:'Tres partes de trabajo', source:'Diseño · 12 horas\nDesarrollo · 24 horas\nRevisión · 4 horas pendientes de validar',
+    process:'El sistema agrupa las horas', fields:[['Registradas','40 h'],['Validadas','36 h'],['Pendientes','4 h']],
+    result:'Resumen para el equipo', output:'Esta semana se han registrado 40 horas. Quedan por confirmar las 4 horas de revisión antes de cerrar el informe.',
+    task:'Quiero reunir partes de trabajo y preparar un resumen semanal con los datos que faltan por validar.',
+  },
+  {
+    label:'Citas', title:'Un cambio de hora',
+    from:'Mensaje de un cliente', source:'«Me ha surgido un imprevisto. ¿Podemos pasar la cita del lunes al jueves por la tarde?»',
+    process:'Consulta de disponibilidad', fields:[['Día','Jueves'],['Duración','30 min'],['Huecos','16:30 · 18:00']],
+    result:'Propuesta para confirmar', output:'El jueves tenemos disponibles las 16:30 y las 18:00. ¿Qué hora prefieres? Conservamos tu cita original hasta que nos confirmes.',
+    task:'Quiero gestionar los cambios de cita y preparar alternativas según la disponibilidad de mi agenda.',
+  },
 ];
 
-export default function WorkExample() {
-  const [current, setCurrent] = useState(0);
-  const example = examples[current];
-  return (
-    <section aria-label="Ejemplos de automatización" className="relative min-w-0 rounded-[2rem] border border-white/20 bg-[#102e34] p-5 text-white shadow-2xl sm:p-8">
-      <div className="mb-6 flex items-center gap-2 text-xs font-medium uppercase tracking-[.15em] text-teal-200">
-        <span className="h-2 w-2 rounded-full bg-lime-300"/>Ejemplo de trabajo
+export default function WorkExample({onChoose}:{onChoose:(task:string)=>void}){
+  const [current,setCurrent]=useState(0);
+  const [run,setRun]=useState(0);
+  const ex=examples[current];
+  return <div className={s.lab}>
+    <div className={s.tabs} role="group" aria-label="Elige una simulación">
+      {examples.map((item,i)=><button key={item.label} aria-pressed={current===i} onClick={()=>{setCurrent(i);setRun(run+1)}}>{item.label}</button>)}
+    </div>
+    <div className={s.panel} aria-live="polite">
+      <div className={s.panelHead}><h3>{ex.title}</h3><button onClick={()=>setRun(run+1)}>↻ Repetir</button></div>
+      <ol key={run} className={s.flow}>
+        <li><span>01 / Entrada</span><h4>{ex.from}</h4><p>{ex.source}</p></li>
+        <li><span>02 / Proceso</span><h4>{ex.process}</h4><dl>{ex.fields.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></li>
+        <li><span>03 / Resultado</span><h4>{ex.result}</h4><p>{ex.output}</p></li>
+      </ol>
+      <div className={s.panelEnd}><small>Simulación con datos ficticios</small>
+        <a href="#proyecto" onClick={()=>onChoose(ex.task)}>Adaptar este ejemplo a mi trabajo ↗</a>
       </div>
-      <div className="flex gap-1 rounded-xl bg-black/20 p-1" role="group" aria-label="Elige un ejemplo">
-        {examples.map(({label},i)=><button key={label} type="button" aria-pressed={i===current} onClick={()=>setCurrent(i)}
-          className="flex-1 rounded-lg px-1 py-2.5 text-sm font-semibold text-teal-50 hover:bg-white/10 aria-pressed:bg-lime-200 aria-pressed:text-slate-950">{label}</button>)}
-      </div>
-      <div aria-live="polite">
-        <h2 className="mt-6 text-xl font-semibold tracking-tight sm:text-2xl">{example.title}</h2>
-        <ol className="mt-5">
-          {example.steps.map(([name,detail],i)=><li key={name} className="relative flex gap-4 pb-6 last:pb-0">
-            {i<2 && <span className="absolute bottom-0 left-4 top-8 border-l border-dashed border-teal-200/50"/>}
-            <span className={'grid h-8 w-8 shrink-0 place-items-center rounded-full font-mono text-xs '+(i===2?'bg-lime-200 text-slate-950':'border border-teal-200/50 text-teal-100')}>0{i+1}</span>
-            <div className="pt-1"><h3 className="font-semibold">{name}</h3><p className="mt-1 text-sm leading-relaxed text-teal-50/80">{detail}</p></div>
-          </li>)}
-        </ol>
-      </div>
-    </section>
-  );
+    </div>
+  </div>
 }
